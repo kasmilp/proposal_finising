@@ -12,15 +12,38 @@ SVG untuk gambar rujukan yang sudah final.
 | `deployment.mmd` | flowchart | VLAN, alamat, dan penempatan perangkat |
 | `arsitektur_sistem.svg` | SVG | dua loop (rujukan dari folder pembelajaran) |
 | `alur_algoritma.svg` | SVG | alur algoritma (rujukan dari folder pembelajaran) |
+| `render_png.py` | skrip Python | merender semua diagram ke PNG (matplotlib + PyMuPDF) |
+
+### PNG hasil render (artefak, ikut ter-commit)
+
+| PNG | Sumber | Isi |
+|---|---|---|
+| `01_konteks.png` | `c4_konteks.mmd` | C4 level 1: aktor & batas sistem |
+| `02_container.png` | `c4_container.mmd` | C4 level 2: kontainer & protokol |
+| `03_alur_cepat.png` | `alur_cepat.mmd` | sekuens satu siklus loop cepat |
+| `04_state_jalur.png` | `state_jalur.mmd` | state machine `SEHAT ⇄ DIEVAKUASI` |
+| `05_deployment.png` | `deployment.mmd` | VLAN, alamat, penempatan perangkat |
+| `06_dua_loop.png` | disusun dari `04_ALUR…` | dua loop + jalur keputusan |
+| `arsitektur_sistem.png` | `arsitektur_sistem.svg` | rujukan dua loop (dirender PyMuPDF) |
+| `alur_algoritma.png` | `alur_algoritma.svg` | rujukan alur algoritma (dirender PyMuPDF) |
 
 ---
 
 ## Cara merender
 
-**VS Code (paling mudah).** Pasang ekstensi *Markdown Preview Mermaid Support*,
-lalu buka file `.mmd` atau pratinjau Markdown yang menyematkannya.
+**Cara utama (tanpa dependensi eksternal — dipakai saat folder ini dibuat):**
 
-**Mermaid CLI (menghasilkan file):**
+```bash
+python pemetaan_arsitektur/diagram/render_png.py
+```
+
+Skrip ini me-render keenam diagram `.mmd` dengan **matplotlib** (tata letak
+digambar eksplisit — bukan parser Mermaid), lalu mengonversi dua SVG rujukan
+dengan **PyMuPDF** (`pip install matplotlib pymupdf`). Catatan: kelas CSS di
+SVG rujukan di-inline-kan oleh skrip karena renderer SVG tanpa CSS
+menggambarnya sebagai kotak hitam. Semua PNG di atas dihasilkan dengan ini.
+
+**Mermaid CLI (bila tersedia):**
 
 ```bash
 npm install -g @mermaid-js/mermaid-cli
@@ -33,6 +56,11 @@ mmdc -i diagram/deployment.mmd  -o diagram/deployment.svg  -b transparent
 ```
 
 Untuk PNG, ganti ekstensi keluaran menjadi `.png` dan tambahkan `-s 2`.
+Setelah mengubah `.mmd`, jalankan ulang `render_png.py` agar PNG ikut
+diperbarui — `.mmd` tetap sumber kebenaran, PNG adalah artefak render.
+
+**VS Code (pratinjau cepat).** Pasang ekstensi *Markdown Preview Mermaid
+Support*, lalu buka file `.mmd` atau pratinjau Markdown yang menyematkannya.
 
 **GitHub / GitLab.** File `.mmd` yang disematkan dalam blok ` ```mermaid ` pada
 Markdown akan dirender otomatis.

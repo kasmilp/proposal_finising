@@ -7,6 +7,8 @@
 
 ## 1. Topologi deployment
 
+![Topologi deployment](diagram/05_deployment.png)
+
 ```
 ┌────────────────────────────── LAN MANAJEMEN (VLAN 99) ──────────────────────────────┐
 │                                                                                     │

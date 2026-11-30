@@ -40,7 +40,7 @@ mengalir, dan bagaimana sistem dipasang serta dioperasikan.
 | `09_KEPUTUSAN_ARSITEKTUR_ADR.md` | 12 keputusan arsitektur (konteks, alternatif, konsekuensi) | "Mengapa dipilih begini, bukan begitu?" |
 | `10_CHECKLIST_DAN_RISIKO.md` | Checklist pra-deploy, gerbang go-live, daftar risiko, pertanyaan terbuka | "Apa lagi yang harus disiapkan?" |
 | `peta_komponen.csv` | Tabel komponen versi mesin (bisa difilter/diimpor) | "Beri saya daftar komponen." |
-| `diagram/` | Diagram Mermaid (`.mmd`) + SVG rujukan | "Tunjukkan gambarnya." |
+| `diagram/` | Diagram Mermaid (`.mmd`), SVG rujukan, PNG hasil render, skrip `render_png.py` | "Tunjukkan gambarnya." |
 
 ---
 
@@ -76,14 +76,31 @@ mengalir, dan bagaimana sistem dipasang serta dioperasikan.
 
 ## 5. Diagram
 
-| Diagram | Berkas | Jenis |
+| Diagram | Sumber | PNG siap lihat |
 |---|---|---|
-| Konteks sistem | `diagram/c4_konteks.mmd` | C4 level 1 |
-| Container / proses | `diagram/c4_container.mmd` | C4 level 2 |
-| Sekuens loop cepat | `diagram/alur_cepat.mmd` | sequence |
-| State machine jalur | `diagram/state_jalur.mmd` | state |
-| Deployment | `diagram/deployment.mmd` | deployment |
-| Arsitektur dua loop (rujukan) | `diagram/arsitektur_sistem.svg` | SVG |
-| Alur algoritma (rujukan) | `diagram/alur_algoritma.svg` | SVG |
+| Konteks sistem | `diagram/c4_konteks.mmd` (C4 level 1) | `diagram/01_konteks.png` |
+| Container / proses | `diagram/c4_container.mmd` (C4 level 2) | `diagram/02_container.png` |
+| Sekuens loop cepat | `diagram/alur_cepat.mmd` (sequence) | `diagram/03_alur_cepat.png` |
+| State machine jalur | `diagram/state_jalur.mmd` (state) | `diagram/04_state_jalur.png` |
+| Deployment | `diagram/deployment.mmd` (deployment) | `diagram/05_deployment.png` |
+| Dua loop & jalur keputusan | — | `diagram/06_dua_loop.png` |
+| Arsitektur dua loop (rujukan) | `diagram/arsitektur_sistem.svg` | `diagram/arsitektur_sistem.png` |
+| Alur algoritma (rujukan) | `diagram/alur_algoritma.svg` | `diagram/alur_algoritma.png` |
 
-Cara merender Mermaid ada di `diagram/README.md`.
+Semua PNG dirender deterministik dengan `python diagram/render_png.py`
+(matplotlib + PyMuPDF); `.mmd`/`.svg` adalah sumber kebenaran. Detail ada di
+`diagram/README.md`.
+
+### Pratinjau cepat
+
+**Konteks sistem** — aktor, batas, dan tiga jalur WAN:
+
+![Konteks sistem](diagram/01_konteks.png)
+
+**Container** — komponen dalam kontroler dan protokolnya:
+
+![Container](diagram/02_container.png)
+
+**Arsitektur dua loop** (rujukan) — loop cepat + loop lambat:
+
+![Arsitektur dua loop](diagram/arsitektur_sistem.png)

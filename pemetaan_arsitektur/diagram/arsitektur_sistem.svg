@@ -75,9 +75,11 @@
   <text x="447" y="491" text-anchor="middle" class="txt2" font-weight="bold">Perbarui ambang</text>
   <text x="447" y="510" text-anchor="middle" class="sm2">h↓ / h↑ = f(biaya, headroom H)</text>
 
-  <!-- dotted link from slow loop back to fast -->
-  <line x1="447" y1="465" x2="447" y2="260" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow2)"/>
-  <text x="460" y="360" class="sm2" fill="#7c3aed">buat ambang terkini</text>
+  <!-- dotted link from slow loop back to fast; routed around the actuator box -->
+  <line x1="447" y1="465" x2="447" y2="398" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="447" y1="398" x2="545" y2="398" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3"/>
+  <line x1="545" y1="398" x2="545" y2="290" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arrow2)"/>
+  <text x="555" y="348" class="sm2" fill="#7c3aed">buat ambang terkini</text>
 
   <text x="360" y="615" text-anchor="middle" font-size="12" fill="#94a3b8">Lihat: 08_ARSITEKTUR_SISTEM.md · proposal subbab 2.5.1</text>
 </svg>

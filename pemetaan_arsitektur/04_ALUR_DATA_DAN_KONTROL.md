@@ -46,7 +46,11 @@ ada aksi yang tidak tercatat. Jika penyimpanan gagal, aktuator tidak dipanggil.
 
 ## 2. Diagram sekuens (Mermaid)
 
-Lihat `diagram/alur_cepat.mmd`. Ringkasnya:
+Lihat `diagram/alur_cepat.mmd`. Versi PNG:
+
+![Sekuens loop cepat](diagram/03_alur_cepat.png)
+
+Ringkasnya:
 
 ```mermaid
 sequenceDiagram
@@ -79,6 +83,8 @@ sequenceDiagram
 ---
 
 ## 3. State machine status jalur
+
+![State machine jalur](diagram/04_state_jalur.png)
 
 ```mermaid
 stateDiagram-v2

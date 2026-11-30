@@ -28,6 +28,8 @@
 
 ## 2. Konsep proposal → mekanisme arsitektur
 
+![Alur algoritma](diagram/alur_algoritma.png)
+
 | Konsep | Dinyatakan di proposal sebagai | Diwujudkan sebagai |
 |---|---|---|
 | Kontroler eksternal | "kontroler di luar router" | server Linux, L2–L5 di `00` §3 |

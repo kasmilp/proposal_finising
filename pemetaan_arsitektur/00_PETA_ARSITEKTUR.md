@@ -9,6 +9,8 @@
 
 ## 1. Konteks sistem (C4 level 1)
 
+![Konteks sistem](diagram/01_konteks.png)
+
 ```
         ┌──────────────┐   ┌──────────────┐   ┌──────────────┐
         │  IndiHome    │   │  Starlink A  │   │  Starlink B  │
@@ -44,6 +46,8 @@ melakukan rollback) dan peneliti (menjalankan skenario A–E, menganalisis metri
 ---
 
 ## 2. Container / proses (C4 level 2)
+
+![Container dan protokol](diagram/02_container.png)
 
 ```
 ┌─────────────────────────── SERVER KONTROLER (Ubuntu 22.04) ──────────────────────────┐
@@ -133,6 +137,8 @@ Jika kontroler mati, router tetap meneruskan trafik dengan peta terakhir.
 ---
 
 ## 5. Pemisahan loop cepat dan lambat
+
+![Dua loop dan jalur keputusan](diagram/06_dua_loop.png)
 
 | | Loop cepat | Loop lambat |
 |---|---|---|

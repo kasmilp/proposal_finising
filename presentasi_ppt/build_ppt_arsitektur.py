@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Build the architecture comparison deck (old vs proposed) for the thesis proposal.
 
-Run:  python build_ppt_arsitektur.py
-Out:  Arsitektur_Lama_vs_Baru_PCC.pptx
+Run:  python presentasi_ppt/build_ppt_arsitektur.py
+Out:  presentasi_ppt/Arsitektur_Lama_vs_Baru_PCC.pptx
 """
 import os
 import math
@@ -230,7 +230,8 @@ def add_polyline_arrow(slide, pts, color=TEAL, width=1.5, dash=None, arrow_end=T
                   head=False, tail=(arrow_end and i == len(pts) - 2))
 
 
-def header(slide, section, title, subtitle=None, number=None):
+def header(slide, section, title, subtitle=None, number=None,
+           footer="Arsitektur Lama vs Baru · Proposal Tesis 2026"):
     # left accent tick
     add_rect(slide, M, 0.42, 0.07, 0.22, fill=TEAL, line=None, radius=0.5)
     add_text(slide, M + 0.16, 0.38, 9.0, 0.28, section.upper(), size=9.5,
@@ -249,7 +250,7 @@ def header(slide, section, title, subtitle=None, number=None):
         add_text(slide, SW - M - 0.5, 7.13, 0.5, 0.22, f"{number:02d}", size=8,
                  color=MUTED, align=PP_ALIGN.RIGHT)
         add_text(slide, M, 7.13, 6.5, 0.22,
-                 "Arsitektur Lama vs Baru · Proposal Tesis 2026", size=8, color=MUTED)
+                 footer, size=8, color=MUTED)
 
 
 def card(slide, x, y, w, h, fill=WHITE, line=LINE, accent=None, accent_w=0.07):
