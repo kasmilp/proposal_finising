@@ -30,13 +30,7 @@
                   │ RT/RW Net     │   │ probe · CUSUM ·      │
                   └───────────────┘   │ ambang · peta aksi · │
                                       │ kuantisasi · audit   │
-                                      └──────────┬───────────┘
-                                                 │ (opsional, pembanding)
-                                                 ▼
-                                      ┌──────────────────────┐
-                                      │ Gateway uji paralel  │
-                                      │ MikroTik ke-2 /      │
-                                      │ mini-PC nftables     │
+                                      │ pembanding (shadow)  │
                                       └──────────────────────┘
 ```
 

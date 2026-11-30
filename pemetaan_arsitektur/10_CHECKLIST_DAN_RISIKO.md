@@ -31,7 +31,7 @@
 - [ ] Uji `frozen` (pause): tidak ada tulis, status tetap dihitung.
 - [ ] Uji restart di tengah siklus: `cusum_state` pulih, tidak ada lompatan.
 - [ ] Uji store penuh: penulisan router berhenti (bukan jalan tanpa jejak).
-- [ ] Uji gateway uji: pembanding B/C berjalan tanpa mengganggu klien produksi.
+- [ ] Uji mode bayangan: pembanding B/C/E dihitung dari stream probe yang sama, `write=0`, tanpa gangguan ke klien.
 
 ---
 
@@ -40,7 +40,7 @@
 | Gerbang | Kriteria | Penanggung jawab |
 |---|---|---|
 | G1 Replay | keputusan identik; E/U/F wajar | peneliti |
-| G2 Gateway | tidak ada gangguan ke produksi; QoS sebanding | peneliti + operator |
+| G2 Bayangan awal | pembanding B/C/E berpasangan terhitung dari stream sama; QoS replay sebanding | peneliti + operator |
 | G3 Shadow | `write=0` 100% selama ≥ 24 jam; prediksi transisi masuk akal | operator |
 | G4 Aktif terbatas | `write_rate` rendah; tidak ada lonjakan loss/QoS | operator |
 | G5 Aktif penuh | stabil ≥ 72 jam; semua invarian bertahan | operator |

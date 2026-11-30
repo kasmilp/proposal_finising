@@ -2,21 +2,20 @@
 No | Tahapan | Bulan ke-1 | Bulan ke-2 | Bulan ke-3
 1 | Studi literatur, analisis kebutuhan & rekaman baseline (Analysis) | ✓ |  | 
 2 | Perumusan model sistem, uji CUSUM & ambang berbasis biaya keputusan (Design) | ✓ |  | 
-3 | Replay offline & gateway uji paralel (Simulation Prototyping) | ✓ | ✓ | 
+3 | Replay offline & mode bayangan (Simulation Prototyping) | ✓ | ✓ | 
 4 | Mode bayangan lalu aktif pada jaringan RT/RW Net (Implementation) |  | ✓ | 
 5 | Pengujian & pengumpulan data E, U, F, dan QoS (Monitoring) |  | ✓ | ✓
 6 | Analisis data, evaluasi hipotesis, penyusunan laporan (Management) |  |  | ✓
-=== TABLE 2 rows 10 cols 4
+=== TABLE 2 rows 9 cols 4
 No | Perangkat | Spesifikasi / Model | Fungsi dalam Sistem
 1 | Router MikroTik | RB1100AHx4, ARM | Router produksi; eksekutor PCC yang menerima pembaruan pemetaan kelompok dari kontroler via API
-2 | Modem/ONT Fiber Optic | [isi model, kapasitas paket IndiHome]; 4 port LAN | Terminasi WAN1 (FO); port LAN cadangan untuk gateway uji
-3 | Terminal Starlink A | Standard / Gen 4 / Residensial; 2 port LAN [konfirmasi mode bypass] | Terminasi WAN2 (LEO); port LAN cadangan untuk gateway uji
-4 | Terminal Starlink B | Standard / Gen 4 / Residensial; 2 port LAN | Terminasi WAN3 (LEO); port LAN cadangan untuk gateway uji
-5 | Gateway uji paralel | MikroTik kedua (RouterOS 7) dan/atau mini-PC Linux [isi model] | Menjalankan kebijakan pembanding secara serentak tanpa memengaruhi pelanggan; titik injeksi gangguan
-6 | Server Controller | mini PC / Raspberry Pi [isi CPU, RAM, storage] | Menjalankan probe, CUSUM dua arah, penurunan ambang, peta aksi, kuantisasi, dan pemanggilan API
-7 | Switch Client | 24 port switch | Distribusi jaringan LAN ke perangkat pelanggan
-8 | Switch uji | 5–8 port [isi model] | Segmen LAN gateway uji untuk klien uji
-9 | Laptop/PC pengujian | ACER / Aspire go 14 / intel core ultra 5 | Klien uji dan alat ukur QoS (ping, iperf3, speedtest)
+2 | Modem/ONT Fiber Optic | [isi model, kapasitas paket IndiHome]; 4 port LAN | Terminasi WAN1 (FO); port LAN cadangan untuk probe uji
+3 | Terminal Starlink A | Standard / Gen 4 / Residensial; 2 port LAN [konfirmasi mode bypass] | Terminasi WAN2 (LEO); port LAN cadangan untuk probe uji
+4 | Terminal Starlink B | Standard / Gen 4 / Residensial; 2 port LAN | Terminasi WAN3 (LEO); port LAN cadangan untuk probe uji
+5 | Server Controller | mini PC / Raspberry Pi [isi CPU, RAM, storage] | Menjalankan probe, CUSUM dua arah, penurunan ambang, peta aksi, kuantisasi, dan pemanggilan API
+6 | Switch Client | 24 port switch | Distribusi jaringan LAN ke perangkat pelanggan
+7 | Switch uji | 5–8 port [isi model] | Segmen LAN uji untuk klien pengukuran QoS
+8 | Laptop/PC pengujian | ACER / Aspire go 14 / intel core ultra 5 | Klien uji dan alat ukur QoS (ping, iperf3, speedtest)
 === TABLE 3 rows 10 cols 4
 No | Perangkat Lunak | Versi/Keterangan | Fungsi dalam Sistem
 1 | RouterOS (MikroTik) | 7.22.2 (stable) | Sistem operasi router; menyediakan REST API, PCC, dan statistik tabel koneksi
@@ -25,7 +24,7 @@ No | Perangkat Lunak | Versi/Keterangan | Fungsi dalam Sistem
 4 | Pustaka komunikasi API MikroTik | RouterOS REST API / librouteros | Pembacaan statistik dan pembaruan pemetaan kelompok PCC
 5 | Pustaka komputasi | NumPy, SciPy, pandas | Kalibrasi , perhitungan LLR, dan analisis statistik
 6 | Basis data | [isi, mis. SQLite / InfluxDB] | Penyimpanan deret waktu sampel probe, statistik CUSUM, dan log keputusan
-7 | Aktuator pembanding | Linux nftables (jhash) | Realisasi pembagi berbasis hash netral-vendor pada gateway uji
+7 | Aktuator pembanding | Linux nftables (jhash) | Realisasi pembagi berbasis hash netral-vendor pada host kontroler (mode bayangan)
 8 | Injeksi gangguan | tc/netem | Emulasi loss dan delay pada uplink uji
 9 | Alat ukur QoS pendukung | Wireshark, ping, iperf3, speedtest-cli | Validasi silang dan pengukuran QoS sisi klien
 === TABLE 4 rows 9 cols 4
@@ -50,7 +49,7 @@ FO | 5,34 | −0,288 | 1,12 | 0,28 | ≈ 37 | ≈ 148
 No | Jenis Variabel | Uraian
 1 | Variabel bebas | Kebijakan penyesuaian rasio, empat level: (a) PCC statis 1:1:1 (baseline), (b) histeresis k-sampel-berturut, (c) CUSUM dua arah simetris, (d) CUSUM dua arah dengan ambang asimetris berbasis biaya keputusan (usulan); rasio asimetri tetap ×2, ×4, ×8 sebagai analisis sensitivitas
 2 | Variabel terikat | Paparan E (porsi beban pada jalur terdegradasi), kapasitas tertahan U, frekuensi rekonfigurasi F per jam, tunda evakuasi dan pemulihan, alarm palsu, serta QoS sisi klien (delay, jitter, packet loss, throughput)
-3 | Variabel kontrol | Lokasi, interval siklus Δt, target probe, jumlah kelompok N, rasio nominal, durasi pengamatan; pada gateway uji: klien dan pola trafik uji yang identik untuk semua kebijakan
+3 | Variabel kontrol | Lokasi, interval siklus Δt, target probe, jumlah kelompok N, rasio nominal, durasi pengamatan; pada replay dan mode bayangan: masukan probe dan klien uji yang identik untuk semua kebijakan
 4 | Variabel yang diamati (tidak dimanipulasi) | Kondisi cuaca (cerah/hujan), jam sibuk/normal, headroom kapasitas, dan laju koneksi baru, dicatat untuk analisis stratifikasi
 === TABLE 8 rows 6 cols 3
 No | Skenario | Konfigurasi Sistem
@@ -65,25 +64,25 @@ No | Hipotesis | Variabel yang Dibandingkan | Uji Statistik
 2 | H2: sistem usulan menurunkan E dan memperbaiki QoS klien | E dan QoS klien per jam: Skenario D vs A | Uji-t berpasangan atau Wilcoxon signed-rank, sesuai hasil uji normalitas
 === TABLE 10 rows 20 cols 6
 No | Penulis, Tahun, dan DOI | Objek atau Masalah | Metode | Hasil | Celah atau Keterbatasan
-1 | Page, 1954 / 10.1093/​biomet/41.1-2.100 | Deteksi pergeseran proses secepat mungkin dari pengamatan berurutan. | Prosedur Cumulative Sum (CUSUM) yang mengakumulasi bukti dan membandingkannya dengan ambang. | Fondasi deteksi perubahan sekuensial yang masih menjadi acuan. | Tidak membahas biaya keputusan yang berbeda arah maupun komitmen per-koneksi.
-2 | Lorden, 1971; Moustakides, 1986 / 10.1214/​aoms/1177693055; 10.1214/aos/1176350164 | Optimalitas prosedur deteksi perubahan. | Kriteria minimaks tunda deteksi terhadap batas ARL alarm palsu. | CUSUM optimal asimtotik lalu optimal eksak; tunda ≈ h/D, ARL ≈ e^h. | Kerangka satu arah; asimetri biaya evakuasi dan pemulihan tidak dirumuskan.
-3 | Xie dkk., 2021 / 10.1109/​JSAIT.2021.3072962 | Tinjauan deteksi perubahan sekuensial klasik dan arah baru. | Survei teoretis (CUSUM, Shiryaev–Roberts, multi-sensor, data-driven). | Memetakan hubungan tunda deteksi, alarm palsu, dan informasi KL. | Tidak diterapkan pada pembagian beban multi-WAN.
-4 | Wang, Zhang & Shin, 2002 / 10.1109/​INFCOM.2002.1019404 | Deteksi serangan SYN flooding pada jaringan. | CUSUM nonparametrik atas selisih paket SYN dan FIN. | Deteksi cepat dengan alarm palsu rendah dan komputasi ringan. | Fokus keamanan; tidak memetakan deteksi ke keputusan alokasi trafik.
-5 | Tartakovsky dkk., 2006 / 10.1109/​TSP.2006.879308 | Deteksi intrusi jaringan secara adaptif. | Deteksi perubahan sekuensial dan batch-sequential adaptif. | Tunda deteksi kecil pada batas alarm palsu yang ditentukan. | Ambang dipilih dari batas alarm palsu, bukan dari biaya keputusan yang asimetris.
-6 | Juan dkk., 2022 / 10.1109/​ACCESS.2022.3203189 | Handover 5G NR pada jaringan satelit LEO. | Simulasi tingkat sistem atas prosedur handover berbasis pengukuran, CHO, dan alternatifnya. | Prosedur terestrial dengan histeresis dan TTT tidak optimal pada sel LEO yang bergerak. | Parameter histeresis ditala untuk sinyal radio, bukan untuk komitmen koneksi pada multi-WAN.
-7 | Alhabo & Zhang, 2018 / 10.1109/​ACCESS.2018.2878489 | Handover tidak perlu dan pemerataan beban pada HetNet. | Margin handover yang bergantung pada beban sel tujuan. | Peningkatan throughput dan pemerataan beban dibanding margin tetap. | Margin bergantung beban tetapi tidak diturunkan dari biaya komitmen; domain seluler.
-8 | Stevens-Navarro dkk., 2008 / 10.1109/​TVT.2007.907072 | Keputusan vertical handoff pada jaringan nirkabel heterogen. | Markov Decision Process dengan biaya pensinyalan peralihan. | Kebijakan optimal mengurangi peralihan dibanding heuristik. | Memerlukan model transisi lengkap; tidak membahas pembagian per-koneksi berbasis hash.
-9 | Tournaire dkk., 2023 / 10.1145/​3603532 | Penentuan nilai ambang optimal pada sistem auto-scaling. | Teori antrean dan MDP untuk ambang maju dan mundur. | Ambang aktivasi dan deaktivasi yang berbeda meniadakan osilasi. | Domain alokasi server cloud, bukan jaringan; tidak memuat biaya komitmen koneksi.
-10 | Cao, Wang & Zegura, 2000 / 10.1109/​INFCOM.2000.832203 | Pembagian beban Internet berbasis hash. | Analisis dan simulasi skema hash per-aliran. | Skema hash menjaga urutan paket dengan pemerataan yang dapat diterima. | Rasio statis; tidak membahas penyesuaian rasio saat jalur terdegradasi.
-11 | Akella dkk., 2008 / 10.1109/​TNET.2007.899068 | Manfaat kinerja multihoming route control. | Pengukuran skala besar dan simulasi pemilihan jalur berbasis pengukuran. | Pemilihan jalur dinamis memberi perbaikan berarti dibanding pemilihan statis. | Tidak membahas stabilitas keputusan maupun asimetri evakuasi–pemulihan.
-12 | Natarajan dkk., 2009 / 10.1016/​j.comcom.2009.05.001 | Transfer multipath SCTP saat jalur gagal. | Analisis receive buffer blocking dan status potentially-failed. | Jalur yang diduga gagal tidak dipakai sampai pulihnya terkonfirmasi. | Mekanisme lapisan transport; ambang tidak dikaitkan dengan biaya dan headroom.
-13 | Troia dkk., 2025 / ieeexplore.ieee.org/​document/11106828 | Arsitektur dan operasi SD-WAN. | Survei komprehensif rekayasa trafik, pemantauan, dan manajemen jalur. | Memetakan pemilihan jalur berbasis SLA dan probe pada SD-WAN. | Ambang SLA dan pengatur waktu bersifat konfigurasi heuristik.
-14 | Ali, Abouelatta & Youssef, 2025 / 10.1109/​ACCESS.2025.3529486 | Agregasi banyak ISP heterogen (FO, 4G/5G, LEO, GEO). | Dynamic Connectivity Hub berbasis ANN yang mengalokasikan data rate ke ISP terbaik. | Distribusi trafik adaptif lintas ISP terestrial dan satelit. | Memerlukan pelatihan ANN dan komputasi besar; tidak membahas komitmen per-koneksi dan osilasi.
-15 | Amalia dkk., 2022 / 10.1016/​j.procs.2022.12.116 | Ketimpangan beban pada jaringan dua ISP. | PCC + failover RouterOS; NDLC; evaluasi TIPHON. | Skor QoS 3,75 (jam sibuk) dan 4,00 (jam normal). | Rasio PCC statis; tidak ada umpan balik kondisi jalur.
-16 | Arfianita dkk., 2024 / 10.31763/​iota.v4i4.810 | Pembagian beban jaringan dengan tiga ISP. | PCC tiga jalur, simulasi GNS3, pengukuran QoS. | Throughput naik 9,32 Mbps, jitter turun 74,17 ms. | Kondisi laboratorium stabil; tidak menguji degradasi; rasio tetap.
-17 | Ma dkk., 2023 / 10.1109/​INFOCOM53939.2023.10228912 | Karakteristik jaringan Starlink dari sisi pengguna. | Pengukuran throughput, latensi, dan outage dari terminal pengguna. | Dinamika throughput dan latensi jauh lebih besar dibanding terestrial. | Deskriptif; tidak mengusulkan kebijakan alokasi trafik.
-18 | Garcia, Sundberg & Brunström, 2025 / 10.1145/​3748749.3749090 | Karakterisasi one-way delay Starlink. | Analisis lebih dari 500 juta paket probe selama 10 hari. | Uplink paling terdampak siklus rekonfigurasi 15 detik. | Tidak menawarkan strategi pembagian beban untuk meredam transien.
-19 | Hammer dkk., 2024 / 10.1145/​3697253.3697273 | Kinerja Starlink dari sisi edge router. | Pengukuran pasif dan analisis periodisitas throughput. | Pola penurunan periodik pada batas interval 15 detik. | Belum dihubungkan dengan kebijakan pembagian beban multi-WAN.
+1 | Page, 1954 10.1093/​biomet/41.1-2.100 | Deteksi pergeseran proses secepat mungkin dari pengamatan berurutan. | Prosedur Cumulative Sum (CUSUM) yang mengakumulasi bukti dan membandingkannya dengan ambang. | Fondasi deteksi perubahan sekuensial yang masih menjadi acuan. | Tidak membahas biaya keputusan yang berbeda arah maupun komitmen per-koneksi.
+2 | Lorden, 1971; Moustakides, 1986 10.1214/​aoms/1177693055; 10.1214/aos/1176350164 | Optimalitas prosedur deteksi perubahan. | Kriteria minimaks tunda deteksi terhadap batas ARL alarm palsu. | CUSUM optimal asimtotik lalu optimal eksak; tunda ≈ h/D, ARL ≈ e^h. | Kerangka satu arah; asimetri biaya evakuasi dan pemulihan tidak dirumuskan.
+3 | Xie dkk., 2021 10.1109/​JSAIT.2021.3072962 | Tinjauan deteksi perubahan sekuensial klasik dan arah baru. | Survei teoretis (CUSUM, Shiryaev–Roberts, multi-sensor, data-driven). | Memetakan hubungan tunda deteksi, alarm palsu, dan informasi KL. | Tidak diterapkan pada pembagian beban multi-WAN.
+4 | Wang, Zhang & Shin, 2002 10.1109/​INFCOM.2002.1019404 | Deteksi serangan SYN flooding pada jaringan. | CUSUM nonparametrik atas selisih paket SYN dan FIN. | Deteksi cepat dengan alarm palsu rendah dan komputasi ringan. | Fokus keamanan; tidak memetakan deteksi ke keputusan alokasi trafik.
+5 | Tartakovsky dkk., 2006 10.1109/​TSP.2006.879308 | Deteksi intrusi jaringan secara adaptif. | Deteksi perubahan sekuensial dan batch-sequential adaptif. | Tunda deteksi kecil pada batas alarm palsu yang ditentukan. | Ambang dipilih dari batas alarm palsu, bukan dari biaya keputusan yang asimetris.
+6 | Juan dkk., 2022 10.1109/​ACCESS.2022.3203189 | Handover 5G NR pada jaringan satelit LEO. | Simulasi tingkat sistem atas prosedur handover berbasis pengukuran, CHO, dan alternatifnya. | Prosedur terestrial dengan histeresis dan TTT tidak optimal pada sel LEO yang bergerak. | Parameter histeresis ditala untuk sinyal radio, bukan untuk komitmen koneksi pada multi-WAN.
+7 | Alhabo & Zhang, 2018 10.1109/​ACCESS.2018.2878489 | Handover tidak perlu dan pemerataan beban pada HetNet. | Margin handover yang bergantung pada beban sel tujuan. | Peningkatan throughput dan pemerataan beban dibanding margin tetap. | Margin bergantung beban tetapi tidak diturunkan dari biaya komitmen; domain seluler.
+8 | Stevens-Navarro dkk., 2008 10.1109/​TVT.2007.907072 | Keputusan vertical handoff pada jaringan nirkabel heterogen. | Markov Decision Process dengan biaya pensinyalan peralihan. | Kebijakan optimal mengurangi peralihan dibanding heuristik. | Memerlukan model transisi lengkap; tidak membahas pembagian per-koneksi berbasis hash.
+9 | Tournaire dkk., 2023 10.1145/​3603532 | Penentuan nilai ambang optimal pada sistem auto-scaling. | Teori antrean dan MDP untuk ambang maju dan mundur. | Ambang aktivasi dan deaktivasi yang berbeda meniadakan osilasi. | Domain alokasi server cloud, bukan jaringan; tidak memuat biaya komitmen koneksi.
+10 | Cao, Wang & Zegura, 2000 10.1109/​INFCOM.2000.832203 | Pembagian beban Internet berbasis hash. | Analisis dan simulasi skema hash per-aliran. | Skema hash menjaga urutan paket dengan pemerataan yang dapat diterima. | Rasio statis; tidak membahas penyesuaian rasio saat jalur terdegradasi.
+11 | Akella dkk., 2008 10.1109/​TNET.2007.899068 | Manfaat kinerja multihoming route control. | Pengukuran skala besar dan simulasi pemilihan jalur berbasis pengukuran. | Pemilihan jalur dinamis memberi perbaikan berarti dibanding pemilihan statis. | Tidak membahas stabilitas keputusan maupun asimetri evakuasi–pemulihan.
+12 | Natarajan dkk., 2009 10.1016/​j.comcom.2009.05.001 | Transfer multipath SCTP saat jalur gagal. | Analisis receive buffer blocking dan status potentially-failed. | Jalur yang diduga gagal tidak dipakai sampai pulihnya terkonfirmasi. | Mekanisme lapisan transport; ambang tidak dikaitkan dengan biaya dan headroom.
+13 | Troia dkk., 2025 ieeexplore.ieee.org/​document/11106828 | Arsitektur dan operasi SD-WAN. | Survei komprehensif rekayasa trafik, pemantauan, dan manajemen jalur. | Memetakan pemilihan jalur berbasis SLA dan probe pada SD-WAN. | Ambang SLA dan pengatur waktu bersifat konfigurasi heuristik.
+14 | Ali, Abouelatta & Youssef, 2025 10.1109/​ACCESS.2025.3529486 | Agregasi banyak ISP heterogen (FO, 4G/5G, LEO, GEO). | Dynamic Connectivity Hub berbasis ANN yang mengalokasikan data rate ke ISP terbaik. | Distribusi trafik adaptif lintas ISP terestrial dan satelit. | Memerlukan pelatihan ANN dan komputasi besar; tidak membahas komitmen per-koneksi dan osilasi.
+15 | Amalia dkk., 2022 10.1016/​j.procs.2022.12.116 | Ketimpangan beban pada jaringan dua ISP. | PCC + failover RouterOS; NDLC; evaluasi TIPHON. | Skor QoS 3,75 (jam sibuk) dan 4,00 (jam normal). | Rasio PCC statis; tidak ada umpan balik kondisi jalur.
+16 | Arfianita dkk., 2024 10.31763/​iota.v4i4.810 | Pembagian beban jaringan dengan tiga ISP. | PCC tiga jalur, simulasi GNS3, pengukuran QoS. | Throughput naik 9,32 Mbps, jitter turun 74,17 ms. | Kondisi laboratorium stabil; tidak menguji degradasi; rasio tetap.
+17 | Ma dkk., 2023 10.1109/​INFOCOM53939.2023.10228912 | Karakteristik jaringan Starlink dari sisi pengguna. | Pengukuran throughput, latensi, dan outage dari terminal pengguna. | Dinamika throughput dan latensi jauh lebih besar dibanding terestrial. | Deskriptif; tidak mengusulkan kebijakan alokasi trafik.
+18 | Garcia, Sundberg & Brunström, 2025 10.1145/​3748749.3749090 | Karakterisasi one-way delay Starlink. | Analisis lebih dari 500 juta paket probe selama 10 hari. | Uplink paling terdampak siklus rekonfigurasi 15 detik. | Tidak menawarkan strategi pembagian beban untuk meredam transien.
+19 | Hammer dkk., 2024 10.1145/​3697253.3697273 | Kinerja Starlink dari sisi edge router. | Pengukuran pasif dan analisis periodisitas throughput. | Pola penurunan periodik pada batas interval 15 detik. | Belum dihubungkan dengan kebijakan pembagian beban multi-WAN.
 === TABLE 11 rows 37 cols 3
 no | urutan | nama
 1 | [1](Amalia et al., 2022) | E. R. Amalia dkk., "Computer network design and implementation using load balancing technique with per connection classifier (PCC) method based on MikroTik router," Procedia Computer Science, vol. 216, hlm. 103–111, 2022, doi: 10.1016/j.procs.2022.12.116.

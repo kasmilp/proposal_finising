@@ -16,9 +16,8 @@ flowchart TB
         W3["WAN3 Starlink B"]
     end
 
-    subgraph TEST["Zona uji — 10.98.0.0/24"]
-        G1["Gateway uji"]
-        CT["Klien uji"]
+    subgraph TEST["Klien uji — via switch client"]
+        CT["Klien uji + alat QoS"]
     end
 
     subgraph LANC["LAN Pelanggan — 10.10.0.0/24"]
@@ -32,6 +31,5 @@ flowchart TB
     RT --- W1
     RT --- W2
     RT --- W3
-    RT -.->|"port cadangan"| G1
-    G1 --- CT
     RT --- SW --- CP
+    SW --- CT

@@ -33,17 +33,12 @@
         └───────────────┘                     │ (mini-PC / RPi)      │
                                               │ 2 NIC: mgmt + probe  │
                                               └──────────┬───────────┘
-                                                         │ ether10 (opsional)
+                                                         │ probe (source per-WAN)
                                                          ▼
-                                              ┌──────────────────────┐
-                                              │ Gateway uji paralel  │
-                                              │ MikroTik ke-2 /      │
-                                              │ mini-PC nftables     │
-                                              └──────────┬───────────┘
-                                                         │
-                                                   ┌─────▼─────┐
-                                                   │ Klien uji │
-                                                   └───────────┘
+                                               ┌──────────────────────┐
+                                               │ Klien uji (PC1)      │
+                                               │ di Switch client     │
+                                               └──────────────────────┘
 ```
 
 **Sumber**: `../build_ppt_arsitektur.py` (slide 7–8) dan
@@ -60,10 +55,9 @@
 | S1 | Starlink A (dish + router) | Terminasi WAN2 | ethernet ke R1 ether2 | mode bypass bila memungkinkan |
 | S2 | Starlink B (dish + router) | Terminasi WAN3 | ethernet ke R1 ether3 | mode bypass bila memungkinkan |
 | K1 | Server kontroler | Semua L2–L5 | `eth0` mgmt, `eth1` probe | Ubuntu 22.04, Python 3.11.9 |
-| G1 | Gateway uji | Pembanding (B/C/E) | WAN ke R1 ether10, LAN ke klien uji | MikroTik ke-2 atau mini-PC nftables |
 | SW1 | Switch client | Distribusi LAN | uplink ke R1 ether4 | VLAN bila pelanggan bertingkat |
 | SW2 | Switch manajemen | Jalur kontrol | uplink ke R1 ether9 | VLAN mgmt terpisah |
-| PC1 | Laptop/PC pengujian | Klien uji & alat QoS | ke SW1 / G1 | ping, iperf3, speedtest-cli |
+| PC1 | Laptop/PC pengujian | Klien uji & alat QoS | ke SW1 | ping, iperf3, speedtest-cli |
 
 ---
 
@@ -79,10 +73,8 @@
 | R1 ether3 | WAN3 Starlink B | — | `192.168.101.1/24` (contoh) |
 | R1 ether4 | LAN pelanggan | — | `10.10.0.1/24` |
 | R1 ether9 | Mgmt | `10.99.0.2/24` | `10.99.0.1` |
-| R1 ether10 | Gateway uji | — | `10.98.0.1/24` |
 | K1 eth0 | Mgmt | `10.99.0.10/24` | `10.99.0.1` |
 | K1 eth1 | Probe | `10.97.0.10/24` | `10.97.0.1` (R1 probe VLAN) |
-| G1 LAN | Klien uji | `10.98.0.1/24` | — |
 
 **Aturan probe:** probe harus keluar melalui jalur yang diukur. Kontroler
 mengirim probe dengan **source address per-WAN** (bukan default route), sehingga
@@ -142,15 +134,15 @@ Jika semua DIEVAKUASI:
 
 | Gangguan | Alat | Lokasi | Digunakan pada |
 |---|---|---|---|
-| Loss acak | `tc netem loss` | G1 atau R1 (jalur uji) | skenario replay & gateway |
-| Delay & jitter | `tc netem delay` | G1 | uji tunda deteksi |
+| Loss acak | `tc netem loss` | K1 (jalur probe) atau R1 pada jendela sepi | skenario replay & mode bayangan |
+| Delay & jitter | `tc netem delay` | K1 (jalur probe) | uji tunda deteksi |
 | Obstruksi/outage Starlink | cabut daya / halang dish | S1/S2 | uji lapangan terkendali |
-| Flap periodik | skrip on/off | G1 | uji F (flapping) |
+| Flap periodik | skrip on/off | K1 (jalur probe) | uji F (flapping) |
 | Gangguan FO | putus kabel / attenuator | M1 | uji evakuasi FO |
 
 **Aturan etika:** injeksi gangguan **tidak boleh** dilakukan pada jalur produksi
-pelanggan. Semua injeksi diarahkan ke gateway uji atau dilakukan di jendela
-pemeliharaan dengan persetujuan operator.
+pelanggan. Semua injeksi diarahkan ke jalur probe pada Server Controller atau
+dilakukan di jendela pemeliharaan dengan persetujuan operator.
 
 ---
 
@@ -186,7 +178,6 @@ koneksi baru pada bucket 5..7 yang memakai WAN1.
 | R1 reboot | PCC kembali ke konfigurasi startup | startup harus memuat peta nominal + jadwal restore |
 | M1 (FO) putus total | WAN1 hilang | evakuasi WAN1 → LEO; U naik sementara |
 | S1/S2 outage | WAN2/3 hilang | evakuasi ke FO; bila FO penuh, bobot nominal |
-| G1 mati | pembanding berhenti | eksperimen dijeda, produksi tidak terpengaruh |
 
 ---
 

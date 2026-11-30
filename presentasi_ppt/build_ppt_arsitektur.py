@@ -723,7 +723,7 @@ def slide_new(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     set_bg(s, BG)
     header(s, "Arsitektur baru", "Kontroler di luar data plane, aktuator tetap di router",
-           "Tiga jalur produksi, satu kontroler, dan gateway uji paralel untuk pembanding.", 7)
+           "Tiga jalur produksi, satu kontroler, dan zona uji untuk pengukuran QoS.", 7)
 
     # big diagram card
     add_rect(s, M, 1.62, 12.13, 5.05, fill=WHITE, line=LINE, radius=0.04)
@@ -770,13 +770,13 @@ def slide_new(prs):
                "peta aksi · Q_N · log keputusan"],
               size=8.1, color=SLATE, line_spacing=1.12)
 
-    # test gateway + clients
+    # mode bayangan (counterfactual) + test clients
     add_rect(s, 8.95, 3.10, 2.55, 1.05, fill=AMBER_PALE, line=AMBER, radius=0.05,
              dash=MSO_LINE_DASH_STYLE.DASH, line_w=1.2)
-    add_text(s, 9.10, 3.22, 2.25, 0.25, "Gateway uji paralel", size=10.0, color=AMBER_DARK, bold=True)
+    add_text(s, 9.10, 3.22, 2.25, 0.25, "Mode bayangan", size=10.0, color=AMBER_DARK, bold=True)
     add_lines(s, 9.10, 3.48, 2.25, 0.58,
-              ["MikroTik kedua / mini-PC nftables",
-               "injeksi tc/netem"],
+              ["pembanding B/C/E dihitung ulang",
+               "dari stream probe yang sama"],
               size=8.1, color=SLATE, line_spacing=1.12)
     add_rect(s, 9.20, 4.38, 2.00, 0.55, fill=WHITE, line=AMBER, radius=0.10,
              dash=MSO_LINE_DASH_STYLE.DASH)
@@ -796,10 +796,10 @@ def slide_new(prs):
               dash=MSO_LINE_DASH_STYLE.ROUND_DOT)
     add_text(s, 3.90, 4.32, 1.55, 0.2, "probe + API", size=7.4, color=INDIGO, bold=True)
 
-    # backup LAN bus to test gateway
-    add_polyline_arrow(s, [(6.42, 2.38), (7.72, 2.38), (7.72, 3.30), (8.95, 3.30)],
+    # counterfactual link: controller -> mode bayangan
+    add_polyline_arrow(s, [(5.30, 5.02), (7.72, 5.02), (7.72, 3.60), (8.95, 3.60)],
                        color=AMBER, width=0.9, dash=MSO_LINE_DASH_STYLE.DASH)
-    add_text(s, 6.52, 2.12, 1.45, 0.18, "3× port LAN cadangan", size=7.0,
+    add_text(s, 6.10, 5.08, 2.4, 0.18, "perhitungan pembanding (shadow)", size=7.0,
              color=AMBER_DARK, bold=True)
 
     add_arrow(s, 10.22, 4.15, 10.22, 4.38, color=AMBER, width=1.2,
@@ -1103,8 +1103,8 @@ def slide_eval(prs):
              bold=True, spacing=100)
     ladder = [
         ("1", "Replay offline", "Semua kebijakan pada rekaman probe identik."),
-        ("2", "Gateway uji paralel", "Kondisi jalur sama; tanpa trafik pelanggan."),
-        ("3", "Produksi", "Shadow mode, lalu fungsi tulis + rollback."),
+        ("2", "Mode bayangan", "Pembanding dihitung dari stream probe sama; tanpa trafik pelanggan."),
+        ("3", "Produksi aktif", "Shadow mode lulus gerbang, lalu fungsi tulis + rollback."),
     ]
     yy = 2.02
     for num, t, d in ladder:
@@ -1312,12 +1312,12 @@ def main():
         "Arsitektur lama: koneksi baru di-hash ke bucket PCC, lalu ditandai routing-mark. Rasio 1:1:1 statis dan tidak ada control plane yang memantau kualitas jalur. Perubahan hanya terjadi saat operator turun tangan.",
         "Lima titik buta: degradasi parsial tidak terlihat, rasio tidak representatif, shared risk diabaikan, flapping/ intervensi manual, dan tidak ada dasar biaya. Akar masalahnya adalah tidak ada loop umpan balik yang utuh.",
         "Lima prinsip desain: pisahkan control plane, ukur kualitas, akumulasi bukti, turunkan ambang dari biaya, dan ubah sesedikit mungkin. Router tetap menjadi eksekutor; kontroler berada di luar data plane.",
-        "Arsitektur baru: kontroler mengirim probe melalui setiap WAN, membaca statistik koneksi, dan menulis pemetaan bucket melalui API. Gateway uji paralel menjalankan kebijakan pembanding tanpa menyentuh trafik pelanggan.",
+        "Arsitektur baru: kontroler mengirim probe melalui setiap WAN, membaca statistik koneksi, dan menulis pemetaan bucket melalui API. Pembanding dihitung selama mode bayangan dari stream probe yang sama, tanpa menyentuh trafik pelanggan.",
         "Enam komponen: probe, model observasi/LLR, CUSUM dua arah, ambang sadar biaya keputusan, peta aksi/kuantisasi, dan aktuator/audit. Setiap komponen punya peran tunggal sehingga keputusan dapat ditelusuri.",
         "Dua loop: loop cepat setiap siklus probe menentukan status jalur; loop lambat setiap beberapa menit memperbarui parameter biaya dan headroom. Penulisan ke router hanya dilakukan bila pemetaan berubah.",
         "Histeresis asimetris: evakuasi memakai ambang rendah karena false alarm relatif murah saat headroom besar; pemulihan memakai ambang tinggi karena koneksi yang tertambat di jalur buruk lebih mahal. Saat headroom langka, asimetri mengecil.",
         "Tabel perbandingan merangkum sepuluh dimensi: sumber keputusan, pemicu, bentuk keputusan, degradasi parsial, shared risk, flapping, dasar biaya, perubahan konfigurasi, peran operator, dan audit.",
-        "Pembuktian memakai lima skenario A–E dan tiga tingkat pengujian: replay offline, gateway uji paralel, lalu produksi dengan shadow mode. Metrik utamanya E, U, F, dan QoS klien.",
+        "Pembuktian memakai lima skenario A–E dan tiga tingkat pengujian: replay offline, mode bayangan, lalu produksi aktif bertahap. Metrik utamanya E, U, F, dan QoS klien.",
         "Studi pendahuluan menunjukkan CUSUM berada di bawah kurva k-sampel. Saat rasio dinaikkan dari 1 ke 4, E turun dari 2,39% ke 0,26% dan perubahan status turun dari 12,8 ke 1,6 per jam, dengan U naik dari 1,2% ke 4,6%. Di atas rasio 4, U melonjak 17,8%.",
         "Manfaat yang diharapkan: H1 menurunkan E dan F pada U setara; H2 menurunkan E dan memperbaiki QoS klien. Risiko utama adalah kegagalan controller/API, keamanan API, pergeseran kalibrasi, dan cakupan yang terbatas; semuanya punya mitigasi.",
         "Tiga hal yang perlu diingat: arsitektur lama statis dan reaktif; arsitektur baru mengakumulasi bukti dan menurunkan ambang dari biaya; perubahan dijaga minimal dengan rollback. Terima kasih.",

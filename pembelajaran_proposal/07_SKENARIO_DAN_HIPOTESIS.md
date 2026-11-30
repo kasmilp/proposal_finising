@@ -27,8 +27,8 @@ Penelitian membandingkan beberapa kebijakan. Skenario utama:
 Karena menguji di jaringan nyata berisiko, pengujian dilakukan bertahap:
 
 1. **Replay offline** — jalankan ulang rekaman probe yang sama pada semua kebijakan, sehingga semua menerima masukan identik. (Pertama, paling aman.)
-2. **Gateway uji paralel** — dua gateway berjalan serentak pada kondisi jalur yang sama, tanpa menyentuh trafik pelanggan.
-3. **Jaringan produksi** — diawali **shadow mode** (hanya menghitung/mencatat keputusan, belum menulis), lalu aktif.
+2. **Mode bayangan (shadow mode)** — lapisan keputusan berjalan pada data live tetapi hanya menghitung & mencatat; keputusan pembanding A/B/C dihitung ulang dari stream probe yang sama, sehingga perbandingan tetap berpasangan tanpa menyentuh trafik pelanggan.
+3. **Jaringan produksi aktif** — fungsi penulisan diaktifkan secara bertahap, dimulai pada jam sepi, setelah mode bayangan memenuhi gerbang.
 
 ---
 
@@ -38,7 +38,7 @@ Karena menguji di jaringan nyata berisiko, pengujian dilakukan bertahap:
 |---|---|
 | **Bebas** | Kebijakan penyesuaian rasio (A/B/C/D); rasio asimetri ×2, ×4, ×8 sebagai analisis sensitivitas |
 | **Terikat** | E, U, F per jam; tunda evakuasi/pemulihan; alarm palsu; QoS klien |
-| **Kontrol** | Lokasi, interval siklus Δt, target probe, jumlah kelompok N, rasio nominal, durasi pengamatan; pada gateway uji: klien & pola trafik identik |
+| **Kontrol** | Lokasi, interval siklus Δt, target probe, jumlah kelompok N, rasio nominal, durasi pengamatan; pada replay & mode bayangan: masukan probe dan klien uji identik untuk semua kebijakan |
 | **Diamati (tidak dimanipulasi)** | Cuaca, jam sibuk/normal, headroom, laju koneksi baru (untuk stratifikasi) |
 
 ---
@@ -103,7 +103,7 @@ Rumusan masalah
 ## Cek pemahaman
 
 1. Sebutkan 5 skenario dan peran masing-masing.
-2. Apa beda replay offline, gateway uji, dan shadow mode?
+2. Apa beda replay offline, mode bayangan, dan mode aktif?
 3. Tuliskan H1 dan H2 dengan kata-kata sendiri.
 4. Mengapa dipakai uji berpasangan?
 5. Apa fungsi stratifikasi?

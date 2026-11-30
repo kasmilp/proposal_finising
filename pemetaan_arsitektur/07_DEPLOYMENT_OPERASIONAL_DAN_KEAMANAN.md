@@ -80,15 +80,14 @@ WantedBy=multi-user.target
 ## 3. Tahapan rollout (NDLC)
 
 ```
-Analysis ──▶ Design ──▶ Simulation/Replay ──▶ Gateway uji ──▶ Shadow ──▶ Aktif
-                            (offline)          (paralel)      (produksi)  (produksi)
+Analysis ──▶ Design ──▶ Replay ──▶ Shadow ──▶ Aktif bertahap
+                            (offline)  (produksi)  (produksi)
 ```
 
 | Tahap | Aktivitas | Kriteria lulus |
 |---|---|---|
 | **Replay** | Jalankan rekaman 10 jam pada kebijakan D; bandingkan dengan hasil asli | keputusan identik; E/U/F masuk akal |
-| **Gateway uji** | B dan C berjalan paralel dengan D pada jalur sama | tidak ada gangguan ke klien produksi |
-| **Shadow** | D menghitung & mencatat, **tidak menulis** | `write=0` 100%; prediksi transisi tercatat |
+| **Shadow** | D menghitung & mencatat, **tidak menulis**; pembanding B/C/E dihitung dari stream probe sama | `write=0` 100%; prediksi transisi tercatat; pembanding berpasangan terhitung |
 | **Aktif terbatas** | Tulis hanya saat `headroom` cukup, batas `write_rate` rendah | tidak ada lonjakan QoS/loss |
 | **Aktif penuh** | Semua invarian berlaku | stabil ≥ 72 jam |
 

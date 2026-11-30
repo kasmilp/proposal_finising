@@ -62,7 +62,6 @@ Kontroler berkomunikasi dengan router via **REST API**.
 | Modem/ONT Fiber Optic | Terminasi WAN1 (FO) |
 | Terminal Starlink A | Terminasi WAN2 (LEO) |
 | Terminal Starlink B | Terminasi WAN3 (LEO) |
-| Gateway uji paralel (mikroTik kedua / mini-PC Linux) | Menjalankan kebijakan pembanding serentak; titik injeksi gangguan |
 | Server Controller (mini PC / Raspberry Pi) | Menjalankan probe, CUSUM, ambang, peta aksi, kuantisasi, API |
 | Switch client / switch uji | Distribusi LAN |
 | Laptop/PC pengujian | Klien uji & alat ukur QoS |
@@ -117,8 +116,8 @@ Kontroler menyimpan deret waktu, karena CUSUM bergantung pada **urutan** pengama
 ```
 Analysis        → studi literatur, analisis kebutuhan, rekaman baseline
 Design          → perumusan model, CUSUM, ambang, arsitektur sistem
-Simulation Prototyping → replay offline, gateway uji paralel
-Implementation  → shadow mode, lalu aktif di jaringan produksi
+Simulation Prototyping → replay offline atas rekaman probe (masukan identik)
+Implementation  → shadow mode dengan perhitungan pembanding, lalu aktif di jaringan produksi
 Monitoring      → pengumpulan data E, U, F, QoS
 Management      → analisis, evaluasi hipotesis, laporan
 ```
@@ -131,5 +130,5 @@ Management      → analisis, evaluasi hipotesis, laporan
 2. Mengapa kontroler berada di luar router (eksternal)?
 3. Sebutkan 5 komponen inti sistem.
 4. Mengapa basis data menyimpan deret waktu, bukan hanya nilai sesaat?
-5. Apa fungsi gateway uji paralel?
+5. Bagaimana perbandingan antarkebijakan tetap berpasangan tanpa perangkat uji terpisah?
 6. Mengapa shadow mode dilakukan sebelum aktif penuh?

@@ -88,7 +88,7 @@ Daftar ini mencakup semua akronim dan istilah kunci yang dipakai dalam proposal.
 | **Netral-vendor** | Model yang tidak terikat pada merek perangkat tertentu |
 | **Shadow mode** | Mode bayangan: menghitung & mencatat keputusan tanpa menuliskannya |
 | **Replay data** | Menjalankan ulang rekaman data lama pada semua kebijakan |
-| **Gateway uji paralel** | Gateway pembanding yang berjalan serentak tanpa mengganggu trafik pelanggan |
+| **Rollout bertahap** | Pengaktifan fungsi penulisan secara bertahap (dimulai jam sepi) setelah mode bayangan memenuhi gerbang |
 
 ---
 

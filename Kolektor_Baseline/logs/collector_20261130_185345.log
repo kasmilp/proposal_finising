@@ -1,0 +1,234 @@
+2026-11-30 18:53:45,148 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 18:53:46,020 INFO Terhubung (read-only)
+2026-11-30 19:01:56,687 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 19:02:06,709 WARNING Gagal membaca /system/resource/print: timed out
+2026-11-30 19:02:06,710 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 19:02:16,722 WARNING Gagal membaca /interface/print: timed out
+2026-11-30 19:02:16,723 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 19:02:17,459 INFO Terhubung (read-only)
+2026-11-30 19:52:53,795 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 19:53:04,369 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 19:53:14,397 WARNING Gagal membaca /system/resource/print: timed out
+2026-11-30 19:53:14,398 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 19:53:24,423 WARNING Gagal membaca /interface/print: timed out
+2026-11-30 19:53:24,424 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 19:53:34,455 WARNING Gagal membaca /ip/address/print: timed out
+2026-11-30 19:53:34,456 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 19:53:44,476 WARNING Gagal membaca /ip/route/print: timed out
+2026-11-30 19:53:44,477 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 19:53:45,250 INFO Terhubung (read-only)
+2026-11-30 20:21:28,967 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-11-30 20:21:28,970 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:21:39,032 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:21:49,078 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:21:54,455 INFO Terhubung (read-only)
+2026-11-30 20:29:48,491 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:29:58,509 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:30:08,548 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:30:18,574 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:30:28,611 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:30:29,367 INFO Terhubung (read-only)
+2026-11-30 20:51:20,539 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:51:30,600 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:51:40,616 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:51:50,636 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:52:01,154 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 20:52:01,935 INFO Terhubung (read-only)
+2026-11-30 21:01:11,185 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:01:21,249 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:01:31,779 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:01:41,800 WARNING Gagal membaca /system/resource/print: timed out
+2026-11-30 21:01:41,801 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:01:51,826 WARNING Gagal membaca /interface/print: timed out
+2026-11-30 21:01:51,827 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:02:01,851 WARNING Gagal membaca /ip/address/print: timed out
+2026-11-30 21:02:01,852 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:02:10,884 INFO Terhubung (read-only)
+2026-11-30 21:02:39,674 WARNING Gagal membaca /system/resource/print: The read operation timed out
+2026-11-30 21:02:39,677 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:02:49,114 INFO Terhubung (read-only)
+2026-11-30 21:03:00,612 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:03:10,635 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:03:20,680 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:03:30,707 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:03:40,723 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:03:51,237 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:04:01,260 WARNING Gagal membaca /system/resource/print: timed out
+2026-11-30 21:04:01,262 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:04:11,282 WARNING Gagal membaca /interface/print: timed out
+2026-11-30 21:04:11,284 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:04:21,306 WARNING Gagal membaca /ip/address/print: timed out
+2026-11-30 21:04:21,310 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:04:31,332 WARNING Gagal membaca /ip/route/print: timed out
+2026-11-30 21:04:31,333 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:04:41,365 WARNING Gagal membaca /ip/firewall/mangle/print: timed out
+2026-11-30 21:04:41,367 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:04:51,389 WARNING Gagal membaca /tool/netwatch/print: timed out
+2026-11-30 21:04:51,390 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:05:01,404 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:05:02,606 INFO Terhubung (read-only)
+2026-11-30 21:05:18,885 WARNING Gagal membaca /interface/ethernet/print: The read operation timed out
+2026-11-30 21:05:18,886 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:05:24,441 INFO Terhubung (read-only)
+2026-11-30 21:06:09,170 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:06:19,198 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:06:29,214 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:06:39,244 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:06:49,265 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:06:59,782 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:07:09,809 WARNING Gagal membaca /system/resource/print: timed out
+2026-11-30 21:07:09,811 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:07:19,830 WARNING Gagal membaca /interface/print: timed out
+2026-11-30 21:07:19,831 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:07:29,880 WARNING Gagal membaca /ip/address/print: timed out
+2026-11-30 21:07:29,882 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:07:39,914 WARNING Gagal membaca /ip/route/print: timed out
+2026-11-30 21:07:39,915 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:07:49,942 WARNING Gagal membaca /ip/firewall/mangle/print: timed out
+2026-11-30 21:07:49,943 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:07:59,975 WARNING Gagal membaca /tool/netwatch/print: timed out
+2026-11-30 21:07:59,976 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:08:10,000 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:08:20,053 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:08:30,067 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:08:31,326 INFO Terhubung (read-only)
+2026-11-30 21:08:44,534 WARNING Gagal membaca /ip/address/print: The read operation timed out
+2026-11-30 21:08:44,535 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:08:54,548 WARNING Gagal membaca /ip/route/print: timed out
+2026-11-30 21:08:54,550 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:09:04,587 WARNING Gagal membaca /ip/firewall/mangle/print: timed out
+2026-11-30 21:09:04,589 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:09:12,604 INFO Terhubung (read-only)
+2026-11-30 21:09:53,616 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-11-30 21:09:53,618 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:10:03,641 WARNING Gagal membaca /ip/address/print: timed out
+2026-11-30 21:10:03,642 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:10:13,665 WARNING Gagal membaca /ip/route/print: timed out
+2026-11-30 21:10:13,670 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:10:25,668 INFO Terhubung (read-only)
+2026-11-30 21:10:49,205 WARNING Gagal membaca /ip/firewall/nat/print: The read operation timed out
+2026-11-30 21:10:49,208 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:10:59,263 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:11:09,294 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:11:19,343 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:11:29,368 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:11:39,391 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:11:49,926 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:11:59,958 WARNING Gagal membaca /system/resource/print: timed out
+2026-11-30 21:11:59,959 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:12:09,993 WARNING Gagal membaca /interface/print: timed out
+2026-11-30 21:12:09,994 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:12:20,037 WARNING Gagal membaca /ip/address/print: timed out
+2026-11-30 21:12:20,041 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:12:30,068 WARNING Gagal membaca /ip/route/print: timed out
+2026-11-30 21:12:30,069 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:12:40,079 WARNING Gagal membaca /ip/firewall/mangle/print: timed out
+2026-11-30 21:12:40,080 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:12:50,100 WARNING Gagal membaca /tool/netwatch/print: timed out
+2026-11-30 21:12:50,101 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:13:00,125 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:13:02,051 INFO Terhubung (read-only)
+2026-11-30 21:13:41,289 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-11-30 21:13:41,291 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:13:51,317 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:14:01,368 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:14:11,395 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:14:21,433 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:14:31,475 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:14:42,003 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:14:52,034 WARNING Gagal membaca /system/resource/print: timed out
+2026-11-30 21:14:52,035 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:14:59,576 INFO Terhubung (read-only)
+2026-11-30 21:15:09,586 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-11-30 21:15:09,588 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:15:27,706 WARNING Gagal membaca /ip/address/print: _ssl.c:1063: The handshake operation timed out
+2026-11-30 21:15:27,716 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:15:37,741 WARNING Gagal membaca /ip/route/print: timed out
+2026-11-30 21:15:37,742 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:15:47,776 WARNING Gagal membaca /ip/firewall/mangle/print: timed out
+2026-11-30 21:15:47,777 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:15:57,814 WARNING Gagal membaca /tool/netwatch/print: timed out
+2026-11-30 21:15:57,815 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:16:07,839 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:16:17,872 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:16:27,923 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:16:30,995 INFO Terhubung (read-only)
+2026-11-30 21:16:43,793 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-11-30 21:16:43,796 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:16:48,813 INFO Terhubung (read-only)
+2026-11-30 21:17:04,000 WARNING Gagal membaca /ip/route/print: The read operation timed out
+2026-11-30 21:17:04,001 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:17:15,432 INFO Terhubung (read-only)
+2026-11-30 21:17:49,583 WARNING Gagal membaca /ip/firewall/mangle/print: The read operation timed out
+2026-11-30 21:17:49,585 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:17:59,610 WARNING Gagal membaca /tool/netwatch/print: timed out
+2026-11-30 21:17:59,611 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:18:09,633 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:18:19,695 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:18:29,714 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:18:39,755 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:18:49,795 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:18:58,773 INFO Terhubung (read-only)
+2026-11-30 21:20:21,740 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-11-30 21:20:21,741 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:20:29,839 INFO Terhubung (read-only)
+2026-11-30 21:42:50,345 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:43:00,446 WARNING Gagal membaca /system/resource/print: timed out
+2026-11-30 21:43:00,447 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:43:10,472 WARNING Gagal membaca /interface/print: timed out
+2026-11-30 21:43:10,474 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:43:20,518 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:43:30,545 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 21:43:31,393 INFO Terhubung (read-only)
+2026-11-30 22:02:59,615 WARNING Gagal membaca /ip/firewall/mangle/print: The read operation timed out
+2026-11-30 22:02:59,617 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:03:09,681 WARNING Gagal membaca /tool/netwatch/print: timed out
+2026-11-30 22:03:09,682 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:03:19,711 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:03:29,751 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:03:39,874 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:03:41,286 INFO Terhubung (read-only)
+2026-11-30 22:20:21,458 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-11-30 22:20:21,460 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:20:31,516 WARNING Gagal membaca /ip/address/print: timed out
+2026-11-30 22:20:31,517 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:20:37,561 INFO Terhubung (read-only)
+2026-11-30 22:20:47,566 WARNING Gagal membaca /ip/route/print: The read operation timed out
+2026-11-30 22:20:47,567 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:20:57,658 INFO Terhubung (read-only)
+2026-11-30 22:21:50,614 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-11-30 22:21:50,615 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:21:53,405 INFO Terhubung (read-only)
+2026-11-30 22:35:02,639 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-11-30 22:35:02,641 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:35:12,375 INFO Terhubung (read-only)
+2026-11-30 22:36:45,560 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:36:55,581 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:37:06,102 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:37:16,131 WARNING Gagal membaca /system/resource/print: timed out
+2026-11-30 22:37:16,133 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 22:37:18,508 INFO Terhubung (read-only)
+2026-11-30 23:00:17,614 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 23:00:27,686 WARNING Gagal membaca /system/resource/print: timed out
+2026-11-30 23:00:27,687 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 23:00:37,705 WARNING Gagal membaca /interface/print: timed out
+2026-11-30 23:00:37,706 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 23:00:47,730 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 23:00:57,760 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 23:01:07,786 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-11-30 23:01:08,549 INFO Terhubung (read-only)
+2026-12-01 00:01:12,588 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-01 00:01:22,639 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-01 00:01:23,419 INFO Terhubung (read-only)
+2026-12-01 00:33:21,821 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-01 00:33:31,875 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-01 00:33:42,398 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-01 00:33:52,413 WARNING Gagal membaca /system/resource/print: timed out
+2026-12-01 00:33:52,414 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-01 00:34:02,427 WARNING Gagal membaca /interface/print: timed out
+2026-12-01 00:34:02,428 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-01 00:34:12,447 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-01 00:34:22,464 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-01 00:34:26,280 INFO Terhubung (read-only)
+2026-12-01 01:34:32,579 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-01 01:34:33,294 INFO Terhubung (read-only)

@@ -66,10 +66,10 @@
 | Skenario | Peran | Konfigurasi di file ini | Aktuator |
 |---|---|---|---|
 | **A** Baseline | pembanding | `scenario.name: A`, rasio statis 1:1:1, tanpa loop cepat | router produksi (statis) |
-| **B** k-sampel | pembanding | ganti C4 dengan aturan `k` berturut-turut (`04` §3 catatan) | gateway uji |
-| **C** CUSUM simetris | pembanding | C5 dengan `h↓ = h↑`, peta aksi sama | gateway uji |
-| **D** Usulan | diuji | konfigurasi penuh (`06` §5) | produksi/gateway |
-| **E** Acuan batas | bukan kandidat | FO utama + failover Starlink, tanpa CUSUM | gateway uji |
+| **B** k-sampel | pembanding | ganti C4 dengan aturan `k` berturut-turut (`04` §3 catatan) | mode bayangan (counterfactual) |
+| **C** CUSUM simetris | pembanding | C5 dengan `h↓ = h↑`, peta aksi sama | mode bayangan (counterfactual) |
+| **D** Usulan | diuji | konfigurasi penuh (`06` §5) | produksi |
+| **E** Acuan batas | bukan kandidat | FO utama + failover Starlink, tanpa CUSUM | mode bayangan (counterfactual) |
 
 **Konsekuensi arsitektur:** C4 dan C5 harus **dapat diganti kebijakan** tanpa
 mengubah C6–C9. Karena itu C4/C5 dipisah sebagai modul dengan antarmuka

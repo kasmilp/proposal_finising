@@ -377,8 +377,8 @@ def slide_contributions(prs):
          "pemetaan minimum.",
          "Pembeda: P13, P14, P21, P48 · ADR-05/06", "RQ3 · H1b · ablasi A6/A7"),
         ("K4", "Validasi FO+LEO bertahap", GREEN, GREEN_LIGHT,
-         "Replay deterministik → gateway uji paralel → mode bayangan → "
-         "produksi, dengan metrik paparan E, kapasitas tertahan U, frekuensi "
+         "Replay deterministik → mode bayangan (counterfactual) → produksi "
+         "aktif bertahap, dengan metrik paparan E, kapasitas tertahan U, frekuensi "
          "rekonfigurasi F, dan QoS sisi klien.",
          "Empiris (satu situs — generalisasi dibatasi)",
          "RQ4 · H1/H2 · produksi A vs D"),

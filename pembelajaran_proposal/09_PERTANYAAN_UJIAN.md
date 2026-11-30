@@ -60,7 +60,7 @@ File ini berisi **pertanyaan yang mungkin diajukan penguji** saat sidang proposa
 *Kunci:* Ada tradeoff E–U. Menurunkan E dengan agresif membuang kapasitas sehat (U naik). Karena itu dibandingkan E pada U setara / kurva E–U.
 
 **Q14. Bagaimana Anda memastikan perbandingan yang adil antar kebijakan?**
-*Kunci:* Replay offline (masukan identik), gateway uji paralel (kondisi jalur sama, serentak), variabel kontrol dikendalikan (klien & pola trafik identik), dan pengujian berjenjang.
+*Kunci:* Replay offline (masukan identik), mode bayangan (keputusan pembanding dihitung serentak dari stream probe yang sama), variabel kontrol dikendalikan (klien & pola trafik identik), dan pengujian berjenjang.
 
 ---
 

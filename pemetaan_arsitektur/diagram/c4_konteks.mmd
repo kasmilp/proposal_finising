@@ -14,7 +14,6 @@ flowchart TB
     end
 
     subgraph TEST["Zona uji"]
-        G1["Gateway uji paralel<br/>MikroTik ke-2 / mini-PC nftables"]
         CT["Klien uji + alat QoS"]
     end
 
@@ -27,5 +26,4 @@ flowchart TB
     K1 -->|"probe per WAN"| SLA
     K1 -->|"probe per WAN"| SLB
     OPS <-->|"HTTP LAN"| K1
-    R1 -.->|"port LAN cadangan"| G1
-    G1 --> CT
+    SW -.->|"jalur uji"| CT

@@ -190,20 +190,21 @@ timestamp rekaman.
 
 ---
 
-## 8. Interaksi dengan gateway uji paralel
+## 8. Perbandingan kebijakan selama mode bayangan
 
 ```
-                 ┌── R1 produksi ── kebijakan D (usulan) ──▶ pelanggan
-traffic mirror ──┤
-   (port LAN)    └── G1 uji ────── kebijakan B/C/E ──────▶ klien uji
+                 ┌── R1 produksi ── kebijakan D (usulan) ──▶ pelanggan (mode aktif)
+stream probe ────┤
+    (M target)   └── kebijakan B/C/E dihitung ulang dari stream yang sama ──▶ log
 ```
 
-- R1 menyalin trafik ke port cadangan (mirror/port-based) menuju G1.
-- G1 menjalankan kebijakan pembanding **pada kondisi jalur yang sama**.
-- Hasil QoS dari klien uji dibandingkan dengan klien produksi pada jendela waktu
+- Kontroler menjalankan D pada loop cepatnya; kebijakan pembanding dihitung
+  ulang (counterfactual) dari sampel probe yang sama, sehingga setiap kebijakan
+  menghadapi masukan identik tanpa perangkat atau jalur terpisah.
+- Hasil QoS klien produksi dibandingkan dengan hasil replay pada jendela waktu
   yang sama.
-- Gateway uji **tidak boleh** mengirim trafik balik ke WAN produksi dengan cara
-  yang mengganggu; ia memakai jalur sendiri atau dibatasi bandwidth.
+- Selama mode bayangan **tidak ada tulis** ke router (`write=0`); pembanding
+  tidak memerlukan kredensial atau antarmuka tambahan.
 
 ---
 

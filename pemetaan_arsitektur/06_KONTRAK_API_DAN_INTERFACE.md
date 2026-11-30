@@ -15,7 +15,7 @@
 | IF-3 | Kontroler (C11) | Router | HTTPS REST | ← | snapshot tabel koneksi |
 | IF-4 | Operator | Kontroler (C13) | HTTP/JSON | ⇄ | status, pause, rollback |
 | IF-5 | Peneliti | Kontroler | CLI/HTTP | ← | ekspor, replay |
-| IF-6 | Kontroler (C8/C9) | Gateway uji | SSH/REST | → | konfigurasi pembanding (opsional) |
+| IF-6 | Kontroler (C12) | Log pembanding | file/SQLite | → | hasil replay & mode bayangan (counterfactual) |
 | IF-7 | Host | Kontroler | file/env | → | konfigurasi & kredensial |
 
 ---
@@ -280,16 +280,18 @@ scenario:
 
 ---
 
-## 6. IF-6: Kontrak gateway uji
+## 6. IF-6: Kontrak pembanding mode bayangan
 
 | Aksi | Mekanisme | Tujuan |
 |---|---|---|
-| Terapkan kebijakan B/C/E | REST/SSH ke G1 | pembanding serentak |
-| Injeksi `tc netem` | SSH `tc qdisc` | gangguan terkendali |
-| Ambil hasil QoS | SSH/HTTP | ping, iperf3, speedtest |
-| Reset | SSH skrip | awal sesi bersih |
+| Terapkan kebijakan B/C/E (counterfactual) | modul kebijakan dalam proses kontroler | pembanding serentak dari stream probe yang sama |
+| Injeksi `tc netem` | SSH `tc qdisc` di K1 (jalur probe) | gangguan terkendali |
+| Ambil hasil QoS | HTTP/CLI klien uji | ping, iperf3, speedtest |
+| Reset | skrip | awal sesi bersih |
 
-Gateway uji **tidak boleh** memegang kredensial tulis router produksi R1.
+Perhitungan pembanding berjalan di dalam proses kontroler, sehingga ia **tidak
+memegang kredensial tulis** router produksi R1 maupun antarmuka jaringan
+tambahan apa pun.
 
 ---
 

@@ -260,13 +260,10 @@ def d01():
     elbow(ax, [(4.15, 4.92), (3.70, 4.92), (3.70, 4.13), (3.40, 4.13)], color=TEAL)
     arrow(ax, (2.125, 3.68), (2.125, 3.30), color=TEAL)
 
-    box(ax, 0.85, 1.20, 2.55, 0.95, "Gateway uji", "MikroTik ke-2 / nftables",
+    box(ax, 0.85, 1.20, 2.55, 0.95, "Klien uji", "ping · iperf3 · speedtest",
         AMBER, AMBER_T, 8.6, 6.4, dash=True)
-    box(ax, 0.85, 0.10, 2.55, 0.90, "Klien uji", "ping · iperf3 · speedtest",
-        AMBER, AMBER_T, 8.6, 6.4, dash=True)
-    elbow(ax, [(4.15, 4.70), (3.55, 4.70), (3.55, 1.68), (3.40, 1.68)],
+    elbow(ax, [(0.85, 4.13), (0.55, 4.13), (0.55, 1.68), (0.85, 1.68)],
           color=AMBER, dashed=True)
-    arrow(ax, (2.125, 1.20), (2.125, 1.00), color=AMBER, dashed=True)
 
     box(ax, 7.55, 2.20, 6.05, 2.00, "Server Kontroler",
         ["sensing · CUSUM · ambang sadar biaya",
@@ -282,7 +279,7 @@ def d01():
 
     legend(ax, 0.90, 6.14, [
         ("solid", "trafik data produksi", TEAL),
-        ("dash", "jalur uji / port cadangan", AMBER),
+        ("dash", "jalur uji (klien uji)", AMBER),
         ("dotted", "probe keluar per WAN", INDIGO),
     ], gap=0.27)
     save(fig, "01_konteks.png")
@@ -585,16 +582,16 @@ def d05():
         va="bottom")
 
     # --- kuadran bawah kanan: zona uji
-    band(ax, 6.60, 0.30, 7.50, 5.45, "ZONA UJI · 10.98.0.0/24", AMBER, "#FFFDF9",
-         "pembanding B / C / E")
-    box(ax, 6.88, 3.52, 3.25, 1.02, "Gateway uji",
-        "MikroTik ke-2 / mini-PC nftables", AMBER, AMBER_T, 8.1, 5.9, dash=True)
+    band(ax, 6.60, 0.30, 7.50, 5.45, "ZONA UJI (via switch client)", AMBER,
+         "#FFFDF9", "pembanding B / C / E dihitung di kontroler")
+    box(ax, 6.88, 3.52, 3.25, 1.02, "Mode bayangan",
+        "pembanding dari stream probe sama", AMBER, AMBER_T, 8.1, 5.9, dash=True)
     box(ax, 6.88, 1.88, 3.25, 0.95, "Klien uji", "ping · iperf3 · speedtest",
         AMBER, AMBER_T, 8.1, 6.3, dash=True)
     arrow(ax, (8.50, 3.52), (8.50, 2.83), color=AMBER, dashed=True)
 
     box(ax, 10.55, 1.88, 3.30, 2.66, "Titik injeksi gangguan", [
-        "• tc netem loss / delay",
+        "• tc netem pada jalur probe",
         "• cabut daya / halang dish",
         "• flap periodik",
         "• putus kabel FO",
@@ -602,12 +599,12 @@ def d05():
         "Aturan: tidak pernah pada",
         "jalur produksi pelanggan."], AMBER, WHITE, 7.5, 6.1)
 
-    txt(ax, 6.90, 4.76, "port LAN cadangan (ether10) bisa di-mirror ke gateway uji",
+    txt(ax, 6.90, 4.76, "pembanding dihitung dari stream probe yang sama (counterfactual)",
         size=6.2, color=AMBER_D, bold=True, va="bottom")
 
     legend(ax, 6.92, 1.28, [
         ("solid", "trafik data produksi", TEAL),
-        ("dash", "jalur uji / port cadangan", AMBER),
+        ("dash", "jalur uji (klien uji)", AMBER),
     ], gap=0.30)
     save(fig, "05_deployment.png")
 

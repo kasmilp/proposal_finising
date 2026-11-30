@@ -15,9 +15,9 @@
 - Probe aktif multi-target (`M = 2`), model observasi/LLR, CUSUM dua arah,
   ambang asimetris sadar biaya, peta aksi SRLG, kuantisasi hash minimal-remap.
 - Penyimpanan deret waktu + log keputusan + metrik E/U/F.
-- Gateway uji paralel untuk menjalankan kebijakan pembanding (B, C, E) tanpa
-  menyentuh trafik pelanggan.
-- Prosedur rollout: replay offline → gateway uji → shadow mode → aktif.
+- Penilaian kebijakan pembanding (B, C, E) melalui replay dan mode bayangan
+  pada stream probe yang sama, tanpa menyentuh trafik pelanggan.
+- Prosedur rollout: replay offline → mode bayangan → aktif bertahap.
 
 **Tidak termasuk (di luar lingkup fase ini):**
 
@@ -37,7 +37,6 @@
 | **Peneliti** | manusia | data E/U/F bersih, eksperimen dapat diulang | replay, ekspor data, ganti konfigurasi |
 | **Pelanggan RT/RW Net** | manusia | koneksi baru tidak jatuh ke jalur buruk | tidak langsung (menerima dampak) |
 | **Router produksi** | sistem | meneruskan paket, mengeksekusi pemetaan | REST API baca/tulis |
-| **Gateway uji** | sistem | menjalankan kebijakan pembanding | API/injeksi gangguan |
 | **ISP (IndiHome, Starlink)** | eksternal | — | menyediakan jalur; kualitas berubah tanpa kendali kita |
 | **Cron / timer host** | sistem | memicu loop lambat & housekeeping | systemd timer |
 
@@ -96,7 +95,6 @@ ada di skenario A–E (`../pembelajaran_proposal/07_SKENARIO_DAN_HIPOTESIS.md`).
 |---|---|---|---|
 | Router produksi | keluar | HTTPS REST | probe statistik, tulis routing-mark |
 | Tabel koneksi | masuk | REST `/ip/firewall/connection` (snapshot) | λ, L, byte, dst |
-| Gateway uji | keluar | REST/SSH | konfigurasi pembanding |
 | Operator | masuk | HTTP dashboard (LAN) | status, riwayat, aksi |
 | Peneliti | masuk | CLI + ekspor CSV/Parquet | sampel, keputusan, metrik |
 | NTP | masuk | UDP 123 | waktu |
