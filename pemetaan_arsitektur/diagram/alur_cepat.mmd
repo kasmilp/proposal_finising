@@ -1,0 +1,42 @@
+sequenceDiagram
+    autonumber
+    participant S as Scheduler (C1)
+    participant P as Probe runner (C2)
+    participant O as Observation (C3)
+    participant C as CUSUM (C4)
+    participant T as Threshold (C5)
+    participant M as Action mapper (C6)
+    participant Q as Quantizer (C7)
+    participant F as Safety (C8)
+    participant X as Actuator (C9)
+    participant D as Store (C10)
+
+    S->>P: cycle_k, t_mono
+    P->>P: probe M target × 3 jalur (paralel)
+    P->>O: rtt_ms, loss per jalur
+    O->>O: pola y → LLR
+    O->>C: llr
+    C->>C: S↓ atau S↑ (sesuai status)
+    C->>T: ambil h↓/h↑ versi aktif
+    C->>D: simpan probe_sample + cusum_state
+
+    alt tidak ada transisi
+        C-->>S: selesai — 0 tulis ke router
+    else transisi status
+        C->>M: status[] baru
+        M->>Q: w_target[]
+        Q->>Q: target bucket + minimal remap
+        Q->>F: bucket_map, remap_count, bucket_delta
+        F->>F: cek S1..S7 (invarian, batas, mode)
+        alt ditolak
+            F-->>S: tolak + alarm
+        else izin
+            F->>X: bucket_map baru
+            X->>X: diff → tulis batch → baca-balik
+            alt verifikasi gagal
+                X->>X: rollback last-known-good
+            end
+            X->>D: decision_log (write, latency, verify)
+            X-->>S: selesai
+        end
+    end

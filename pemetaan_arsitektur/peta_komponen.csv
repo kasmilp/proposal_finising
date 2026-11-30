@@ -1,0 +1,15 @@
+id,nama,lapisan,tanggung_jawab,masukan,keluaran,state,mode_gagal,file_rujukan
+C1,Scheduler & clock,L2,"Membangunkan siklus probe; menjaga cycle_k monotonik","dt, jam NTP","tiket siklus cycle_k","cycle_k terakhir","skip siklus; alarm LOOP_STALLED",03
+C2,Probe runner,L2,"Mengukur RTT/loss M target per jalur","daftar target per jalur","probe_sample[]","target terakhir","sampel invalid; probe_fault",03
+C3,Observation model,L2,"Mengubah pola bad menjadi LLR","probe_sample[]","y, llr","-","tolak konfigurasi bila tabel tidak lengkap",03
+C4,CUSUM engine,L3,"Mengakumulasi bukti dan mendeteksi pelanggaran ambang","llr, status","S_down, S_up, transisi","S↓ S↑ status","pulihkan state; TIDAK_DIKETAHUI bila hilang",03
+C5,Threshold policy,L3,"Menghitung h↓/h↑ dari biaya dan headroom","lambda, L, G, H, nu, biaya","h↓, h↑ + versi","ambang aktif","pakai ambang terakhir (stale) + clamp",03
+C6,Action mapper,L3,"Status -> bobot target (SRLG-aware)","status semua jalur","w_target, redirects","-","fail closed bila SRLG tidak lengkap",03
+C7,Quantizer,L3,"Bobot -> N bucket dengan remap minimal","w_target, bucket_map lama","bucket_map, remap_count, bucket_delta","-","tolak perubahan N saat runtime; cold start nominal",03
+C8,Safety supervisor,L4,"Validasi invarian; gerbang terakhir sebelum tulis","bucket_map baru, konteks","izin/tolak","penghitung galat; frozen","tolak + alarm; tahan tulis",03
+C9,Actuator adapter,L4,"Satu-satunya penulis ke router; diff + verifikasi","diff bucket","hasil tulis, latency, verify","koneksi API; mode","retry backoff -> rollback last-known-good",03
+C10,Store,L5,"Menyimpan state, sampel, log, peta","semua kejadian","query data","SQLite WAL","hentikan tulis router bila disk penuh",03
+C11,Slow-loop estimator,L5,"Estimasi lambda, L, G, H, beta(H)","tabel koneksi, kapasitas","connection_stats, threshold_history","estimasi terakhir","pertahankan estimasi lama (stale)",03
+C12,Audit & metrics,L5,"Menghitung E, U, F, tunda, alarm palsu","sampel + decision_log","metrics_hourly","agregat per jam","laporkan coverage; jangan interpolasi",03
+C13,Ops API & dashboard,L5,"Status, riwayat, kontrol pause/rollback","query HTTP","JSON/HTML","sesi, status","tidak pernah menulis langsung ke router",03
+C14,Config manager,semua,"Memuat, memvalidasi, memberi versi konfigurasi","file konfigurasi","config berversi","versi aktif","jangan start loop cepat bila invalid",03

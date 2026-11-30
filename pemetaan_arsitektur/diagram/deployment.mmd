@@ -1,0 +1,37 @@
+flowchart TB
+    subgraph MGMT["LAN Manajemen — VLAN 99 · 10.99.0.0/24"]
+        RT["Router produksi<br/>10.99.0.2<br/>REST 443"]
+        SRV["Server kontroler<br/>10.99.0.10<br/>ctrl-fast · ctrl-api · timers"]
+        OPC["Operator<br/>browser → :8080"]
+    end
+
+    subgraph PROBE["VLAN Probe — 10.97.0.0/24"]
+        ETH1["Kontroler eth1<br/>10.97.0.10"]
+        RTP["Router probe gateway<br/>10.97.0.1"]
+    end
+
+    subgraph WAN["Jalur WAN"]
+        W1["WAN1 FO"]
+        W2["WAN2 Starlink A"]
+        W3["WAN3 Starlink B"]
+    end
+
+    subgraph TEST["Zona uji — 10.98.0.0/24"]
+        G1["Gateway uji"]
+        CT["Klien uji"]
+    end
+
+    subgraph LANC["LAN Pelanggan — 10.10.0.0/24"]
+        SW["Switch client"]
+        CP["Pelanggan"]
+    end
+
+    SRV --- RT
+    OPC --- SRV
+    SRV --- ETH1 --- RTP --- RT
+    RT --- W1
+    RT --- W2
+    RT --- W3
+    RT -.->|"port cadangan"| G1
+    G1 --- CT
+    RT --- SW --- CP

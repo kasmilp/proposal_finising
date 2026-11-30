@@ -1,0 +1,31 @@
+flowchart TB
+    subgraph EXT["Jalur eksternal"]
+        FO["IndiHome — FO<br/>WAN1 · G_FO"]
+        SLA["Starlink A — LEO<br/>WAN2 · G_LEO"]
+        SLB["Starlink B — LEO<br/>WAN3 · G_LEO"]
+    end
+
+    subgraph PROD["Zona produksi"]
+        R1["Router MikroTik produksi<br/>PCC + routing-mark<br/>data plane"]
+        SW["Switch client"]
+        CU["Pelanggan RT/RW Net"]
+        K1["Server Kontroler<br/>probe · CUSUM · ambang ·<br/>peta aksi · kuantisasi · audit"]
+        OPS["Operator<br/>dashboard / pause / rollback"]
+    end
+
+    subgraph TEST["Zona uji"]
+        G1["Gateway uji paralel<br/>MikroTik ke-2 / mini-PC nftables"]
+        CT["Klien uji + alat QoS"]
+    end
+
+    FO --> R1
+    SLA --> R1
+    SLB --> R1
+    R1 --> SW --> CU
+    R1 <-->|"REST API (baca/tulis)"| K1
+    K1 -->|"probe per WAN"| FO
+    K1 -->|"probe per WAN"| SLA
+    K1 -->|"probe per WAN"| SLB
+    OPS <-->|"HTTP LAN"| K1
+    R1 -.->|"port LAN cadangan"| G1
+    G1 --> CT

@@ -1,0 +1,37 @@
+flowchart LR
+    subgraph CTRL["Server Kontroler (Ubuntu 22.04)"]
+        direction TB
+        SCH["C1 Scheduler"]
+        PRB["C2 Probe runner"]
+        MOD["C3 Observation / LLR"]
+        CUS["C4 CUSUM"]
+        THR["C5 Threshold policy"]
+        ACT["C6 Action mapper (SRLG)"]
+        QNT["C7 Quantizer Q_N"]
+        SAF["C8 Safety supervisor"]
+        ADA["C9 Actuator adapter"]
+        STR[("C10 Store<br/>SQLite WAL")]
+        SLW["C11 Slow-loop estimator"]
+        AUD["C12 Audit & metrics"]
+        API["C13 Ops API"]
+        CFG["C14 Config manager"]
+    end
+
+    RT["Router produksi<br/>PCC / mangle / route"]
+    DASH["Dashboard operator"]
+
+    SCH --> PRB --> MOD --> CUS --> THR
+    THR -->|"transisi"| ACT --> QNT --> SAF --> ADA --> RT
+    CUS <--> STR
+    THR <--> STR
+    QNT <--> STR
+    ADA --> STR
+    STR --> SLW --> THR
+    STR --> AUD
+    API <--> STR
+    DASH <--> API
+    CFG --> SCH
+    CFG --> THR
+    CFG --> QNT
+    CFG --> SAF
+    PRB --> STR

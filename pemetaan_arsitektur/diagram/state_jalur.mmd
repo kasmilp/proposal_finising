@@ -1,0 +1,23 @@
+stateDiagram-v2
+    [*] --> TIDAK_DIKETAHUI
+
+    TIDAK_DIKETAHUI --> SEHAT: k siklus valid & S↓ < h↓
+    TIDAK_DIKETAHUI --> DIEVAKUASI: S↓ >= h↓
+
+    SEHAT --> DIEVAKUASI: S↓ >= h↓
+    DIEVAKUASI --> SEHAT: S↑ >= h↑
+
+    SEHAT --> TIDAK_DIKETAHUI: data invalid > K siklus
+    DIEVAKUASI --> TIDAK_DIKETAHUI: data invalid > K siklus
+
+    note right of TIDAK_DIKETAHUI
+        Diperlakukan SEHAT untuk peta aksi
+        (provisional=true), tetapi tidak
+        memicu tulis sampai data valid.
+    end note
+
+    note right of DIEVAKUASI
+        Porsi dialihkan sesuai SRLG:
+        Starlink → FO.
+        Hanya koneksi baru terpengaruh.
+    end note
