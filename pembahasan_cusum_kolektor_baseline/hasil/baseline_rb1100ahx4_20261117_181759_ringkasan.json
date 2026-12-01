@@ -1,0 +1,475 @@
+{
+  "file": [
+    "baseline_rb1100ahx4_20261117_181759.jsonl"
+  ],
+  "parameter": {
+    "cycle_s": 6,
+    "median_window_s": 900,
+    "rtt_margin_ms": 30.0,
+    "heavy_rtt_margin_ms": 100.0,
+    "heavy_loss_pct": 50.0,
+    "calib_cycles": 1500,
+    "target_arl_cycles": 720.0,
+    "asym": 4.0,
+    "k_samples": 3,
+    "ep_min": 3,
+    "llr_mode": "pola"
+  },
+  "probe": {
+    "terbaca": 174352,
+    "terpakai": 174352
+  },
+  "bobot_byte": {
+    "ether1-ISP-A": 0.3216,
+    "ether2-ISP-B": 0.3004,
+    "ether3-ISP-C": 0.378
+  },
+  "antarmuka": {
+    "ether1-ISP-A": {
+      "siklus": 11719,
+      "rentang": [
+        "2026-11-17T10:18:00+00:00",
+        "2026-11-18T06:11:06+00:00"
+      ],
+      "M_target": 2,
+      "siklus_berat": 185,
+      "model_observasi": {
+        "q0": 0.0147,
+        "q1": 0.4457,
+        "llr": {
+          "b=0": -1.151,
+          "b=1": 2.838,
+          "b=2": 6.826
+        }
+      },
+      "ambang": {
+        "h_down": 16.5,
+        "h_up": 66.0,
+        "arl_terukur": null,
+        "sapuan": [
+          {
+            "h": 1.0,
+            "arl": 34.5,
+            "alarms": 41
+          },
+          {
+            "h": 1.5,
+            "arl": 34.5,
+            "alarms": 41
+          },
+          {
+            "h": 2.0,
+            "arl": 34.5,
+            "alarms": 41
+          },
+          {
+            "h": 2.5,
+            "arl": 34.5,
+            "alarms": 41
+          },
+          {
+            "h": 3.0,
+            "arl": 113.6,
+            "alarms": 10
+          },
+          {
+            "h": 3.5,
+            "arl": 113.6,
+            "alarms": 10
+          },
+          {
+            "h": 4.0,
+            "arl": 113.6,
+            "alarms": 10
+          },
+          {
+            "h": 4.5,
+            "arl": 113.6,
+            "alarms": 10
+          },
+          {
+            "h": 5.0,
+            "arl": 142.0,
+            "alarms": 8
+          },
+          {
+            "h": 5.5,
+            "arl": 142.0,
+            "alarms": 8
+          },
+          {
+            "h": 6.0,
+            "arl": 156.0,
+            "alarms": 4
+          },
+          {
+            "h": 6.5,
+            "arl": 156.0,
+            "alarms": 4
+          }
+        ]
+      },
+      "episode": 22,
+      "metrik": {
+        "A": {
+          "E_raw": 245,
+          "U_raw": 0,
+          "n": 11719,
+          "transisi": 0,
+          "alarm_palsu": 0,
+          "episode": 22,
+          "episode_terdeteksi": 0,
+          "tunda_rata2_detik": null,
+          "F_per_jam": 0.0
+        },
+        "B": {
+          "E_raw": 215,
+          "U_raw": 46,
+          "n": 11719,
+          "transisi": 22,
+          "alarm_palsu": 0,
+          "episode": 22,
+          "episode_terdeteksi": 22,
+          "tunda_rata2_detik": 12.0,
+          "F_per_jam": 1.106
+        },
+        "C": {
+          "E_raw": 230,
+          "U_raw": 119,
+          "n": 11719,
+          "transisi": 8,
+          "alarm_palsu": 0,
+          "episode": 22,
+          "episode_terdeteksi": 8,
+          "tunda_rata2_detik": 14.2,
+          "F_per_jam": 0.402
+        },
+        "D": {
+          "E_raw": 221,
+          "U_raw": 458,
+          "n": 11719,
+          "transisi": 8,
+          "alarm_palsu": 0,
+          "episode": 22,
+          "episode_terdeteksi": 8,
+          "tunda_rata2_detik": 14.2,
+          "F_per_jam": 0.402
+        }
+      },
+      "bobot_byte": 0.3216
+    },
+    "ether2-ISP-B": {
+      "siklus": 11718,
+      "rentang": [
+        "2026-11-17T10:18:00+00:00",
+        "2026-11-18T06:11:06+00:00"
+      ],
+      "M_target": 2,
+      "siklus_berat": 177,
+      "model_observasi": {
+        "q0": 0.0164,
+        "q1": 0.4766,
+        "llr": {
+          "b=0": -1.262,
+          "b=1": 2.741,
+          "b=2": 6.744
+        }
+      },
+      "ambang": {
+        "h_down": 10.0,
+        "h_up": 40.0,
+        "arl_terukur": 1075.0,
+        "sapuan": [
+          {
+            "h": 1.0,
+            "arl": 31.2,
+            "alarms": 45
+          },
+          {
+            "h": 1.5,
+            "arl": 31.2,
+            "alarms": 45
+          },
+          {
+            "h": 2.0,
+            "arl": 31.2,
+            "alarms": 45
+          },
+          {
+            "h": 2.5,
+            "arl": 31.2,
+            "alarms": 45
+          },
+          {
+            "h": 3.0,
+            "arl": 107.5,
+            "alarms": 10
+          },
+          {
+            "h": 3.5,
+            "arl": 107.5,
+            "alarms": 10
+          },
+          {
+            "h": 4.0,
+            "arl": 107.5,
+            "alarms": 10
+          },
+          {
+            "h": 4.5,
+            "arl": 134.4,
+            "alarms": 8
+          },
+          {
+            "h": 5.0,
+            "arl": 134.4,
+            "alarms": 8
+          },
+          {
+            "h": 5.5,
+            "arl": 179.2,
+            "alarms": 6
+          },
+          {
+            "h": 6.0,
+            "arl": 179.2,
+            "alarms": 6
+          },
+          {
+            "h": 6.5,
+            "arl": 179.2,
+            "alarms": 6
+          }
+        ]
+      },
+      "episode": 18,
+      "metrik": {
+        "A": {
+          "E_raw": 246,
+          "U_raw": 0,
+          "n": 11718,
+          "transisi": 0,
+          "alarm_palsu": 0,
+          "episode": 18,
+          "episode_terdeteksi": 0,
+          "tunda_rata2_detik": null,
+          "F_per_jam": 0.0
+        },
+        "B": {
+          "E_raw": 215,
+          "U_raw": 36,
+          "n": 11718,
+          "transisi": 17,
+          "alarm_palsu": 0,
+          "episode": 18,
+          "episode_terdeteksi": 17,
+          "tunda_rata2_detik": 12.0,
+          "F_per_jam": 0.855
+        },
+        "C": {
+          "E_raw": 204,
+          "U_raw": 142,
+          "n": 11718,
+          "transisi": 19,
+          "alarm_palsu": 5,
+          "episode": 18,
+          "episode_terdeteksi": 14,
+          "tunda_rata2_detik": 9.4,
+          "F_per_jam": 0.955
+        },
+        "D": {
+          "E_raw": 191,
+          "U_raw": 616,
+          "n": 11718,
+          "transisi": 19,
+          "alarm_palsu": 5,
+          "episode": 18,
+          "episode_terdeteksi": 14,
+          "tunda_rata2_detik": 9.4,
+          "F_per_jam": 0.955
+        }
+      },
+      "bobot_byte": 0.3004
+    },
+    "ether3-ISP-C": {
+      "siklus": 11728,
+      "rentang": [
+        "2026-11-17T10:18:00+00:00",
+        "2026-11-18T06:11:06+00:00"
+      ],
+      "M_target": 2,
+      "siklus_berat": 121,
+      "model_observasi": {
+        "q0": 0.0013,
+        "q1": 0.9765,
+        "llr": {
+          "b=0": -7.501,
+          "b=1": 2.844,
+          "b=2": 13.189
+        }
+      },
+      "ambang": {
+        "h_down": 6.0,
+        "h_up": 24.0,
+        "arl_terukur": null,
+        "sapuan": [
+          {
+            "h": 1.0,
+            "arl": 284.2,
+            "alarms": 4
+          },
+          {
+            "h": 1.5,
+            "arl": 284.2,
+            "alarms": 4
+          },
+          {
+            "h": 2.0,
+            "arl": 284.2,
+            "alarms": 4
+          },
+          {
+            "h": 2.5,
+            "arl": 284.2,
+            "alarms": 4
+          },
+          {
+            "h": 3.0,
+            "arl": 475.0,
+            "alarms": 1
+          },
+          {
+            "h": 3.5,
+            "arl": 475.0,
+            "alarms": 1
+          },
+          {
+            "h": 4.0,
+            "arl": 475.0,
+            "alarms": 1
+          },
+          {
+            "h": 4.5,
+            "arl": 475.0,
+            "alarms": 1
+          },
+          {
+            "h": 5.0,
+            "arl": 475.0,
+            "alarms": 1
+          },
+          {
+            "h": 5.5,
+            "arl": 475.0,
+            "alarms": 1
+          },
+          {
+            "h": 6.0,
+            "arl": null,
+            "alarms": 0
+          },
+          {
+            "h": 6.5,
+            "arl": null,
+            "alarms": 0
+          }
+        ]
+      },
+      "episode": 3,
+      "metrik": {
+        "A": {
+          "E_raw": 126,
+          "U_raw": 0,
+          "n": 11728,
+          "transisi": 0,
+          "alarm_palsu": 0,
+          "episode": 3,
+          "episode_terdeteksi": 0,
+          "tunda_rata2_detik": null,
+          "F_per_jam": 0.0
+        },
+        "B": {
+          "E_raw": 33,
+          "U_raw": 6,
+          "n": 11728,
+          "transisi": 3,
+          "alarm_palsu": 0,
+          "episode": 3,
+          "episode_terdeteksi": 3,
+          "tunda_rata2_detik": 12.0,
+          "F_per_jam": 0.151
+        },
+        "C": {
+          "E_raw": 29,
+          "U_raw": 0,
+          "n": 11728,
+          "transisi": 4,
+          "alarm_palsu": 1,
+          "episode": 3,
+          "episode_terdeteksi": 3,
+          "tunda_rata2_detik": 8.0,
+          "F_per_jam": 0.201
+        },
+        "D": {
+          "E_raw": 29,
+          "U_raw": 12,
+          "n": 11728,
+          "transisi": 4,
+          "alarm_palsu": 1,
+          "episode": 3,
+          "episode_terdeteksi": 3,
+          "tunda_rata2_detik": 8.0,
+          "F_per_jam": 0.201
+        }
+      },
+      "bobot_byte": 0.378
+    }
+  },
+  "metrik_agregat": {
+    "A": {
+      "nama": "PCC statis (selalu SEHAT)",
+      "E": 0.01709,
+      "U": 0.0,
+      "F_per_jam": 0.0,
+      "transisi": 0,
+      "alarm_palsu": 0,
+      "episode": 43,
+      "episode_terdeteksi": 0,
+      "tunda_rata2_detik": null
+    },
+    "B": {
+      "nama": "Histeresis k-sampel-berturut",
+      "E": 0.01247,
+      "U": 0.00238,
+      "F_per_jam": 2.11,
+      "transisi": 42,
+      "alarm_palsu": 0,
+      "episode": 43,
+      "episode_terdeteksi": 42,
+      "tunda_rata2_detik": 12.0
+    },
+    "C": {
+      "nama": "CUSUM dua arah simetris (h = h)",
+      "E": 0.01247,
+      "U": 0.0069,
+      "F_per_jam": 1.56,
+      "transisi": 31,
+      "alarm_palsu": 6,
+      "episode": 43,
+      "episode_terdeteksi": 25,
+      "tunda_rata2_detik": 10.8
+    },
+    "D": {
+      "nama": "CUSUM dua arah asimetris (hup = asym*hdown) - usulan",
+      "E": 0.01189,
+      "U": 0.02874,
+      "F_per_jam": 1.56,
+      "transisi": 31,
+      "alarm_palsu": 6,
+      "episode": 43,
+      "episode_terdeteksi": 25,
+      "tunda_rata2_detik": 10.8
+    }
+  },
+  "durasi_jam": 19.89
+}
