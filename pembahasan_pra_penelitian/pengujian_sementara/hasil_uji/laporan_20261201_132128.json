@@ -1,0 +1,122 @@
+{
+  "waktu_utc": "20261201_132128",
+  "argumen": {
+    "koneksi": false,
+    "cepat": false
+  },
+  "python": "3.11.9",
+  "hasil": [
+    {
+      "id": "T1",
+      "nama": "lingkungan & pustaka",
+      "status": "PASS",
+      "detail": {
+        "python": "3.11.9",
+        "librouteros": "librouteros"
+      },
+      "detik": 0.0
+    },
+    {
+      "id": "T2",
+      "nama": "data mentah (file 13 Nov)",
+      "status": "PASS",
+      "detail": {
+        "baris": 19706,
+        "probe": 17742,
+        "kind": [
+          "address",
+          "error",
+          "ethernet",
+          "group",
+          "identity",
+          "interface",
+          "mangle",
+          "meta",
+          "nat",
+          "netwatch",
+          "probe",
+          "resource",
+          "route",
+          "service"
+        ],
+        "MB": 15.6
+      },
+      "detik": 0.25
+    },
+    {
+      "id": "T3",
+      "nama": "skema record probe",
+      "status": "PASS",
+      "detail": {
+        "record diperiksa": 50,
+        "field": [
+          "interface",
+          "target",
+          "success",
+          "rtt_ms",
+          "packet_loss",
+          "ts_utc"
+        ]
+      },
+      "detik": 0.0
+    },
+    {
+      "id": "T4",
+      "nama": "replay CUSUM penuh + SHA",
+      "status": "PASS",
+      "detail": {
+        "durasi_jam": 2.21,
+        "E": {
+          "A": 0.10122,
+          "B": 0.05705,
+          "C": 0.09986,
+          "D": 0.09734
+        },
+        "F/jam": {
+          "B": 30.75,
+          "C": 0.9,
+          "D": 0.9
+        },
+        "sha": "363713DEBE67A408"
+      },
+      "detik": 0.72
+    },
+    {
+      "id": "T5",
+      "nama": "figure artikel ilmiah",
+      "status": "PASS",
+      "detail": {
+        "ukuran": [
+          1818,
+          2634
+        ],
+        "latar_putih": "92.3%"
+      },
+      "detik": 3.58
+    },
+    {
+      "id": "T6",
+      "nama": "docx proposal (RM/gateway/Gambar 11)",
+      "status": "PASS",
+      "detail": {
+        "paragraf": 335,
+        "gateway_uji": 0,
+        "rm_baru": true,
+        "caption": "Gambar 11"
+      },
+      "detik": 0.34
+    },
+    {
+      "id": "T7",
+      "nama": "koneksi kolektor",
+      "status": "SKIP",
+      "detail": "tanpa --koneksi",
+      "detik": 0
+    }
+  ],
+  "ringkasan": {
+    "pass": 6,
+    "skip": 1,
+    "fail": 0
+  }
+}
