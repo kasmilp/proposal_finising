@@ -94,8 +94,8 @@ Ini menjelaskan mengapa klaim generalisasi harus hati-hati (kuasi-eksperimental)
 ```
 Rumusan masalah
    │
-   ├─ "Apakah asimetri dari biaya menurunkan E & F?" → H1 → D vs B, D vs C
-   └─ "Apakah memperbaiki QoS?"                     → H2 → D vs A
+   ├─ "Apakah ambang asimetris menurunkan E & F pada U setara?" → H1 → D vs B, D vs C
+   └─ "Apakah memperbaiki QoS tanpa mengurangi pemanfaatan jalur sehat?" → H2 → D vs A
 ```
 
 ---

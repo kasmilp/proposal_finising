@@ -329,8 +329,8 @@ def slide_problem(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     set_bg(s, BG)
     header(s, "Rumusan masalah", "Satu pertanyaan utama, empat aspek operasional",
-           "Subbab 1.3 — dirumuskan sebagai satu kalimat panjang; dipecah menjadi "
-           "empat aspek yang masing-masing punya jawaban rancangan.", 5,
+           "Subbab 1.3 — satu pertanyaan tunggal yang dipecah menjadi empat "
+           "aspek; tiap aspek punya jawaban rancangan.", 5,
            footer=FOOTER)
 
     # pertanyaan utama
@@ -339,18 +339,12 @@ def slide_problem(prs):
     add_text(s, 0.84, 1.84, 4.0, 0.24, "PERTANYAAN UTAMA", size=8.8,
              color="F3C98B", bold=True, spacing=120)
     add_text(s, 0.84, 2.12, 11.7, 1.55,
-             "«Bagaimana merancang lapisan keputusan pada pembagian beban "
-             "per-koneksi jaringan multi-WAN heterogen (1 jalur fiber optic + "
-             "2 jalur satelit LEO Starlink) agar mampu mendeteksi degradasi dan "
-             "pemulihan secara sekuensial dari probe yang bising, menetapkan ambang "
-             "evakuasi dan pemulihan secara asimetris berdasarkan biaya keputusan "
-             "salah, biaya penundaan, komitmen koneksi, dan headroom kapasitas, "
-             "memperhitungkan risiko degradasi bersama antarjalur, serta "
-             "menerjemahkannya ke rasio yang dapat direalisasikan PCC dengan "
-             "perubahan pemetaan seminimal mungkin — sehingga paparan (E) dan "
-             "frekuensi rekonfigurasi (F) lebih rendah tanpa menahan kapasitas "
-             "jalur sehat secara berlebihan?»",
-             size=10.4, color=WHITE, line_spacing=1.16)
+             "«Bagaimana memodifikasi keputusan pembagian beban per-koneksi "
+             "multi-WAN agar adaptif terhadap degradasi dan pemulihan, berbasis "
+             "ambang asimetris, risiko antarjalur, dan kapasitas cadangan, serta "
+             "menghasilkan rasio PCC dengan perubahan pemetaan minimal tanpa "
+             "mengurangi pemanfaatan jalur sehat?»",
+             size=13, color=WHITE, line_spacing=1.22)
 
     # empat aspek
     aspects = [
@@ -386,7 +380,8 @@ def slide_problem(prs):
     add_text(s, 0.80, 6.40, 11.7, 0.3,
              "Hasil yang diuji: E dan F lebih rendah daripada PCC statis, "
              "histeresis k-sampel, dan CUSUM simetris pada U setara — "
-             "diuji lewat H1 (D vs B, D vs C) dan H2 (D vs A).",
+             "pemanfaatan jalur sehat tidak dikurangi berlebihan — lewat "
+             "H1 (D vs B, D vs C) dan H2 (D vs A).",
              size=9.4, color=TEAL_DARK, bold=True, align=PP_ALIGN.CENTER)
 
 
@@ -735,10 +730,14 @@ def main():
         "kontribusi dengan panah berwarna. Klaim paling defensible: ambang dari "
         "biaya komitmen per-koneksi + headroom yang diterjemahkan ke rasio hash "
         "sadar SRLG — peringkat K2 > K3 > K1 > K4.",
-        "Rumusan masalah 1.3 adalah satu kalimat panjang; dipecah jadi empat "
-        "aspek operasional: deteksi sekuensial, ambang asimetris sadar biaya, "
-        "risiko bersama SRLG, dan realisasi rasio minimal-remap pada PCC. Hasil "
-        "yang diuji: E & F lebih rendah pada U setara.",
+        "Rumusan masalah 1.3 kini satu pertanyaan tunggal: memodifikasi keputusan "
+        "pembagian beban per-koneksi multi-WAN agar adaptif terhadap degradasi dan "
+        "pemulihan, berbasis ambang asimetris, risiko antarjalur, dan kapasitas "
+        "cadangan, dengan rasio PCC minimal-remap tanpa mengurangi pemanfaatan "
+        "jalur sehat. Dipecah jadi empat aspek operasional: deteksi sekuensial, "
+        "ambang asimetris sadar biaya, risiko bersama SRLG, dan realisasi rasio "
+        "minimal-remap pada PCC. Hasil yang diuji: E & F lebih rendah pada U "
+        "setara.",
         "Hipotesis 1.4: H1 = D vs B dan D vs C (E & F lebih rendah pada U "
         "setara), H2 = D vs A (E lebih rendah + QoS lebih baik), H0 = tidak ada "
         "perbedaan signifikan. Skenario A–E; uji-t berpasangan atau Wilcoxon, "

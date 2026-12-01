@@ -24,7 +24,7 @@ Matriks ini menghubungkan **celah literatur** dengan **empat titik kontribusi** 
 
 | Rumusan masalah | Celah yang dijawab | Paper yang harus dikutip |
 |---|---|---|
-| Bagaimana merancang lapisan keputusan per-koneksi? | G1, G7 | P12, P18, P19, P38 |
+| Bagaimana memodifikasi keputusan pembagian beban per-koneksi agar adaptif? | G1, G7 | P12, P18, P19, P38 |
 | Bagaimana menurunkan ambang asimetris? | G2, G3, G7 | P23, P24, P32, P40 |
 | Bagaimana memetakan status ke rasio hash? | G4, G5 | P13, P14, P21, P48, P49 |
 | Apakah lapisan menurunkan E/F dan memperbaiki QoS? | G6, G8 | P05, P06, P08, P12, P20, P45, P46 |
