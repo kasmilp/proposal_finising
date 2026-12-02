@@ -15,7 +15,7 @@ Penelitian membandingkan beberapa kebijakan. Skenario utama:
 | **A** | Baseline | PCC statis, rasio tetap 1:1:1 (konfigurasi eksisting) |
 | **B** | Histeresis k-sampel-berturut | Status berubah setelah k sampel buruk/baik berturut-turut (praktik failover umum) |
 | **C** | CUSUM simetris | Uji dua arah dengan ambang & peta aksi sama dengan D, tapi simetris |
-| **D** | **Usulan** | CUSUM dua arah + ambang asimetris sadar biaya keputusan + peta aksi SRLG + kuantisasi minimal-remap |
+| **D** | **Usulan** | CUSUM dua arah + ambang adaptif + peta aksi SRLG + kuantisasi minimal-remap |
 | **E** | Acuan batas | FO jalur utama + failover ke Starlink; dipakai untuk menempatkan kurva E–U, bukan kandidat |
 
 > **Fokus:** membandingkan **D** (usulan) vs **A** (baseline), **B** (k-sampel), dan **C** (CUSUM simetris).

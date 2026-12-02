@@ -70,7 +70,7 @@ Keduanya dibatasi di bawah oleh nol. Ketika statistik melampaui ambangnya, terja
 
 ---
 
-## Langkah 4 — Ambang asimetris sadar biaya keputusan
+## Langkah 4 — Ambang adaptif
 
 Ini **novelty utama**. Ambang bukan ditebak, melainkan diturunkan dari **biaya keputusan**.
 
@@ -102,7 +102,7 @@ Karena struktur biaya evakuasi dan pemulihan **berlawanan**, hasilnya dua ambang
 - Saat kapasitas **melimpah** → pemulihan dibuat jauh lebih hati-hati daripada evakuasi (asimetri besar).
 - Saat kapasitas **langka** → bobot kapasitas tertahan `β(H)` membesar → **asimetri mengecil otomatis**.
 
-> Inilah "sadar biaya keputusan": besarnya asimetri menyesuaikan diri dengan biaya aktual dan ketersediaan kapasitas.
+> Inilah "ambang adaptif": besarnya asimetri menyesuaikan diri dengan biaya aktual dan ketersediaan kapasitas.
 
 ---
 

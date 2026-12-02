@@ -48,7 +48,7 @@ SECTIONS = {
         "title": "MikroTik dan PCC dalam praktik",
         "file": "1.2.3_MikroTik_dan_PCC_praktik.md",
         "function": "Menunjukkan praktik PCC/MikroTik yang ada: rasio statis, failover, dan perbandingan ECMP, sebagai baseline implementasi.",
-        "message": "Praktik PCC di MikroTik masih bertumpu pada rasio statis dan failover; belum ada ambang sadar biaya yang mengubah rasio secara terkendali.",
+        "message": "Praktik PCC di MikroTik masih bertumpu pada rasio statis dan failover; belum ada ambang adaptif yang mengubah rasio secara terkendali.",
         "gap": "Belum ada implementasi PCC yang rasio-nya diturunkan dari biaya keputusan dan headroom kapasitas, serta diuji secara kuantitatif pada FO+LEO.",
         "sentence": "Implementasi PCC pada MikroTik umumnya menetapkan rasio dan aturan failover secara statis, sehingga kualitas pembagian beban bergantung pada konfigurasi awal dan tidak merespons degradasi parsial secara adaptif (Amalia et al., 2023; Putra et al., 2026).",
         "note": "Subbab ini sengaja hanya memuat dua paper yang lolos kriteria indeks. Dua paper praktik PCC Indonesia yang sangat relevan (Nugroho et al., 2026; Ahmadi et al., 2025) tidak dimasukkan karena status Scopus-nya belum terverifikasi; keduanya dapat dipakai sebagai “praktik lokal” dengan label jurnal nasional.",
@@ -209,7 +209,7 @@ E("P11", "10.1109/iccsc71566.2026.11650293", "1.2.3", "1.2.3; 1.2.5", "Pendukung
   "Membandingkan ECMP pada MikroTik dengan Smart Balancing pada Ruijie Reyee menggunakan pendekatan NDLC; melaporkan Smart Balancing lebih baik dalam status active-active, kecepatan switching ISP, dan stabilitas pada bandwidth rendah.",
   "Menunjukkan bahwa vendor lain sudah menawarkan smart balancing, sehingga model netral-vendor dan ambang yang dapat dijelaskan menjadi relevan.",
   "Dipakai di 1.2.3/1.2.5 sebagai pembanding praktis dan untuk menunjukkan kompetisi fitur vendor.",
-  "Berbasis vendor dan konfigurasi tertentu; tidak menggunakan PCC atau ambang sadar biaya.",
+  "Berbasis vendor dan konfigurasi tertentu; tidak menggunakan PCC atau ambang adaptif.",
   dtype="Prosiding", pages="1-6")
 
 E("P12", "10.1016/j.procs.2022.12.116", "1.2.3", "1.2.3; 1.2.4", "Inti",
@@ -269,7 +269,7 @@ E("P18", "10.1109/comst.2025.3594678", "1.2.5", "1.2.5", "Inti",
 
 E("P19", "10.1016/j.comnet.2024.110310", "1.2.5", "1.2.5", "Inti",
   "Mengusulkan bidang kendali SD-WAN terdesentralisasi dan orkestrasi cooperative multi-agent reinforcement learning untuk pemilihan overlay; memenuhi kebijakan QoS dan batasan biaya pada skenario multi-site.",
-  "Paling dekat dengan SD-WAN sadar biaya, tetapi keputusannya di tingkat overlay/site, bukan rasio hash per-koneksi; tidak memakai CUSUM/histeresis.",
+  "Paling dekat dengan SD-WAN berbasis biaya, tetapi keputusannya di tingkat overlay/site, bukan rasio hash per-koneksi; tidak memakai CUSUM/histeresis.",
   "Dipakai di 1.2.5 sebagai pembanding utama dan untuk membedakan granularitas keputusan.",
   "Tidak mengevaluasi FO+LEO dengan SRLG; ambang keputusan tidak diturunkan dari biaya secara eksplisit.",
   dtype="Artikel jurnal", volume="243", pages="110310")
@@ -374,7 +374,7 @@ E("P31", "10.1109/icocn67308.2025.11145409", "1.2.7", "1.2.7", "Pendukung",
 E("P32", "10.1109/ojcoms.2025.3541962", "1.2.8", "1.2.8", "Inti",
   "Mengusulkan strategi handover LEO berbasis weighted bipartite graph dan algoritma Kuhn-Munkres untuk pencocokan optimal, ditambah hysteresis margin untuk mengurangi handover yang tidak perlu; melaporkan penurunan handover rate, latensi, dan biaya.",
   "Paling dekat dengan komponen histeresis: menunjukkan margin mengurangi handover dan biaya, tetapi nilainya belum diturunkan dari biaya keputusan.",
-  "Dipakai di 1.2.8 sebagai pembanding utama dan titik pembeda untuk ambang asimetris sadar biaya.",
+  "Dipakai di 1.2.8 sebagai pembanding utama dan titik pembeda untuk ambang adaptif.",
   "Handover satelit, bukan rasio hash multi-WAN; tidak ada SRLG atau komitmen koneksi.",
   dtype="Artikel jurnal", volume="6", pages="1470-1484")
 
@@ -423,7 +423,7 @@ E("P38", "10.1016/j.comnet.2024.110218", "1.2.9", "1.2.9; 1.2.1", "Inti",
 
 E("P39", "10.1016/j.cie.2023.109464", "1.2.9", "1.2.9", "Pendukung",
   "Mengusulkan desain ekonomi optimal untuk control chart LCP dua dimensi pada variabel Poisson yang berkorelasi.",
-  "Preseden metodologis bahwa parameter chart dapat dioptimalkan dari biaya, termasuk saat observasi berkorelasi; mendukung gagasan ambang sadar biaya.",
+  "Preseden metodologis bahwa parameter chart dapat dioptimalkan dari biaya, termasuk saat observasi berkorelasi; mendukung gagasan ambang adaptif.",
   "Dipakai di 1.2.9 sebagai landasan teori desain ekonomi chart.",
   "Konteks manufaktur/kualitas; bukan jaringan. Abstrak tidak tersedia dalam metadata; verifikasi teks penuh diperlukan.",
   dtype="Artikel jurnal", volume="183", pages="109464")
@@ -436,7 +436,7 @@ E("P40", "10.1016/j.cie.2024.110401", "1.2.9", "1.2.9", "Inti",
   dtype="Artikel jurnal", volume="197", pages="110401")
 
 E("P41", "10.3837/tiis.2026.10.023", "1.2.9", "1.2.9", "Pendukung",
-  "Mengusulkan HARP, strategi load balancing sadar biaya untuk control plane SDN heterogen; memodelkan relief overload sebagai recovery rencana yang layak dan mempertimbangkan balancing gain, migration overhead, capacity safety, dan stabilitas.",
+  "Mengusulkan HARP, strategi load balancing berbasis biaya untuk control plane SDN heterogen; memodelkan relief overload sebagai recovery rencana yang layak dan mempertimbangkan balancing gain, migration overhead, capacity safety, dan stabilitas.",
   "Menunjukkan bahwa biaya migrasi/rekonfigurasi dapat dimasukkan sebagai kriteria keputusan, mendukung metrik F.",
   "Dipakai di 1.2.9 sebagai dukungan untuk biaya rekonfigurasi dan stabilitas.",
   "Beban controller, bukan jalur WAN; tidak ada hash quantization.",
@@ -472,7 +472,7 @@ E("P45", "10.1109/taes.2025.3571400", "1.2.10", "1.2.10", "Inti",
   "Mengusulkan DLBR, routing load-balancing LEO berbasis multiagent dueling double DQN dan prediksi trafik GCN-LSTM-Attention; hasilnya menurunkan utilisasi bandwidth maksimum dan rata-rata jalur.",
   "State of the art load balancing LEO, tetapi keputusannya di dalam konstelasi, bukan pembagian beban klien multi-WAN.",
   "Dipakai di 1.2.10 sebagai pembanding utama untuk load balancing LEO.",
-  "Tidak memuat ambang sadar biaya, komitmen koneksi, atau SRLG.",
+  "Tidak memuat ambang adaptif, komitmen koneksi, atau SRLG.",
   dtype="Artikel jurnal", volume="61", issue="5", pages="11954-11970")
 
 E("P46", "10.1016/j.icte.2026.08.003", "1.2.10", "1.2.10", "Inti",
@@ -880,7 +880,7 @@ ring = f"""# Ringkasan Review Literatur
 
 1. **PCC praktis masih statis.** Implementasi MikroTik yang ada menetapkan rasio dan failover di awal; belum ada mekanisme yang mengubah rasio berdasarkan biaya keputusan (P12, P11).
 2. **SD-WAN sudah adaptif, tetapi granularitasnya berbeda.** Solusi SD-WAN/DRL memilih overlay atau situs, bukan rasio hash per-koneksi (P18, P19, P20).
-3. **QCD sudah optimal secara statistik, tetapi tidak sadar biaya.** Ambang CUSUM diturunkan dari batasan ARL, bukan dari biaya evakuasi versus pemulihan (P23, P24, P26).
+3. **QCD sudah optimal secara statistik, tetapi tidak mempertimbangkan biaya.** Ambang CUSUM diturunkan dari batasan ARL, bukan dari biaya evakuasi versus pemulihan (P23, P24, P26).
 4. **Asumsi i.i.d. adalah titik lemah.** Data jaringan berkorelasi; sudah ada QCD untuk model AR/Markov dan CUSUM dengan estimasi pasca-perubahan (P23, P24, P28, P29).
 5. **Histeresis terbukti mengurangi handover, tetapi marginnya heuristik.** Belum ada margin asimetris yang merupakan fungsi biaya dan headroom (P32, P33, P34).
 6. **Kuantisasi hash sudah matang, tetapi belum sadar SRLG.** Consistent hashing/quantized hashing sudah menjaga stabilitas, tetapi belum menerima status jalur (P13, P14, P16).
@@ -1044,7 +1044,7 @@ Matriks ini menghubungkan **celah literatur** dengan **empat titik kontribusi** 
 
 ## Celah yang paling defensible
 
-1. **K2 (ambang asimetris sadar biaya)** paling kuat karena menghubungkan QCD dengan economic design chart dan biaya komitmen per-koneksi.
+1. **K2 (ambang adaptif)** paling kuat karena menghubungkan QCD dengan economic design chart dan biaya komitmen per-koneksi.
 2. **K3 (kuantisasi minimal-remap + SRLG)** juga kuat karena belum ada paper yang secara eksplisit menggabungkan status SRLG dengan bobot hash.
 3. **K1 (model komitmen per-koneksi)** berfungsi sebagai jembatan: tanpa K1, K2 hanya “cost-aware threshold” generik yang sudah ada di quality control.
 4. **K4 (validasi FO+LEO)** adalah kontribusi empiris; klaim generalisasi harus dibatasi pada satu situs.

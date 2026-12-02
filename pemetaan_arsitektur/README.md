@@ -3,7 +3,7 @@
 Folder ini adalah **cetak biru teknis** dari sistem yang diusulkan di proposal:
 PCC adaptif untuk tiga jalur WAN (1 Fiber Optic + 2 Starlink LEO) dengan
 **kontroler eksternal**, deteksi perubahan **CUSUM dua arah**, **ambang asimetris
-sadar biaya keputusan**, **peta aksi SRLG**, dan **kuantisasi hash minimal-remap**.
+ambang adaptif**, **peta aksi SRLG**, dan **kuantisasi hash minimal-remap**.
 
 Isinya bukan teori (itu ada di `../pembelajaran_proposal/`), melainkan **pemetaan**:
 komponen apa saja, di mana letaknya, bagaimana mereka terhubung, data apa yang

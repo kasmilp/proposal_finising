@@ -266,7 +266,7 @@ def d01():
           color=AMBER, dashed=True)
 
     box(ax, 7.55, 2.20, 6.05, 2.00, "Server Kontroler",
-        ["sensing · CUSUM · ambang sadar biaya",
+        ["sensing · CUSUM · ambang adaptif",
          "peta aksi SRLG · kuantisasi Q_N",
          "audit E / U / F · store"],
         INDIGO, INDIGO_T, 9.8, 7.1)

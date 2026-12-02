@@ -392,7 +392,7 @@ def slide_cover(prs):
     add_rect(s, 1.10, 3.35, 1.5, 0.045, fill=AMBER, line=None, shape=MSO_SHAPE.RECTANGLE)
     add_text(s, 1.08, 3.58, 7.1, 1.05,
              "Dari PCC statis 1:1:1 menuju histeresis asimetris sekuensial "
-             "sadar biaya keputusan pada pembagian beban FO–LEO",
+             "ambang adaptif pada pembagian beban FO–LEO",
              size=16.5, color="C9D6E2", line_spacing=1.12)
 
     add_text(s, 1.08, 5.18, 7.0, 0.3, "Kasmil Papalia  ·  D082252011", size=13,
@@ -447,7 +447,7 @@ def slide_summary(prs):
     add_text(s, 7.46, 2.62, 4.95, 0.3, "Usulan · Skenario D", size=9.5, color=SLATE)
     items_new = [
         ("Probe + CUSUM", "Bukti degradasi diakumulasi lintas waktu."),
-        ("Ambang sadar biaya keputusan", "h↓ dan h↑ diturunkan dari biaya serta headroom."),
+        ("Ambang adaptif", "h↓ dan h↑ diturunkan dari biaya serta headroom."),
         ("Aktuator minimal", "Hanya bucket yang berubah; koneksi lama tetap."),
     ]
     yy = 3.12
@@ -666,7 +666,7 @@ def slide_limits(prs):
              size=9.8, color="C9D6E2", line_spacing=1.12)
 
     add_text(s, M, 6.10, 12.1, 0.4,
-             "Kebutuhan sebenarnya: keputusan rasio yang sadar bukti, sadar risiko, dan sadar biaya.",
+             "Kebutuhan sebenarnya: keputusan rasio yang sadar bukti, sadar risiko, dan mempertimbangkan biaya.",
              size=12.5, color=TEAL_DARK, bold=True, italic=True)
 
 
@@ -766,7 +766,7 @@ def slide_new(prs):
     add_rect(s, 2.30, 4.52, 3.00, 1.00, fill=INDIGO_PALE, line=INDIGO, radius=0.05, line_w=1.2)
     add_text(s, 2.46, 4.64, 2.7, 0.25, "Server Controller", size=10.2, color=INDIGO, bold=True)
     add_lines(s, 2.46, 4.90, 2.7, 0.55,
-              ["probe · CUSUM · ambang sadar biaya keputusan",
+              ["probe · CUSUM · ambang adaptif",
                "peta aksi · Q_N · log keputusan"],
               size=8.1, color=SLATE, line_spacing=1.12)
 
@@ -839,7 +839,7 @@ def slide_components(prs):
         ("01", "Probe aktif", "M = 2 target per jalur; Δt ≈ 2,3 s.", "Pola 00 / 10 / 01 / 11"),
         ("02", "Model observasi", "q₀ normal vs q₁ degradasi.", "LLR ℓ(yₖ) = ln q₁/q₀"),
         ("03", "CUSUM dua arah", "S↓ untuk degradasi, S↑ untuk pemulihan.", "Reset saat transisi status"),
-        ("04", "Ambang sadar biaya keputusan", "h↓, h↑ = f(C_salah, C_tunda, D).", "Diperbarui dari headroom H"),
+        ("04", "Ambang adaptif", "h↓, h↑ = f(C_salah, C_tunda, D).", "Diperbarui dari headroom H"),
         ("05", "Peta aksi & kuantisasi", "Status → bobot target; N bucket.", "Minimal remap, event-driven"),
         ("06", "Aktuator & audit", "RouterOS routing-mark / nftables.", "Log keputusan + metrik"),
     ]
@@ -1054,7 +1054,7 @@ def slide_compare(prs):
         cell_text(c2, new, size=9.3, color="0B5E5E")
 
     add_text(s, M, 6.86, 12.1, 0.2,
-             "Baseline: PCC statis 1:1:1.  Usulan: CUSUM dua arah + ambang asimetris sadar biaya keputusan.",
+             "Baseline: PCC statis 1:1:1.  Usulan: CUSUM dua arah + ambang adaptif.",
              size=8, color=MUTED, italic=True)
 
 
@@ -1068,7 +1068,7 @@ def slide_eval(prs):
         ("A", "PCC statis 1:1:1", "Baseline eksisting"),
         ("B", "Histeresis k-sampel berturut", "Praktik failover umum"),
         ("C", "CUSUM simetris", "Ablasi efek asimetri"),
-        ("D", "CUSUM asimetris sadar biaya keputusan", "Usulan"),
+        ("D", "CUSUM dengan ambang adaptif", "Usulan"),
         ("E", "Starlink diminimalkan", "Acuan batas"),
     ]
     nrows, ncols = len(rows) + 1, 3
@@ -1313,7 +1313,7 @@ def main():
         "Lima titik buta: degradasi parsial tidak terlihat, rasio tidak representatif, shared risk diabaikan, flapping/ intervensi manual, dan tidak ada dasar biaya. Akar masalahnya adalah tidak ada loop umpan balik yang utuh.",
         "Lima prinsip desain: pisahkan control plane, ukur kualitas, akumulasi bukti, turunkan ambang dari biaya, dan ubah sesedikit mungkin. Router tetap menjadi eksekutor; kontroler berada di luar data plane.",
         "Arsitektur baru: kontroler mengirim probe melalui setiap WAN, membaca statistik koneksi, dan menulis pemetaan bucket melalui API. Pembanding dihitung selama mode bayangan dari stream probe yang sama, tanpa menyentuh trafik pelanggan.",
-        "Enam komponen: probe, model observasi/LLR, CUSUM dua arah, ambang sadar biaya keputusan, peta aksi/kuantisasi, dan aktuator/audit. Setiap komponen punya peran tunggal sehingga keputusan dapat ditelusuri.",
+        "Enam komponen: probe, model observasi/LLR, CUSUM dua arah, ambang adaptif, peta aksi/kuantisasi, dan aktuator/audit. Setiap komponen punya peran tunggal sehingga keputusan dapat ditelusuri.",
         "Dua loop: loop cepat setiap siklus probe menentukan status jalur; loop lambat setiap beberapa menit memperbarui parameter biaya dan headroom. Penulisan ke router hanya dilakukan bila pemetaan berubah.",
         "Histeresis asimetris: evakuasi memakai ambang rendah karena false alarm relatif murah saat headroom besar; pemulihan memakai ambang tinggi karena koneksi yang tertambat di jalur buruk lebih mahal. Saat headroom langka, asimetri mengecil.",
         "Tabel perbandingan merangkum sepuluh dimensi: sumber keputusan, pemicu, bentuk keputusan, degradasi parsial, shared risk, flapping, dasar biaya, perubahan konfigurasi, peran operator, dan audit.",

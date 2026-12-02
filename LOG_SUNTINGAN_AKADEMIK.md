@@ -301,3 +301,70 @@ Titik awal: artefak Laporan Kedelapan (`341cc06c…`), tersimpan di riwayat git 
 - Integritas: 44 `m:oMath`, 57 sitasi CSL, 10 tabel/76 baris, 13 gambar — tidak berubah; seluruh sel tabel identik dengan versi sebelum perbaikan halaman; paragraf 736 → 736.
 - Teks isi tidak disentuh: satu-satunya perubahan teks adalah angka pada baris Daftar Isi/Tabel/Gambar.
 
+---
+
+# Laporan Kepuluh — Penyelarasan Istilah pada Lima Gambar, Tiga Suntingan Teks, dan Sinkronisasi Halaman `.bak`
+
+Artefak: `proposal_baru.pre_selaras.bak.docx` — SHA-256: `642fe813d78c070db2817ad66d150809e44b9ab819cf908be3bc9f90663576a9`
+Titik awal: `.bak` pra-selaras (`1dc543c7…`) + isi Laporan Kedelapan–Kesembilan dari `proposal_baru.docx` (`9f0beb8d…`, tidak berubah).
+Berkas pendamping: `daftar_istilah_baku.md`.
+
+## A. Tiga suntingan teks (paragraf 126, 129, 160)
+| # | Lokasi | Sebelum → Sesudah | Alasan |
+|---|---|---|---|
+| T1 | 1.2 (tinjauan pustaka) | `alokasi yang sadar-kondisi … dalam literatur mutakhir` → `menyesuaikan alokasi dengan kondisi jalur … dalam literatur terbaru` | istilah bukan baku + catatan gaya [L1] |
+| T2 | 1.1 (pemakaian pertama `headroom`) | `… biaya penundaan, dan headroom kapasitas.` → `… biaya penundaan, dan kapasitas cadangan (headroom).` | gloss pada pemakaian pertama |
+| T3 | 1.2.9 | `kapasitas cadangan (headroom) besar` → `kapasitas cadangan headroom besar` | hapus gloss ganda |
+
+## B. Lima gambar (edit piksel; skrip render sumber tidak tersedia di repo)
+| Gambar | Media | Sebelum → Sesudah | Metode & bukti |
+|---|---|---|---|
+| G2 | image4 | `– histeresis asimetris sadar-biaya` → `– histeresis asimetris sekuensial` | fit Georgia 14 (skor 2 vs target 205×14), baseline anchor, isi kotak putih |
+| G5 | image7 | judul box `Ambang sadar-biaya` → `Ambang adaptif` | fit Calibri 41 (skor 2 vs 336×35), baris rumus `h↓, h↑ = f(C…)` di bawah tidak tersentuh |
+| G6 | image8 | `3. Prototyping` → dua baris `3. Simulation` / `Prototyping`; `Uji algoritma ALQI` → `Uji lapisan keputusan` | DejaVuSans-Bold 15 + Calibri 13; baseline [58,8 · 75,2 · 91,8 · 108,2] (pitch 16,5); erasing per baris menghindari busur lingkaran & ujung panah |
+| G8 | image10 | `CUSUM dua arah · ambang sadar-biaya` → `… ambang adaptif` | strip hitam: ink abu (40–200) vs bg (<25); kata terukur x612–706 (w95, h19); fit Tahoma 19 (skor 1); hapus dgn hitam |
+| G11 | image13 | `Readroom H` → `Headroom H` | fit Georgia Italic 15 (w74); ditempatkan agar jarak ke `H` berikutnya 7 px |
+
+- Gambar lain (G1, G3, G4, G7, G9, G10) terverifikasi bersih — tanpa perubahan.
+- Insiden G8: kesalahan polaritas awal (bg hitam hitung sbg teks) sempat menghapus kata `API-SSL` pada baris di atasnya; dipulihkan dari sumber orisinal (`figs/image10.png`) dan diulang dgn polaritas benar. Verifikasi kolom pascapersiapan: residu nol.
+
+## C. Halaman (sinkronisasi)
+- Pembangunan ulang `.bak` memakai `word/document.xml` basis `proposal_baru.docx`, sehingga perbaikan `pgNumType`, `titlePg`, dan `keepNext` Laporan Kesembilan ikut terbawa.
+- Buka–simpan via Word COM (Word 16.0): 157 field terbaca; **PAGES = 42**; sampul tanpa nomor; badan `1–36` (hlm. 7–42).
+- Sinkronisasi daftar vs posisi aktual dari Word: Daftar Isi **56/56 cocok (selisih 0)**; Daftar Tabel **9/9**; Daftar Gambar **11/11**.
+- `TablesOfContents.Count = 0`: Daftar Isi berupa teks statis dengan field `PAGEREF`, jadi sinkronisasi diverifikasi langsung terhadap posisi heading/caption, bukan lewat `.Update()` TOC.
+
+## D. Verifikasi integritas
+- Struktur: 771 `w:p`, 58 `m:oMath`, 462 `w:fldChar`, 10 tabel, 154 `w:instrText`, 20 field `SEQ`, 449 run italic — identik dgn basis. Run 2196 → 2194 = penggabungan/pemisahan run berformat sama oleh Word (paragraf 173, 399, 451, 457); teks & format tidak berubah.
+- Teks: `sadar-kondisi` 0, `literatur mutakhir` 0, gloss `(headroom)` tepat 1, `cadanganheadroom` 0 (spasi dipulihkan dgn `xml:space="preserve"` dan lolos uji simpan ulang Word).
+- Media: 5 gambar hasil edit SHA cocok dgn berkas kerja (`0525eb5d…`, `5f41068d…`, `bad525ac…`, `9ca5989d…`, `f235a6d2…`); 8 gambar lain identik dgn basis.
+- `zip test` OK; seluruh XML well-formed; pemeriksaan visual komposit `after_final.png`.
+
+## E. Catatan
+- `proposal_baru.docx` tidak disentuh pada putaran ini; `.bak` terlacak git (versi asli tersedia di riwayat).
+- Masih terbuka saat laporan ini ditulis: (1) opsi memuat laporan ke dalam dokumen (keputusan B2); (2) string `sadar biaya` pada skrip render/PPT repo (`build_review.py`, `build_ppt_novelty.py`, `render_png.py` ×2, `build_ppt_arsitektur.py`). Keduanya kemudian dieksekusi — lihat **Catatan Penutup — Pemutakhiran B2** di bagian akhir log.
+
+---
+
+# Catatan Penutup — Pemutakhiran B2 (Laporan 8–10 Masuk Dokumen + Pembersihan Skrip)
+
+Artefak: `proposal_baru.pre_selaras.bak.docx` — SHA-256: `cb1ab1409ea18911609b42f806408f7de8a42ebc865b5eb294ae53e9535f6425` (3.819.902 byte)
+SHA sebelumnya: `642fe813…` (Laporan Kepuluh, pra-B2). Salinan Laporan 8–10 di dalam dokumen diambil dari log ini sebelum catatan ini ditulis (kutipan di dalamnya memuat status pada saat pengambilan).
+
+## A. Laporan 8–10 ke dalam dokumen
+- Sumber: seksi `# Laporan Kedelapan` … `# Laporan Kepuluh` pada log ini → 55 paragraf prosa + 3 tabel Word baru (memakai `tblPr` + total lebar grid dokumen), judul memakai `pPr` paragraf `LAMPIRAN` / `Lampiran 1. State of the Art`, satu putus halaman eksplisit sebelum judul `LAPORAN PENYUNTINGAN NASKAH (LAPORAN 8–10)`.
+- Posisi: di belakang Lampiran → seluruh nomor halaman lama tak bergeser.
+- Delta vs `proposal_baru.docx`: paragraf 771 → 911 (+140), run 2196 → 2376, tabel 10 → 13 (+3); elemen `m:oMath` 44, `fldChar` 231, `instrText` 77 — identik.
+- Verifikasi Word 16.0 setelah simpan: **PAGES 42 → 49** (+7 halaman laporan); Daftar Isi **56/56 (selisih 0)**; Daftar Tabel **9/9**; Daftar Gambar **11/11** — seluruh nomor lama utuh; 20 caption tetap di halaman yang sama.
+- Kutipan dalam salinan laporan memuat frasa lama (`sadar-kondisi`, `literatur mutakhir`, `cadanganheadroom`) sebagai kolom "Sebelum → Sesudah" dan butir verifikasi — kutipan catatan perubahan, bukan pemakaian; badan naskah tetap 0/0/0 (paragraf 126/129/160 diperiksa ulang).
+
+## B. Pembersihan string skrip & berkas sumber — 52 penggantian di 20 berkas
+- Mekanisme sendiri → `ambang adaptif` / `histeresis asimetris sekuensial` (label slide, diagram, catatan); prior-art → `berbasis biaya` (`SD-WAN berbasis biaya`, HARP `load balancing berbasis biaya`); sifat prior-art → `tidak mempertimbangkan biaya`; kuadran pemetaan → `berbasis biaya` / `mempertimbangkan biaya`; pertanyaan ujian → merujuk istilah asing `"cost-aware"`.
+- Rincian: `build_review.py` 9 · `presentasi_ppt/build_ppt_proposal.py` 9 · `presentasi_ppt/build_ppt_arsitektur.py` 8 · `presentasi_ppt/build_ppt_novelty.py` 4 · `pemetaan_novelty/diagram/render_png.py` 4 · `pemetaan_arsitektur/diagram/render_png.py` 1 · `review_jurnal_2023_2026/*` (7 berkas) 9 · `pembelajaran_proposal/*` (4 berkas) 5 · `pemetaan_arsitektur/*.md` (2 berkas) 2 · `02_DAFTAR_JURNAL.csv` 1.
+- Seluruh `.py` lolos `py_compile`; sisa `sadar biaya` di repo hanya log ini (12) dan `daftar_istilah_baku.md` (1) — catatan perubahan yang disengaja dipertahankan.
+- PPTX/PNG keluaran lama masih memuat teks lama sampai skrip dijalankan ulang (tidak dirender ulang pada putaran ini).
+
+## C. Pemutakhiran berkas
+- `daftar_istilah_baku.md`: baris SHA rujukan diperbarui ke SHA final di atas.
+- Sifat rekursif: catatan ini (memuat SHA final) mustahil ikut ter-salin ke dalam artefak yang SHA-nya disebutkannya; karena itu salinan di dalam dokumen = versi log sebelum catatan ini.
+

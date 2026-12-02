@@ -209,7 +209,7 @@ def slide_background(prs):
     add_text(s, 0.80, 6.40, 11.7, 0.3,
              "Gap empiris: rasio statis menempatkan 6,52% beban pada jalur "
              "buruk; aturan hitungan tetap hanya menurunkannya ke 5,94% — "
-             "deteksi sekuensial + ambang sadar biaya dibutuhkan.",
+             "deteksi sekuensial + ambang adaptif dibutuhkan.",
              size=9.4, color=AMBER_DARK, bold=True, align=PP_ALIGN.CENTER)
 
 
@@ -308,7 +308,7 @@ def slide_gapmap(prs):
              color=TEAL, bold=True, spacing=100)
     ks = [
         "K1  model komitmen per-koneksi",
-        "K2  ambang sadar biaya + headroom",
+        "K2  ambang adaptif + headroom",
         "K3  peta aksi SRLG + minimal-remap",
         "K4  validasi FO+LEO bertahap",
     ]
@@ -437,7 +437,7 @@ def slide_hypotheses(prs):
         "A  PCC statis 1:1:1 (baseline eksisting)",
         "B  Histeresis k-sampel-berturut",
         "C  CUSUM dua arah simetris",
-        "D  Usulan: CUSUM + ambang sadar biaya + SRLG + minimal-remap",
+        "D  Usulan: CUSUM + ambang adaptif + SRLG + minimal-remap",
         "E  Acuan batas: FO utama → failover Starlink (penempatan frontier E–U)",
     ]
     add_lines(s, 0.84, 5.36, 7.0, 1.2, scen, size=8.8, color=SLATE,
@@ -540,7 +540,7 @@ def slide_system(prs):
          "menjadi log-likelihood ratio (LLR).", TEAL, TEAL_PALE),
         ("TAHAP 3", "CUSUM dua arah", "Statistik degradasi & pemulihan "
          "diakumulasi per jalur, dibatasi nol (Page, 1954).", AMBER, AMBER_PALE),
-        ("TAHAP 4", "Ambang sadar biaya", "h↓ ≠ h↑ diturunkan dari biaya salah, "
+        ("TAHAP 4", "Ambang adaptif", "h↓ ≠ h↑ diturunkan dari biaya salah, "
          "biaya tunda, divergensi, dan headroom H.", AMBER, AMBER_PALE),
         ("TAHAP 5", "Peta aksi SRLG", "Status → bobot target; Starlink yang "
          "dievakuasi dialihkan ke FO (bukan Starlink lain).", INDIGO, INDIGO_PALE),
@@ -609,7 +609,7 @@ def slide_contributions(prs):
          "f(laju koneksi baru λ, porsi beban w, umur koneksi L, sisa degradasi G). "
          "Netral-vendor: PCC, nftables, ECMP, SD-WAN.",
          "Pembeda: P38, P40, P19 · G1/G7"),
-        ("K2", "Ambang sadar biaya keputusan", AMBER, AMBER_PALE,
+        ("K2", "Ambang adaptif", AMBER, AMBER_PALE,
          "h↓ dan h↑ diturunkan dari biaya salah, biaya tunda, divergensi "
          "informasi, dan headroom H — asimetri bukan parameter tetap, melainkan "
          "fungsi kapasitas. Peringkat defensible tertinggi.",
@@ -668,7 +668,7 @@ def slide_closing(prs):
          "H1 (D vs B/C: E & F lebih rendah pada U setara), H2 (D vs A: E lebih "
          "rendah + QoS lebih baik), uji-t berpasangan/Wilcoxon pada α = 0,05."),
         ("03", "Kontribusinya ada pada penurunan ambang dari biaya.",
-         "K1 komitmen per-koneksi → K2 ambang sadar biaya + headroom → K3 peta "
+         "K1 komitmen per-koneksi → K2 ambang adaptif + headroom → K3 peta "
          "aksi SRLG + minimal-remap → K4 validasi bertahap replay→produksi."),
     ]
     yy = 2.20
@@ -735,7 +735,7 @@ def main():
         "pemulihan, berbasis ambang asimetris, risiko antarjalur, dan kapasitas "
         "cadangan, dengan rasio PCC minimal-remap tanpa mengurangi pemanfaatan "
         "jalur sehat. Dipecah jadi empat aspek operasional: deteksi sekuensial, "
-        "ambang asimetris sadar biaya, risiko bersama SRLG, dan realisasi rasio "
+        "ambang adaptif, risiko bersama SRLG, dan realisasi rasio "
         "minimal-remap pada PCC. Hasil yang diuji: E & F lebih rendah pada U "
         "setara.",
         "Hipotesis 1.4: H1 = D vs B dan D vs C (E & F lebih rendah pada U "
@@ -748,10 +748,10 @@ def main():
         "+ ambang dari biaya → peta aksi SRLG + minimal-remap → evaluasi vs "
         "A/B/C lewat replay, mode bayangan, produksi aktif.",
         "Sistem usulan (1.2.10): enam tahap probe → model observasi → CUSUM dua "
-        "arah → ambang sadar biaya → peta aksi SRLG → kuantisasi + aktuator. Dua "
+        "arah → ambang adaptif → peta aksi SRLG → kuantisasi + aktuator. Dua "
         "skala waktu: loop cepat detik (ringan), loop lambat menit (estimasi "
         "biaya/headroom). Netral-vendor; hanya koneksi baru terpengaruh.",
-        "Kontribusi: K1 komitmen per-koneksi (jembatan), K2 ambang sadar biaya + "
+        "Kontribusi: K1 komitmen per-koneksi (jembatan), K2 ambang adaptif + "
         "headroom (inti, defensible tertinggi), K3 peta aksi SRLG + minimal-remap, "
         "K4 validasi bertahap FO+LEO. Kebaruan pada gabungan, bukan komponen "
         "tunggal.",

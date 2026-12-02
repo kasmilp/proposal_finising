@@ -82,7 +82,7 @@ File ini berisi **pertanyaan yang mungkin diajukan penguji** saat sidang proposa
 
 ## Kelompok 6: Pertanyaan "jebakan"
 
-**Q19. Bukankah "sadar biaya" sudah ada di quality control / SD-WAN?**
+**Q19. Bukankah "cost-aware" sudah ada di quality control / SD-WAN?**
 *Kunci:* Ya, desain ekonomi control chart dan cost-aware SD-WAN sudah ada. Namun model yang ada belum memuat **komitmen per-koneksi** (λ, w, L, G) dan belum diterjemahkan menjadi **rasio hash per-koneksi** dengan SRLG pada multi-WAN. Itu yang menjadikan kontribusi ini spesifik.
 
 **Q20. Mengapa tidak langsung memakai MDP (solusi optimal eksak)?**

@@ -7,7 +7,7 @@
 
 1. **PCC praktis masih statis.** Implementasi MikroTik yang ada menetapkan rasio dan failover di awal; belum ada mekanisme yang mengubah rasio berdasarkan biaya keputusan (P12, P11).
 2. **SD-WAN sudah adaptif, tetapi granularitasnya berbeda.** Solusi SD-WAN/DRL memilih overlay atau situs, bukan rasio hash per-koneksi (P18, P19, P20).
-3. **QCD sudah optimal secara statistik, tetapi tidak sadar biaya.** Ambang CUSUM diturunkan dari batasan ARL, bukan dari biaya evakuasi versus pemulihan (P23, P24, P26).
+3. **QCD sudah optimal secara statistik, tetapi tidak mempertimbangkan biaya.** Ambang CUSUM diturunkan dari batasan ARL, bukan dari biaya evakuasi versus pemulihan (P23, P24, P26).
 4. **Asumsi i.i.d. adalah titik lemah.** Data jaringan berkorelasi; sudah ada QCD untuk model AR/Markov dan CUSUM dengan estimasi pasca-perubahan (P23, P24, P28, P29).
 5. **Histeresis terbukti mengurangi handover, tetapi marginnya heuristik.** Belum ada margin asimetris yang merupakan fungsi biaya dan headroom (P32, P33, P34).
 6. **Kuantisasi hash sudah matang, tetapi belum sadar SRLG.** Consistent hashing/quantized hashing sudah menjaga stabilitas, tetapi belum menerima status jalur (P13, P14, P16).

@@ -113,7 +113,7 @@ Masalah: PCC statis tidak adaptif
 Solusi: lapisan keputusan di atas mekanisme PCC
         │
         ├── DETEKSI  : CUSUM dua arah (mendeteksi degradasi/pemulihan)
-        ├── KEPUTUSAN: ambang asimetris sadar biaya keputusan (histeresis)
+        ├── KEPUTUSAN: ambang adaptif (histeresis)
         ├── PEMETAAN  : peta aksi SRLG-aware + kuantisasi hash minimal-remap
         └── AKTUATOR  : PCC RouterOS (atau nftables)
 ```

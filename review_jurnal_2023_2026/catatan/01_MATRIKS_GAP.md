@@ -15,7 +15,7 @@ Matriks ini menghubungkan **celah literatur** dengan **empat titik kontribusi** 
 
 ## Celah yang paling defensible
 
-1. **K2 (ambang asimetris sadar biaya)** paling kuat karena menghubungkan QCD dengan economic design chart dan biaya komitmen per-koneksi.
+1. **K2 (ambang adaptif)** paling kuat karena menghubungkan QCD dengan economic design chart dan biaya komitmen per-koneksi.
 2. **K3 (kuantisasi minimal-remap + SRLG)** juga kuat karena belum ada paper yang secara eksplisit menggabungkan status SRLG dengan bobot hash.
 3. **K1 (model komitmen per-koneksi)** berfungsi sebagai jembatan: tanpa K1, K2 hanya “cost-aware threshold” generik yang sudah ada di quality control.
 4. **K4 (validasi FO+LEO)** adalah kontribusi empiris; klaim generalisasi harus dibatasi pada satu situs.

@@ -247,7 +247,7 @@ def d01():
 
     # kolom 3: kontribusi (posisi digeser rata-rata baris celah sumbernya)
     ks = [
-        ("K2", "K2 — ambang sadar biaya",
+        ("K2", "K2 — ambang adaptif",
          ["h↓/h↑ dari biaya keputusan", "dan headroom H · ADR-04"], 6.76),
         ("K1", "K1 — komitmen per-koneksi",
          ["biaya = f(λ, w, L, G)", "netral-vendor · jembatan K2"], 5.36),
@@ -284,7 +284,7 @@ def d01():
     # legenda + peringkat defensible
     legend(ax, 0.60, 1.05, [
         ("solid", "K1 model komitmen per-koneksi (jembatan)", TEAL),
-        ("solid", "K2 ambang sadar biaya — paling defensible", AMBER),
+        ("solid", "K2 ambang adaptif — paling defensible", AMBER),
         ("solid", "K3 SRLG + minimal-remap — kuat kedua", INDIGO),
         ("solid", "K4 validasi empiris FO+LEO (satu situs)", GREEN),
     ], gap=0.30, dx=5.6)
@@ -314,9 +314,9 @@ def d02():
     ax.plot([x0, x1], [ym, ym], color=LINE, lw=1.0, ls=(0, (4, 4)), zorder=2)
 
     # label kuadran
-    txt(ax, x0 + 0.15, y1 - 0.10, "sadar biaya, tapi bukan rasio per-koneksi",
+    txt(ax, x0 + 0.15, y1 - 0.10, "berbasis biaya, tapi bukan rasio per-koneksi",
         size=6.6, color=MUTED, z=3)
-    txt(ax, x1 - 0.15, y1 - 0.10, "per-koneksi + sadar biaya ← tujuan",
+    txt(ax, x1 - 0.15, y1 - 0.10, "per-koneksi + mempertimbangkan biaya ← tujuan",
         size=6.6, color=GREEN_D, ha="right", bold=True, z=3)
     txt(ax, x0 + 0.15, y0 + 0.12, "situs / backup + heuristik",
         size=6.6, color=MUTED, va="bottom", z=3)

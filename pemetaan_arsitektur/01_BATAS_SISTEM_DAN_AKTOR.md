@@ -13,7 +13,7 @@
 - Router MikroTik produksi (RB1100AHx4, RouterOS 7.22.2) sebagai aktuator PCC.
 - Satu server kontroler (mini-PC / Raspberry Pi, Ubuntu 22.04, Python 3.11.9).
 - Probe aktif multi-target (`M = 2`), model observasi/LLR, CUSUM dua arah,
-  ambang asimetris sadar biaya, peta aksi SRLG, kuantisasi hash minimal-remap.
+  ambang adaptif, peta aksi SRLG, kuantisasi hash minimal-remap.
 - Penyimpanan deret waktu + log keputusan + metrik E/U/F.
 - Penilaian kebijakan pembanding (B, C, E) melalui replay dan mode bayangan
   pada stream probe yang sama, tanpa menyentuh trafik pelanggan.

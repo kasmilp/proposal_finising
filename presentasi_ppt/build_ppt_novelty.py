@@ -93,7 +93,7 @@ def slide_cover(prs):
              shape=MSO_SHAPE.RECTANGLE)
     add_text(s, 1.08, 3.58, 8.6, 1.05,
              "Mengisi celah delapan literatur 2023–2026 dengan empat titik "
-             "kontribusi — dari ambang sadar biaya hingga rasio hash sadar SRLG",
+             "kontribusi — dari ambang adaptif hingga rasio hash sadar SRLG",
              size=16.5, color="C9D6E2", line_spacing=1.12)
 
     add_text(s, 1.08, 5.18, 7.0, 0.3, "Kasmil Papalia  ·  D082252011",
@@ -152,7 +152,7 @@ def slide_summary(prs):
              color=NAVY, bold=True)
     ks = [
         ("K1", "Model komitmen per-koneksi", "biaya = f(λ, w, L, G)"),
-        ("K2", "Ambang sadar biaya + headroom", "h↓ ≠ h↑, bukan tebakan"),
+        ("K2", "Ambang adaptif + headroom", "h↓ ≠ h↑, bukan tebakan"),
         ("K3", "Peta aksi SRLG + minimal-remap", "Starlink → FO, F rendah"),
         ("K4", "Validasi FO+LEO bertahap", "replay → produksi"),
     ]
@@ -366,7 +366,7 @@ def slide_contributions(prs):
          "f(laju koneksi baru λ, porsi beban w, umur koneksi L, sisa "
          "degradasi G). Netral-vendor: PCC, nftables, ECMP, SD-WAN.",
          "Pembeda: P38, P40, P19", "RQ1 · H1/H2 · replay + testbed"),
-        ("K2", "Ambang sadar biaya keputusan", AMBER, AMBER_PALE,
+        ("K2", "Ambang adaptif", AMBER, AMBER_PALE,
          "h↓ (evakuasi) dan h↑ (pemulihan) diturunkan dari biaya salah, "
          "biaya tunda, divergensi informasi, dan headroom H — asimetri bukan "
          "parameter tetap melainkan fungsi kapasitas.",
@@ -655,7 +655,7 @@ def main():
         "arsitektur: ambang berversi (ADR-04), evakuasi Starlink ke FO "
         "(ADR-05), remap minim (ADR-06).",
         "Empat kontribusi dengan definisi operasional dan paper pembeda: K1 "
-        "komitmen per-koneksi sebagai jembatan; K2 ambang sadar biaya sebagai "
+        "komitmen per-koneksi sebagai jembatan; K2 ambang adaptif sebagai "
         "inti; K3 SRLG + minimal-remap; K4 validasi empiris bertahap dengan "
         "batasan generalisasi satu situs.",
         "Rantai bukti: tiap kontribusi punya RQ, hipotesis, eksperimen, dan "
