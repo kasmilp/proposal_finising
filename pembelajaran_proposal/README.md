@@ -30,6 +30,11 @@ Folder ini dibuat untuk membantu **memahami proposal secara bertahap** — dari 
 | 08 | `08_ARSITEKTUR_SISTEM.md` | Arsitektur dua-loop, komponen, perangkat keras/lunak | 05, 07 |
 | 09 | `09_PERTANYAAN_UJIAN.md` | Pertanyaan yang mungkin diajukan penguji + cara menjawab | semua |
 | 10 | `10_KUIS.md` | Kuis pilihan ganda + esai + kunci jawaban | semua |
+| — | `studi_kasus/` | **Studi kasus nyata**: metrik terukur dari 3 run baseline, pemetaan rumus ↔ data (386/386 verifikasi cocok), dan tahapan T1–T7 pembahasan rumus × data | 05, 06 |
+
+Untuk folder `studi_kasus/`: mulai dari `studi_kasus/README.md` — metrik sudah
+diambil, tinggal ikuti `studi_kasus/03_TAHAPAN_PEMBAHASAN.md` saat menulis
+pembahasan.
 
 ---
 

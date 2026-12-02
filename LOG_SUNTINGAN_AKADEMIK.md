@@ -112,3 +112,166 @@ Suntingan putaran pertama ternyata melintasi run italic dan objek rumus pada 12 
 - Seluruh italic prosa tubuh: **0 kehilangan** (guard skrip memaksa span tidak melintasi run dengan rPr berbeda).
 - Sitasi↔pustaka: tidak ada sitasi tanpa entri (selain artefak parser untuk `Duliades Mirsal`, entri memang ada); tidak ada entri menganggur.
 - Pratinjau akhir: buka DOCX → Ctrl+A → F9 untuk TOC; periksa visual 1.1 dan 2.5.5 (rumus) sekali.
+
+---
+
+# Laporan Ketiga — Revisi Terminologi (hilangkan *sadar-biaya* / *biaya keputusan* sebagai identitas metode)
+
+Artefak: `proposal_baru.docx` — SHA-256: `570e6792b93661b637def6a5c6781df4a766fb0dbc46fae67a59248965812ad3`
+Rujukan: rekomendasi penelaah struktur (istilah utama → *ambang adaptif berbasis kondisi operasional*).
+
+## A. Diganti (label/judul identitas — 19 titik, 14 paragraf)
+| Sebelum | Sesudah | Lokasi |
+|---|---|---|
+| Komitmen Per-Koneksi **dan Biaya Keputusan** | Komitmen Per-Koneksi **dalam Keputusan Pembagian Beban** | judul + TOC 1.2.9 |
+| Integrasi CUSUM Dua Arah dan **Ambang Sadar-Biaya** | …dan **Penentuan Ambang Adaptif** | judul + TOC 1.2.10 |
+| Perancangan Ambang Histeresis Asimetris **Sadar-Biaya** | **Penentuan** Ambang Histeresis Asimetris **secara Adaptif** | judul + TOC 2.5.4 |
+| Diagram integrasi lapisan keputusan **sadar-biaya** | …lapisan keputusan **dengan ambang adaptif** | caption + TOC Gbr 5 |
+| …histeresis asimetris sekuensial **sadar-biaya** (×3) | …sekuensial **dengan ambang adaptif** (di 1.1 memakai nama lengkap *…dengan ambang adaptif berbasis kondisi operasional*) | 1.1 usulan, 1.5, 2.1 |
+| **ambang sadar-biaya** (×3) | **ambang adaptif** | 2.5.3 rujukan, 2.5.4 narasi (†), Tabel 1 |
+| ambang asimetris **sadar-biaya** (×3) | ambang asimetris **adaptif** | Tabel 7, Tabel 8 (skenario D), Tabel 9 (ringkasan H1) |
+| harus diturunkan **dari biaya keputusan dan** ketersediaan kapasitas | harus diturunkan **dari ketepatan deteksi, keterlambatan keputusan, dan** ketersediaan kapasitas | 1.1 |
+| menyesuaikan asimetri **sesuai biaya keputusan** | menyesuaikan asimetri **menurut kondisi operasional dan kapasitas jalur** | 2.5.3 |
+(†) 2.5.4: `…secara otomatis dari biaya dan headroom` → `…secara otomatis dari fungsi objektif dan headroom` — tetap merujuk rumus tanpa label biaya.
+
+## B. Dipertahankan (konteks matematis / gap literatur — batasan 4)
+- 2.5.4: definisi fungsi objektif (`biaya harapan per siklus = biaya keputusan salah × laju alarm palsu + biaya penundaan × tunda deteksi`), definisi simbol (ν, C_m, C_d), dan dua paragraf `Biaya keputusan salahnya adalah…`.
+- Daftar derivasi yang langsung merujuk rumus: `menurunkan ambang…dari biaya keputusan salah, biaya penundaan, dan headroom` (1.1 kontribusi, 1.2.10, tujuan-2 di 1.5).
+- H1 di 1.4 (batasan 3: hipotesis tidak diubah) — ringkasan H1 di Tabel 9 hanya menyesuaikan kata sifat agar konsisten dengan skenario D.
+- Kritik literatur `tanpa dikaitkan dengan biaya keputusan yang sesungguhnya` (1.1) dan 2 sel gap di Lampiran — deskripsi karya terdahulu, bukan nama metode.
+- Kata `penalti`: tidak ditemukan di naskah (0 kemunculan).
+
+## C. Batasan yang dipenuhi
+1. Arsitektur/alur/algoritma/komponen: tidak ada perubahan (teks perubahan hanya label, kata sifat, dan dua kalimat framing).
+2. CUSUM dua arah, histeresis asimetris, komitmen per-koneksi, λ, umur koneksi, headroom, peta aksi, SRLG, kuantisasi hash, PCC MikroTik, nftables: seluruhnya utuh.
+3. Rumus, variabel, parameter, hasil ukur, hipotesis, skenario: identik — verifikasi otomatis: 56 objek `m:oMath`, 57 sitasi CSL, 231 `w:fldChar`, 10 tabel; selisih angka per paragraf **∅**; italic prosa **0 kehilangan**; 14 paragraf berubah.
+4. Dasar matematis tetap; biaya hanya tersisa pada konteks matematis dan gap literatur (10 kemunculan, semuanya terdaftar di B).
+5. Selarasan: judul subbab + TOC + caption Gbr 5 + Tabel 1/7/8/9 + narasi 1.1/1.5/2.1/2.5.3/2.5.4 semua ikut berubah.
+6. Judul utama sampul tidak mengandung *sadar-biaya* dan tidak disentuh.
+7. Novelty tetap pada penentuan ambang histeresis asimetris adaptif berdasarkan dinamika operasional dan komitmen per-koneksi (framing 1.1 dan 1.2.10 mempertahankan seluruh rantai mekanisme).
+
+---
+
+# Laporan Keempat — Contoh Narasi Penelaah Diterapkan (subbab 1.2.10 & 2.5.4)
+
+Artefak: `proposal_baru.docx` — SHA-256: `fa113c6007d668372b5463e528312763cb7cb31b66c318d8935f06a49661430c`
+5 suntingan framing (3 paragraf berubah); seluruh batasan Laporan Ketiga berlaku tanpa perubahan.
+
+## Perubahan
+| # | Lokasi | Sebelum → Sesudah | Alasan akademik |
+|---|---|---|---|
+| 1 | 1.2.10 kalimat pembuka | `menyatukan mekanisme pada subbab sebelumnya` → `mengintegrasikan deteksi perubahan sekuensial menggunakan CUSUM dua arah dengan mekanisme penentuan ambang histeresis secara adaptif` | pembuka subbab kini menyebut dua komponen inti sekaligus (sesuai contoh penelaah) |
+| 2 | 1.2.10 kalimat ambang | `menurunkan ambang…dari biaya keputusan salah, biaya penundaan, divergensi informasi, dan headroom` → `Penentuan ambang…dilakukan secara terpisah dengan mempertimbangkan karakteristik komitmen per-koneksi, laju kedatangan koneksi baru, umur koneksi, divergensi informasi, serta headroom yang diperbarui pada loop lambat` | contoh narasi penelaah; istilah biaya beralih ke rumus 2.5.4 (batasan 4) |
+| 3 | 1.2.10 kalimat payoff (baru) | — → `Perbedaan kondisi tersebut menentukan tingkat ketelitian…ambang tidak ditetapkan sebagai nilai tetap, melainkan disesuaikan dengan dinamika operasional jaringan.` | kalimat pengikat novelty: ambang dinamis, bukan tetap |
+| 4 | 2.5.4 kalimat pembuka | `meminimalkan biaya harapan per siklus, yaitu biaya keputusan salah dikalikan laju alarm palsu…` → `fungsi objektif yang mempertimbangkan keseimbangan antara ketepatan deteksi perubahan jalur, keterlambatan pengambilan keputusan, dan pemanfaatan kapasitas jaringan` | framing kualitatif objektif; **rumus, definisi simbol ν/C_m/C_d, dan definisi biaya per arah tetap utuh di paragraf sesudahnya** |
+| 5 | 2.5.4 pengantar dua ambang | `Kedua arah memiliki struktur biaya yang berlawanan sehingga menghasilkan ambang yang berbeda:` → `Kedua arah transisi memiliki karakteristik operasional yang berlawanan, sehingga masing-masing memperoleh ambang tersendiri:` | framing operasional; definisi `Biaya keputusan salahnya adalah…` per arah tidak diubah |
+
+## Sisa istilah (8 kemunculan `biaya keputusan` + `biaya satu keputusan salah`) — semua kelas retensi
+1.1 prior-art (`tanpa dikaitkan dengan biaya keputusan yang sesungguhnya`); 1.1 kontribusi & tujuan-2 (`menurunkan ambang…dari biaya keputusan salah, biaya penundaan, dan headroom` — daftar istilah rumus); H1 di 1.4 (hipotesis); 2.5.4 simbol & dua definisi per arah (matematis); 2 sel gap Lampiran (karya terdahulu).
+
+## Verifikasi
+- 56 `m:oMath`, 57 sitasi CSL, 231 `w:fldChar`, 10 tabel, 365 paragraf: identik; selisih angka per paragraf **∅**; italic prosa **0 kehilangan**; XML well-formed; `sadar-biaya` = 0.
+- Probe M target, LLR, CUSUM dua arah, peta aksi, SRLG, kuantisasi hash, aktuator, λ, umur koneksi, headroom, definisi biaya per arah: seluruhnya dipertahankan.
+
+---
+
+# Laporan Kelima — Penyeragaman Istilah Utama (satu istilah baku per konsep)
+
+Artefak: `proposal_baru.docx` — SHA-256: `be721671c2f4594b3048312e16b52ffd6111efde9a4ee70c574a93f8d931e131`
+18 penerapan (14 paragraf) atas 15 suntingan penyeragaman.
+
+## A. Daftar istilah baku
+| Istilah baku | Definisi | Penggunaan wajib |
+|---|---|---|
+| **Histeresis Asimetris Sekuensial dengan Ambang Adaptif Berbasis Kondisi Operasional** | nama lengkap metode usulan: deteksi sekuensial (CUSUM dua arah) + histeresis asimetris yang ambangnya diturunkan dari kondisi operasional jaringan | kalimat usulan 1.1, rumusan 1.3, tujuan umum 1.5, luaran 2.1 |
+| **ambang adaptif berbasis kondisi operasional** | bentuk baku konsep ambang (tanpa kata *biaya* sebagai identitas) | H1 di 1.4, judul + TOC 1.2.10 & 2.5.4, caption + TOC Gbr 5, narasi 1.2.10 & 2.5.4, Tabel 7/8/9 |
+| **ambang adaptif** | bentuk ringkas baku — hanya untuk rujukan intra-subbab setelah istilah penuh didefinisikan | narasi 2.5.3 & 2.5.4, Tabel 1 |
+| **histeresis asimetris sekuensial** | nama mekanisme inti (konsisten dengan judul tesis) | judul tesis, 1.1/1.5/2.1 |
+| **CUSUM dua arah · histeresis asimetris · komitmen per-koneksi · kapasitas cadangan (*headroom*) · peta aksi · SRLG (*Shared Risk Link Group*) · kuantisasi hash · penyesuaian rasio PCC** | istilah teknis (pertahanan sesuai ketentuan 3) | konsisten di seluruh bab |
+| **fungsi objektif · biaya keputusan salah · biaya penundaan** | istilah matematis — hanya di rumus/definisi 2.5.4, daftar derivasi yang merujuk rumus, landasan teoretis H1, dan gap literatur | 8 sisa `biaya keputusan` + `biaya komitmen` (2) + `dari biaya` (4) — semuanya kelas retensi |
+
+## B. Varian yang dihapus (18 penerapan)
+- `ambang asimetris` (5×) → baku: rumusan 1.3 (jadi nama lengkap metode), H1 (kata benda saja; klaim/variabel/pembanding tak berubah), Tabel 7/8/9.
+- `ambang histeresis … secara adaptif` (4×) → baku: judul + TOC 2.5.4 (`Penentuan Ambang Adaptif Berbasis Kondisi Operasional`), narasi 1.2.10, pembuka 2.5.4.
+- `secara adaptif` sebagai label judul (3×) → dihapus sebagai varian.
+- Bentuk pendek tidak baku di 1.5 & 2.1 → nama lengkap metode.
+- Kontribusi: `derivasi asimetri ambang dari biaya` → `dari fungsi objektif`.
+- Novelty 1.2.10: `dari biaya komitmen per-koneksi dan headroom` → `dari dinamika operasional jalur, komitmen per-koneksi, dan headroom` (selaras target novelty: dinamika operasional + komitmen per-koneksi).
+- Manfaat praktis: `ambang yang dapat dijelaskan dari biaya` → `ambang yang diturunkan dari kondisi operasional jalur`.
+- `sadar-biaya`, `berbasis biaya keputusan`, `penalti`: 0 kemunculan.
+
+## C. Catatan ketentuan
+- **H1**: hanya kata benda diseragamkan (`Ambang asimetris` → `Ambang adaptif berbasis kondisi operasional`); klaim, variabel E/U/F, pembanding, dan dasar derivasi (`diturunkan dari biaya keputusan` = landasan teoretis, ketentuan 7) tidak berubah; Tabel 9 diselaraskan dengan H1.
+- Rumus, simbol, parameter, hasil, skenario, arsitektur: tidak tersentuh — verifikasi: 56 `m:oMath`, 57 sitasi CSL, 231 `w:fldChar`, 10 tabel identik; selisih angka per paragraf **∅**; italic **0 kehilangan**; tidak ada duplikasi frasa hasil suntingan; XML well-formed.
+
+---
+
+# Laporan Keenam — Perbaikan Keterangan Gambar & Tabel (label + nomor + nama + kalimat penjelas)
+
+Artefak: `proposal_baru.docx` — SHA-256: `a10f77756e69ead501e0c1d475150bcdefd2c56c34dbb2ccf9ddadbccbd9d70e`
+20 caption diperbaiki + 9 entri Daftar Tabel dirapikan (29 paragraf berubah).
+
+## A. Temuan (defek sudah ada sejak HEAD — bukan akibat suntingan sebelumnya)
+1. **Caption gambar (11)** hanya berisi `SEQ` + `. Nama` — kata label `Gambar` tidak pernah diketik (tampil: `1. Flowchart PCC`).
+2. **Caption tabel (9)** hanya berisi angka `SEQ` saja (tampil: `1`) — label `Tabel` **dan nama tidak ada sama sekali**.
+3. Tidak ada penjelasan kalimat pada caption mana pun.
+4. Daftar Isi/Tabel/Gambar **di-flatten menjadi teks statis** (231 `fldChar` = 20 SEQ + 171 sitasi; nol field TOC/PAGEREF) — perubahan caption tidak akan ter-update otomatis lewat F9 pada bagian daftar; spasi ganda `Tabel  1.` pada 9 entri daftar.
+
+## B. Perubahan diterapkan
+- **20 caption** kini berformat `Label + nomor (SEQ) + nama + kalimat penjelas.`
+  - 11 gambar: `Gambar N. Nama. <kalimat penjelas>` — label `Gambar ` diketik sebelum field SEQ; kalimat di-append dengan format (bold) yang sama dengan nama.
+  - 9 tabel: `Tabel N. Nama. <kalimat penjelas>` — label `Tabel ` + nama dipulihkan (nama diambil verbatim dari entri Daftar Tabel yang ada), lalu kalimat penjelas.
+- **Kalimat penjelas** seluruhnya berbasis fakta naskah (tanpa angka hasil baru): alur PCC, pemilihan metode, langkah CUSUM, perbandingan aturan histeresis, rantai integrasi, NDLC, lokasi, arsitektur, ERD/JSONL, kurva E–U (sesi 13 & 25 November), loop cepat–lambat; jadwal NDLC 3 bulan, spesifikasi alat, skema kolom, kalibrasi q₀, LLR/tunda deteksi, variabel penelitian, lima skenario, uji hipotesis.
+- **9 entri Daftar Tabel** `Tabel  N.` → `Tabel N.` (spasi ganda dinormalkan). Entri daftar tetap **nomor + nama** (ringkas, sesuai konvensi); kalimat penjelas berada pada keterangan badan.
+
+## C. Verifikasi
+- XML well-formed; 56 `m:oMath`, 57 sitasi CSL, **231 `w:fldChar` identik** (tambahan caption murni teks biasa, nol field baru), 10 tabel, 365 paragraf identik.
+- Label ketik: `Gambar ` ×11, `Tabel ` ×9; sisa spasi ganda `Tabel  ` = 0.
+- Selisih angka pada paragraf caption = digit yang memang sudah ada di naskah (nama caption `3 bulan`, `q₀`; kalimat `sesi 13/25 November`, `H1/H2`) — **tidak ada angka hasil yang diubah**.
+- Italic prosa **0 kehilangan**; anggota ZIP identik.
+- Catatan: teks Daftar Isi/Tabel/Gambar statis — bila naskah diedit di Word, perbarui entri daftar secara manual (F9 hanya me-nomori ulang field SEQ caption).
+
+---
+
+# Laporan Ketujuh — Format Keterangan Dinormalisasi: `Gambar N. Nama.` / `Tabel N. Nama.`
+
+Artefak: `proposal_baru.docx` — SHA-256: `6f6c5e936c1e4e9133149db46435e1c231b7fb1da99af465eef56a815a9f96eb`
+20 caption dinormalisasi: kalimat penjelas dihapus, yang tersisa **label + nomor SEQ + nama + titik**.
+- Contoh hasil: `Gambar 1. Flowchart PCC.` … `Gambar 11. Main flowchart sistem (loop cepat dan loop lambat).`; `Tabel 1. Jadwal penelitian selama 3 bulan mengikuti tahapan NDLC.` … `Tabel 9. Uji Hipotesis.`
+- Label `Gambar ` (×11) dan `Tabel ` (×9) tetap teks ketik di depan field SEQ; penomoran tetap otomatis.
+- Verifikasi: XML well-formed; 56 `m:oMath`, 57 sitasi CSL, 231 `w:fldChar`, 10 tabel, 365 paragraf identik; 20 paragraf berubah (hanya caption); italic **0 kehilangan**; digit yang terhapus (`13`, `25`, `H1`, `H2`) berasal dari kalimat yang memang dihapus — tidak ada angka hasil yang diubah.
+
+---
+
+# Laporan Kedelapan — Penyelarasan Rumus Proposal dengan Data Terukur (`studi_kasus/`)
+
+Artefak: `proposal_baru.docx` — SHA-256: `341cc06c633efa4f9cf4d9c7a69fce27bdf93307b56fed3cade5c09123a9df7d`
+Backup sebelum patch: `proposal_baru.pre_selaras.bak.docx` — SHA-256: `6f6c5e936c1e4e9133149db46435e1c231b7fb1da99af465eef56a815a9f96eb` (= artefak Laporan Ketujuh, utuh).
+Basis audit: `pembelajaran_proposal/studi_kasus/04_CEK_SELARAS_PROPOSAL.md`.
+
+## A. Verdict audit
+Inti CUSUM **identik** dengan implementasi acuan (`pembahasan_cusum_kolektor_baseline/cusum_dua_arah.py`): 7 elemen sesuai (statistik dua arah, batas bawah nol, ambang asimetris, aturan transisi, reset, LLR, tunda Lorden). Ditemukan 8 titik yang perlu diselaraskan (S1–S8); semuanya diperbaiki **dengan teks**, tanpa mengubah satu pun rumus, angka tabel, atau sitasi.
+
+## B. Perubahan (8 titik, 19 blok diff teks)
+| # | Lokasi | Sebelum → Sesudah | Alasan |
+|---|---|---|---|
+| **S1a** | 2.5.3 pembuka | `Δt ≈ 2,3 detik` → `Δt ≈ 6 detik pada kolektor baseline` | laju siklus kolektor nyata |
+| **S1b+S2** | 2.5.3 definisi sampel buruk | `interval efektif sedikit di atas 2 detik`; `median 30 sampel terakhir` → `…di atas 6 detik`; `median bergulir 900 detik terakhir (sekitar 150 siklus pada Δt = 6 detik)` | jendela median aktual 900 s |
+| **S1c** | pengantar Tabel 6 | — → catatan bahwa tunda tabel dihitung dengan Δt = 2,3 s dan karena sebanding Δt, nilai absolutnya dihitung ulang pada Simulation Prototyping | mencegah tunda dibaca sebagai nilai final |
+| **S3** | 2.5.3 asal p1 | — → `p1 diestimasi secara empiris dari laju bit buruk pada siklus berat (kehilangan ≥ 50% atau RTT > median + 100 ms); p1 = 0,25 pada Tabel 6 berkedudukan sebagai nilai model awal` | prosedur estimator q1 aktual |
+| **S4** | 2.5.3 LLR | — → varian per pola memberi tiga nilai untuk M = 2, `ℓ(b) = b·ln(q1/q0) + (M−b)·ln((1−q1)/(1−q0))`, b = 0,1,2; varian dua nilai tetap tersedia dan mode dicatat | mode LLR kolektor |
+| **S5** | 2.5.3 aturan reset (2 tempat) | `(lalu S↑ di-reset)` / `(lalu S↓ di-reset)` → `(lalu kedua statistik S↓ dan S↑ di-reset)` | reset aktual membersihkan kedua statistik |
+| **S6** | Tabel variabel terikat | `Paparan E (porsi beban pada jalur terdegradasi)` → `Paparan E (porsi koneksi baru pada jalur terdegradasi; pada replay dihitung per siklus probe sebagai padanannya)` | definisi E pada metrik |
+| **S7** | 2.7.4 | — → `F pada replay adalah transisi status per jam (padanan satu perubahan pemetaan); pada fase aktif F juga mencakup remap kelompok dari loop lambat, keduanya dilaporkan terpisah` | membedakan F replay vs fase aktif |
+| **S8** | 2.5.3 kalibrasi q₀ | — → `angka tabel adalah sebaran pola, kolektor mengagregasi q0 per bit target (q0,b); kedua basis dilaporkan terpisah dan disatukan pada Simulation Prototyping` | perbedaan basis q₀ pola vs per bit |
+
+## C. Konfirmasi integritas
+- **Angka, persamaan, sitasi tidak berubah.** Diff teks backup→patch = 19 blok, seluruhnya sisipan/penggantian kata di atas; **nol penghapusan**.
+- `m:oMath` 42 → 44: dua penambahan adalah simbol `S↓`/`S↑` pada kalimat reset (S5); seluruh 42 formula lama identik.
+- Tabel: 10 tabel, 76 baris, 76 sel — **hanya 1 sel prosa** berubah (S6); seluruh sel angka Tabel 5/6 identik.
+- `zip test` OK (38 entri), semua XML/RELS well-formed, `<m:oMath>` seimbang, `<w:r>` seimbang (2196/2196).
+- Uji Word COM: dokumen terbuka normal (41 halaman), disimpan ulang tanpa galat; 8 kata kunci hasil patch ditemukan di teks Word.
+
+## D. Catatan
+- Satu-satunya em-dash di `word/document.xml` berada di `w:instrText` sitasi CSL — tidak disentuh sesuai ketentuan.
+- Tidak ada perubahan pada `Proposal_krm_shr_mekanisme_baru.docx`.
