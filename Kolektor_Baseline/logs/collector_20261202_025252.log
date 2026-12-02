@@ -9,3 +9,87 @@
 2026-12-02 05:25:51,353 INFO Menghubungkan ke id-23.hostddns.us:6187
 2026-12-02 05:26:01,906 INFO Menghubungkan ke id-23.hostddns.us:6187
 2026-12-02 05:26:02,699 INFO Terhubung (read-only)
+2026-12-02 06:26:59,698 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 06:27:09,752 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 06:27:10,524 INFO Terhubung (read-only)
+2026-12-02 07:28:13,307 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 07:28:23,353 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 07:28:24,092 INFO Terhubung (read-only)
+2026-12-02 08:54:27,325 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 08:54:30,061 INFO Terhubung (read-only)
+2026-12-02 09:01:07,022 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 09:01:17,581 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 09:01:18,340 INFO Terhubung (read-only)
+2026-12-02 10:01:21,320 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:01:31,417 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:01:41,434 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:01:42,203 INFO Terhubung (read-only)
+2026-12-02 10:16:51,328 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:16:51,355 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:16:51,360 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:16:51,374 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:16:51,381 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:16:53,445 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:02,631 INFO Terhubung (read-only)
+2026-12-02 10:17:06,051 WARNING Gagal membaca /ip/route/print: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-02 10:17:06,053 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:06,127 WARNING Gagal membaca /ip/firewall/mangle/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 10:17:06,128 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:06,166 WARNING Gagal membaca /tool/netwatch/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 10:17:06,168 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:06,171 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:06,199 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:06,205 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:06,209 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:06,212 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:07,229 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:07,231 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:07,244 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:07,260 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:07,275 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:07,291 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:09,295 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:09,298 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:09,301 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:09,322 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:09,326 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:09,352 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:11,368 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:11,397 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:11,412 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:11,428 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:11,459 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:11,461 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:13,464 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:14,383 INFO Terhubung (read-only)
+2026-12-02 10:17:16,618 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:16,633 WARNING Gagal membaca /system/resource/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 10:17:16,639 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:16,646 WARNING Gagal membaca /interface/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 10:17:16,646 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:16,650 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:16,652 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:16,655 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:16,657 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:16,679 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:18,706 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:17:19,641 INFO Terhubung (read-only)
+2026-12-02 10:21:12,010 WARNING Gagal membaca /interface/print: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-02 10:21:12,022 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:21:13,072 INFO Terhubung (read-only)
+2026-12-02 10:21:18,769 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:21:18,777 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:21:19,781 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:21:19,805 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:21:19,810 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:21:19,815 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:21:19,818 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:21:19,820 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:21:21,854 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 10:21:22,850 INFO Terhubung (read-only)
+2026-12-02 11:01:45,556 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 11:01:46,652 INFO Terhubung (read-only)
+2026-12-02 12:02:41,661 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 12:02:46,052 INFO Terhubung (read-only)
+2026-12-02 12:23:38,260 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 12:23:39,619 INFO Terhubung (read-only)
