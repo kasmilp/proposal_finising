@@ -275,3 +275,29 @@ Inti CUSUM **identik** dengan implementasi acuan (`pembahasan_cusum_kolektor_bas
 ## D. Catatan
 - Satu-satunya em-dash di `word/document.xml` berada di `w:instrText` sitasi CSL — tidak disentuh sesuai ketentuan.
 - Tidak ada perubahan pada `Proposal_krm_shr_mekanisme_baru.docx`.
+
+---
+
+# Laporan Kesembilan — Perbaikan Penomoran Halaman dan Keterangan yang Terpisah
+
+Artefak: `proposal_baru.docx` — SHA-256: `9f0beb8d92dc41e7d5f7be1517ecf683a368b4ed754837a4e07e60dc0aa28fe1`
+Titik awal: artefak Laporan Kedelapan (`341cc06c…`), tersimpan di riwayat git (commit `925c951`).
+
+## A. Temuan
+1. **Nomor halaman tidak sesuai daftar.** Header mencetak `ii–vi` untuk bagian awal dan `8–41` untuk badan, sedangkan Daftar Isi menunjuk `1–33`. Penyebab: tidak ada `pgNumType` sehingga penomoran berjalan terus dari sampul.
+2. **Halaman pertama tiap bab tanpa nomor** karena `titlePg` dipasang pada ketiga section badan (BAB I, Daftar Pustaka, Lampiran) dengan header halaman pertama kosong.
+3. **Nomor daftar basi.** 57 entri Daftar Isi/Tabel/Gambar tidak cocok dengan posisi sebenarnya (mis. `1.2.7` tertulis 8, seharusnya 7).
+4. **Tujuh keterangan terpisah dari objeknya** akibat terpotong pergantian halaman: Gambar 7, 8, 9, 11 dan Tabel 2, 3, 9.
+
+## B. Perbaikan
+- **Penomoran**: section bagian awal diberi `pgNumType fmt="lowerRoman" start="1"` (sampul tetap tanpa nomor); section badan diberi `pgNumType fmt="decimal" start="1"`; `titlePg` dihapus dari tiga section badan sehingga nomor tampil di halaman pertama bab.
+- **Sinkronisasi daftar**: 57 nomor diperbarui pada putaran pertama; setelah caption dirapikan (halaman bertambah 41 → 42), 20 nomor dihitung ulang dari tata letak final.
+- **Caption menempel**: `w:keepNext` pada 8 paragraf — paragraf gambar (Gambar 7, 8, 9, 11, termasuk satu paragraf kosong di antaranya) dan paragraf caption tabel (Tabel 2, 3, 9).
+
+## C. Verifikasi
+- PDF ekspor: **42 halaman**; sampul tanpa nomor; `i–v` (hlm. 2–6); `1–36` berurutan pada badan (hlm. 7–42), termasuk halaman pertama BAB I (`1`), BAB II (`13`), Daftar Pustaka (`30`), dan Lampiran (`33`).
+- Daftar Isi: **60/60 entri cocok** dengan halaman heading; Daftar Tabel/Gambar: **20/20 cocok**.
+- Caption: **0 dari 10** caption gambar terpisah; **0 dari 9** caption tabel terpisah dari baris pertama tabel.
+- Integritas: 44 `m:oMath`, 57 sitasi CSL, 10 tabel/76 baris, 13 gambar — tidak berubah; seluruh sel tabel identik dengan versi sebelum perbaikan halaman; paragraf 736 → 736.
+- Teks isi tidak disentuh: satu-satunya perubahan teks adalah angka pada baris Daftar Isi/Tabel/Gambar.
+
