@@ -27,7 +27,7 @@ tercatat eksplisit** — lihat item terbuka di `03_KARAKTERISASI_JALUR.md` §4.
 | Akun | grup `read` saja (tanpa `write`/`policy`), `address` dibatasi ke IP kolektor |
 | Library | `librouteros 4.2.2` di `.venv` folder (Python 3.11.9) |
 | Transport | API-SSL port 6187; cipher ADH ditangani `ALL:@SECLEVEL=0` |
-| Keluaran | JSONL dibuka `append` per sesi + file log `logs/collector_*.log` |
+| Keluaran | JSONL satu berkas per sesi `<tag>_<router>_<waktu>_p<pid>.jsonl` (mode eksklusif) + file log `logs/collector_*.log`; hanya satu instance per folder (`logs/collector.lock`) |
 
 Uji jalur yang dilakukan (dari riwayat sesi): `collector.py --once --no-probe`
 berhasil terhubung `id-23.hostddns.us:6187` dan menulis snapshot

@@ -35,7 +35,7 @@ File ini berisi **pertanyaan yang mungkin diajukan penguji** saat sidang proposa
 ## Kelompok 3: Algoritma usulan
 
 **Q7. Apa kebaruan utama penelitian Anda?**
-*Kunci:* Menurunkan **asimetri ambang evakuasi vs pemulihan dari biaya komitmen per-koneksi dan headroom**, lalu menerjemahkannya menjadi rasio hash yang sadar SRLG dengan perubahan pemetaan minimal. Bukan sekadar "PCC dinamis", "CUSUM", atau "histeresis" — ketiganya sudah ada; yang baru adalah penurunan asimetri dari biaya + penerjemahan ke bobot hash.
+*Kunci:* Menurunkan **asimetri ambang evakuasi vs pemulihan dari dinamika operasional jalur, komitmen per-koneksi, dan headroom kapasitas**, lalu menerjemahkannya menjadi rasio hash yang sadar SRLG dengan perubahan pemetaan minimal. Bukan sekadar "PCC dinamis", "CUSUM", atau "histeresis" — ketiganya sudah ada; yang baru adalah penurunan asimetri dari biaya + penerjemahan ke bobot hash.
 
 **Q8. Bagaimana Anda menentukan h↓ dan h↑?**
 *Kunci:* Meminimalkan biaya harapan per siklus = (biaya keputusan salah × laju alarm palsu) + (biaya penundaan × tunda deteksi). Karena struktur biaya evakuasi dan pemulihan berlawanan, hasilnya dua ambang berbeda; diperbarui di loop lambat sesuai headroom.

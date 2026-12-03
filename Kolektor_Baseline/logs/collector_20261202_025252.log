@@ -367,3 +367,446 @@
 2026-12-02 14:53:57,414 INFO Menghubungkan ke id-23.hostddns.us:6187
 2026-12-02 14:54:07,972 INFO Menghubungkan ke id-23.hostddns.us:6187
 2026-12-02 14:54:13,558 INFO Terhubung (read-only)
+2026-12-02 15:20:07,471 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:20:17,548 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:20:27,675 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:20:38,229 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:20:48,344 WARNING Gagal membaca /system/resource/print: timed out
+2026-12-02 15:20:48,345 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:20:58,482 WARNING Gagal membaca /interface/print: timed out
+2026-12-02 15:20:58,483 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:21:08,603 WARNING Gagal membaca /ip/address/print: timed out
+2026-12-02 15:21:08,604 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:21:18,747 WARNING Gagal membaca /ip/route/print: timed out
+2026-12-02 15:21:18,748 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:21:28,853 WARNING Gagal membaca /ip/firewall/mangle/print: timed out
+2026-12-02 15:21:28,856 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:21:39,075 WARNING Gagal membaca /tool/netwatch/print: timed out
+2026-12-02 15:21:39,075 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:21:48,846 INFO Terhubung (read-only)
+2026-12-02 15:31:54,536 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:32:01,468 INFO Terhubung (read-only)
+2026-12-02 15:51:31,004 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:51:41,576 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:51:51,644 WARNING Gagal membaca /system/resource/print: timed out
+2026-12-02 15:51:51,645 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:52:01,695 WARNING Gagal membaca /interface/print: timed out
+2026-12-02 15:52:01,696 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:52:11,794 WARNING Gagal membaca /ip/address/print: timed out
+2026-12-02 15:52:11,794 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 15:52:14,156 INFO Terhubung (read-only)
+2026-12-02 16:23:48,169 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-12-02 16:23:48,171 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:23:52,200 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:23:56,220 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:00,234 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:04,246 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:08,256 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:12,765 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:16,802 WARNING Gagal membaca /system/resource/print: [Errno 11002] getaddrinfo failed
+2026-12-02 16:24:16,802 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:20,809 WARNING Gagal membaca /interface/print: [Errno 11002] getaddrinfo failed
+2026-12-02 16:24:20,810 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:24,812 WARNING Gagal membaca /ip/address/print: [Errno 11002] getaddrinfo failed
+2026-12-02 16:24:24,812 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:28,821 WARNING Gagal membaca /ip/route/print: [Errno 11002] getaddrinfo failed
+2026-12-02 16:24:28,822 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:32,829 WARNING Gagal membaca /ip/firewall/mangle/print: [Errno 11002] getaddrinfo failed
+2026-12-02 16:24:32,830 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:36,847 WARNING Gagal membaca /tool/netwatch/print: [Errno 11002] getaddrinfo failed
+2026-12-02 16:24:36,848 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:40,861 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:44,870 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:24:45,855 INFO Terhubung (read-only)
+2026-12-02 16:25:00,307 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:25:08,267 INFO Terhubung (read-only)
+2026-12-02 16:27:41,930 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:27:55,951 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:28:09,972 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:28:24,501 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:28:38,532 WARNING Gagal membaca /system/resource/print: timed out
+2026-12-02 16:28:38,533 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:28:41,421 INFO Terhubung (read-only)
+2026-12-02 16:29:52,226 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:54,256 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:54,440 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:54,443 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:54,959 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:54,978 WARNING Gagal membaca /system/resource/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 16:29:54,979 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:55,007 WARNING Gagal membaca /interface/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 16:29:55,008 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:55,024 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:55,053 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:55,069 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:55,084 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:55,087 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:57,118 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:57,121 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:57,143 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:57,147 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:57,175 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:57,189 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:59,192 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:59,232 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:59,247 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:59,263 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:59,279 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:29:59,297 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:01,328 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:01,332 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:01,357 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:01,360 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:01,387 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:01,403 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:03,410 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:03,419 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:03,422 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:03,425 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:03,431 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:03,448 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:04,984 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:04,987 WARNING Gagal membaca /system/resource/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 16:30:04,987 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:04,990 WARNING Gagal membaca /interface/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 16:30:05,492 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:05,496 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:05,513 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:05,526 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:05,530 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:05,557 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:07,563 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:07,566 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:07,568 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:07,584 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:07,589 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:07,592 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:09,099 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:09,115 WARNING Gagal membaca /interface/ethernet/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 16:30:09,118 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:09,124 WARNING Gagal membaca /ip/firewall/nat/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 16:30:09,627 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:09,646 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:09,649 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:09,661 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:09,678 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:09,692 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:11,699 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:11,702 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:11,706 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:11,712 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:11,717 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:11,720 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:13,724 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:13,728 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:13,731 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:13,737 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:13,765 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:13,770 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:15,273 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:15,276 WARNING Gagal membaca /system/resource/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 16:30:15,279 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:15,283 WARNING Gagal membaca /interface/print: [WinError 10013] An attempt was made to access a socket in a way forbidden by its access permissions
+2026-12-02 16:30:15,784 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:15,808 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:15,824 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:15,827 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:15,830 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:15,834 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:17,838 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:30:18,777 INFO Terhubung (read-only)
+2026-12-02 16:31:04,821 WARNING Gagal membaca /ip/route/print: The read operation timed out
+2026-12-02 16:31:04,822 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:31:15,822 INFO Terhubung (read-only)
+2026-12-02 16:50:38,685 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:50:43,447 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:50:45,880 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:50:48,705 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:50:51,276 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:50:51,277 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:50:53,737 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:50:53,738 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:50:56,171 WARNING Gagal membaca /interface/ethernet/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:50:56,172 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:50:59,179 WARNING Gagal membaca /ip/address/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:50:59,180 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:01,690 WARNING Gagal membaca /ip/route/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:51:01,692 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:04,066 WARNING Gagal membaca /ip/firewall/mangle/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:51:04,067 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:06,292 WARNING Gagal membaca /ip/firewall/nat/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:51:06,292 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:08,511 WARNING Gagal membaca /tool/netwatch/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:51:08,512 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:10,860 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:13,294 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:15,770 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:18,180 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:20,356 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:23,023 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:25,441 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:51:25,442 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:28,021 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:51:28,023 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:30,737 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:33,121 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:35,883 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:38,255 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:40,556 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:43,393 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:45,852 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:51:45,852 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:48,352 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:51:48,352 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:50,824 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:53,539 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:55,822 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:51:58,598 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:01,261 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:04,202 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:06,618 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:52:06,618 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:08,927 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:52:08,927 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:11,215 WARNING Gagal membaca /ip/address/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:52:11,215 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:13,580 WARNING Gagal membaca /ip/route/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:52:13,581 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:16,205 WARNING Gagal membaca /ip/firewall/mangle/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:52:16,205 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:18,717 WARNING Gagal membaca /tool/netwatch/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:52:18,718 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:21,097 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:23,657 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:25,895 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:28,510 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:30,875 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:34,076 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:36,690 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:52:36,691 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:39,067 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:52:39,070 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:41,654 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:44,302 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:46,767 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:49,373 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:51,622 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:54,663 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:52:57,634 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:52:57,634 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:00,440 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:53:00,440 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:03,653 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:06,522 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:09,045 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:11,609 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:14,027 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:17,096 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:20,530 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:53:20,530 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:23,213 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:53:23,213 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:25,881 WARNING Gagal membaca /ip/address/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:53:25,883 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:28,626 WARNING Gagal membaca /ip/route/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:53:28,626 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:31,768 WARNING Gagal membaca /ip/firewall/mangle/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:53:31,769 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:34,482 WARNING Gagal membaca /tool/netwatch/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:53:34,483 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:37,326 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:39,724 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:42,565 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:45,138 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:47,475 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:50,588 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:53,496 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:53:53,496 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:56,108 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:53:56,109 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:53:58,697 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:08,717 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:11,319 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:13,652 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:16,296 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:19,508 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:22,693 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:54:22,693 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:25,286 WARNING Gagal membaca /system/identity/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:54:25,287 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:27,796 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:54:27,801 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:30,525 WARNING Gagal membaca /ip/address/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:54:30,527 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:33,060 WARNING Gagal membaca /ip/route/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:54:33,061 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:35,808 WARNING Gagal membaca /ip/firewall/mangle/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:54:35,808 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:38,514 WARNING Gagal membaca /ip/service/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:54:38,515 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:41,020 WARNING Gagal membaca /user/group/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:54:41,021 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:43,958 WARNING Gagal membaca /tool/netwatch/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:54:43,960 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:46,399 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:49,083 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:51,780 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:54,341 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:54:56,853 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:00,132 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:02,718 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:55:02,719 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:05,176 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:55:05,177 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:07,861 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:10,117 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:12,682 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:14,962 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:17,659 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:21,216 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:24,239 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:55:24,240 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:26,926 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:55:26,927 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:29,533 WARNING Gagal membaca /ip/address/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:55:29,534 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:32,087 WARNING Gagal membaca /ip/route/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:55:32,088 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:35,409 WARNING Gagal membaca /ip/firewall/mangle/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:55:35,411 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:37,791 WARNING Gagal membaca /tool/netwatch/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:55:37,792 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:40,479 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:43,168 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:46,516 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:50,307 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:53,130 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:56,433 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:55:58,993 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:55:58,994 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:01,684 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:56:01,685 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:04,046 WARNING Gagal membaca /interface/ethernet/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:56:04,049 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:06,765 WARNING Gagal membaca /ip/firewall/nat/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:56:06,766 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:09,934 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:16,002 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:18,549 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:21,078 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:23,442 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:26,293 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:28,707 WARNING Gagal membaca /system/resource/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:56:28,708 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:31,517 WARNING Gagal membaca /interface/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:56:31,518 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:34,026 WARNING Gagal membaca /ip/address/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:56:34,026 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:37,477 WARNING Gagal membaca /ip/route/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:56:37,478 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:39,901 WARNING Gagal membaca /ip/firewall/mangle/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:56:39,902 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:43,781 WARNING Gagal membaca /tool/netwatch/print: [WinError 10061] No connection could be made because the target machine actively refused it
+2026-12-02 16:56:43,781 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:46,386 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:49,065 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:53,298 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:53,305 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:53,309 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:53,833 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 16:56:56,076 INFO Terhubung (read-only)
+2026-12-02 17:01:02,070 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 17:01:09,969 INFO Terhubung (read-only)
+2026-12-02 17:01:53,860 WARNING Gagal membaca /ip/address/print: The read operation timed out
+2026-12-02 17:01:53,861 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 17:01:55,525 INFO Terhubung (read-only)
+2026-12-02 17:09:32,525 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 17:09:43,109 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 17:09:53,251 WARNING Gagal membaca /system/resource/print: timed out
+2026-12-02 17:09:53,252 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 17:10:03,390 WARNING Gagal membaca /interface/print: timed out
+2026-12-02 17:10:03,391 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 17:10:05,662 INFO Terhubung (read-only)
+2026-12-02 17:41:13,856 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-12-02 17:41:13,857 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 17:41:16,243 INFO Terhubung (read-only)
+2026-12-02 18:28:00,090 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:00,513 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,039 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,041 WARNING Gagal membaca /system/resource/print: [Errno 11001] getaddrinfo failed
+2026-12-02 18:28:01,042 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,048 WARNING Gagal membaca /interface/print: [Errno 11001] getaddrinfo failed
+2026-12-02 18:28:01,048 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,051 WARNING Gagal membaca /interface/ethernet/print: [Errno 11001] getaddrinfo failed
+2026-12-02 18:28:01,052 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,054 WARNING Gagal membaca /ip/address/print: [Errno 11001] getaddrinfo failed
+2026-12-02 18:28:01,054 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,055 WARNING Gagal membaca /ip/route/print: [Errno 11001] getaddrinfo failed
+2026-12-02 18:28:01,055 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,057 WARNING Gagal membaca /ip/firewall/mangle/print: [Errno 11001] getaddrinfo failed
+2026-12-02 18:28:01,058 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,060 WARNING Gagal membaca /ip/firewall/nat/print: [Errno 11001] getaddrinfo failed
+2026-12-02 18:28:01,060 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,062 WARNING Gagal membaca /tool/netwatch/print: [Errno 11001] getaddrinfo failed
+2026-12-02 18:28:01,062 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,066 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,070 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,072 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,074 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:01,076 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:03,080 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:03,081 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:03,083 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:03,084 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:03,085 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:03,086 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:05,091 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:05,092 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:05,094 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:05,095 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:05,097 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:05,098 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:07,101 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:07,180 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:07,182 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:07,183 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:07,197 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:07,199 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:09,216 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:09,271 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:09,281 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:09,282 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:09,284 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:09,285 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:11,288 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:28:12,265 INFO Terhubung (read-only)
+2026-12-02 18:51:33,490 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 18:51:35,165 INFO Terhubung (read-only)
+2026-12-02 19:01:14,931 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:01:25,029 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:01:35,343 INFO Terhubung (read-only)
+2026-12-02 19:16:38,523 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-12-02 19:16:38,524 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:16:39,645 INFO Terhubung (read-only)
+2026-12-02 19:21:28,412 WARNING Gagal membaca /interface/print: The read operation timed out
+2026-12-02 19:21:28,412 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:21:31,581 INFO Terhubung (read-only)
+2026-12-02 19:21:48,656 WARNING Gagal membaca /ip/firewall/mangle/print: The read operation timed out
+2026-12-02 19:21:48,657 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:21:50,695 INFO Terhubung (read-only)
+2026-12-02 19:22:00,711 WARNING Gagal membaca /tool/netwatch/print: The read operation timed out
+2026-12-02 19:22:00,712 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:22:17,109 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:22:21,251 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:22:23,283 INFO Terhubung (read-only)
+2026-12-02 19:26:48,549 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:26:58,703 WARNING Gagal membaca /system/resource/print: timed out
+2026-12-02 19:26:58,707 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:27:09,475 WARNING Gagal membaca /interface/print: timed out
+2026-12-02 19:27:09,476 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:27:19,568 WARNING Gagal membaca /ip/address/print: timed out
+2026-12-02 19:27:19,568 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:27:31,062 WARNING Gagal membaca /ip/route/print: timed out
+2026-12-02 19:27:31,062 INFO Menghubungkan ke id-23.hostddns.us:6187
+2026-12-02 19:27:41,186 WARNING Gagal membaca /ip/firewall/mangle/print: timed out
+2026-12-02 19:27:41,187 INFO Menghubungkan ke id-23.hostddns.us:6187

@@ -216,8 +216,8 @@ def d01():
 
     # urutan baris dikelompokkan per bidang literatur
     rows = [
-        ("G2", "Ambang QCD dari ARL, bukan biaya", "P23, P24, P26, P40", TEAL),
-        ("G7", "Model biaya belum memuat umur koneksi", "P38, P39, P40", TEAL),
+        ("G2", "Ambang QCD dari ARL, bukan konsekuensi keputusan", "P23, P24, P26, P40", TEAL),
+        ("G7", "Model konsekuensi keputusan belum memuat umur koneksi", "P38, P39, P40", TEAL),
         ("G1", "Rasio PCC/SD-WAN statis; failover reaktif", "P12, P11, P18, P19, P20", AMBER),
         ("G4", "Kuantisasi hash belum sadar status jalur", "P13, P14, P15, P16", AMBER),
         ("G8", "Evaluasi E/U/F belum jadi standar", "P12, P18, P20", AMBER),
@@ -248,9 +248,9 @@ def d01():
     # kolom 3: kontribusi (posisi digeser rata-rata baris celah sumbernya)
     ks = [
         ("K2", "K2 — ambang adaptif",
-         ["h↓/h↑ dari biaya keputusan", "dan headroom H · ADR-04"], 6.76),
+         ["h↓/h↑ dari konsekuensi keputusan", "dan headroom H · ADR-04"], 6.76),
         ("K1", "K1 — komitmen per-koneksi",
-         ["biaya = f(λ, w, L, G)", "netral-vendor · jembatan K2"], 5.36),
+         ["konsekuensi = f(λ, w, L, G)", "netral-vendor · jembatan K2"], 5.36),
         ("K3", "K3 — SRLG + minimal-remap",
          ["status → bobot hash, F rendah", "ADR-05 + ADR-06"], 3.96),
         ("K4", "K4 — validasi FO+LEO",
@@ -301,7 +301,7 @@ def d02():
     W, H = 13.8, 9.8
     fig, ax = canvas(W, H, 0.56)
     title(ax, W, 9.58, "Peta Posisi — Paper Terdekat vs Wilayah Usulan",
-          "Sumbu X: granularitas keputusan · Sumbu Y: dasar ambang/margin (heuristik → biaya + headroom)")
+          "Sumbu X: granularitas keputusan · Sumbu Y: dasar ambang/margin (heuristik → konsekuensi keputusan + headroom)")
 
     x0, x1 = 1.85, 12.90
     y0, y1 = 3.60, 8.15
@@ -314,13 +314,13 @@ def d02():
     ax.plot([x0, x1], [ym, ym], color=LINE, lw=1.0, ls=(0, (4, 4)), zorder=2)
 
     # label kuadran
-    txt(ax, x0 + 0.15, y1 - 0.10, "berbasis biaya, tapi bukan rasio per-koneksi",
+    txt(ax, x0 + 0.15, y1 - 0.10, "berbasis konsekuensi keputusan, tapi bukan rasio per-koneksi",
         size=6.6, color=MUTED, z=3)
-    txt(ax, x1 - 0.15, y1 - 0.10, "per-koneksi + mempertimbangkan biaya ← tujuan",
+    txt(ax, x1 - 0.15, y1 - 0.10, "per-koneksi + mempertimbangkan konsekuensi keputusan ← tujuan",
         size=6.6, color=GREEN_D, ha="right", bold=True, z=3)
     txt(ax, x0 + 0.15, y0 + 0.12, "situs / backup + heuristik",
         size=6.6, color=MUTED, va="bottom", z=3)
-    txt(ax, x1 - 0.15, y0 + 0.12, "granular tapi tanpa biaya",
+    txt(ax, x1 - 0.15, y0 + 0.12, "granular tapi tanpa konsekuensi keputusan",
         size=6.6, color=MUTED, ha="right", va="bottom", z=3)
 
     # sumbu
@@ -336,7 +336,7 @@ def d02():
         size=7.6, color=INK, ha="center", bold=True, rot=90)
     txt(ax, x0 - 0.85, y0 + 0.30, "heuristik / tetap", size=6.6, color=MUTED,
         rot=90, va="bottom")
-    txt(ax, x0 - 0.85, y1 - 0.30, "biaya + headroom", size=6.6, color=MUTED,
+    txt(ax, x0 - 0.85, y1 - 0.30, "konsekuensi keputusan + headroom", size=6.6, color=MUTED,
         rot=90, va="top")
 
     def P(dx, dy):
@@ -379,8 +379,8 @@ def d02():
         ("P12 · PCC praktis: rasio & failover statis di awal", MUTED),
         ("P19/P20 · SD-WAN/RL: pilih overlay, bukan rasio hash", AMBER),
         ("P13/P14 · hash: input kapasitas server, bukan jalur", TEAL),
-        ("P23/P24 · QCD: ambang dari ARL, tanpa biaya", TEAL),
-        ("P32/P33 · histeresis LEO: margin tetap, bukan biaya", INDIGO),
+        ("P23/P24 · QCD: ambang dari ARL, tanpa konsekuensi keputusan", TEAL),
+        ("P32/P33 · histeresis LEO: margin tetap, bukan konsekuensi keputusan", INDIGO),
         ("P04/P38 · cost-aware multipath: per-paket, tanpa hash", AMBER),
         ("P40 · desain ekonomi chart: dari QC, bukan jaringan", AMBER),
         ("P45/P46 · LB LEO: routing konstelasi, bukan klien", INDIGO),
@@ -394,7 +394,7 @@ def d02():
         txt(ax, cxx + 0.46, yy, label, size=6.5, color=SLATE, va="center")
 
     txt(ax, x0, 0.66,
-        "Tidak ada paper yang mengisi kuadran kanan-atas: ambang dari biaya + headroom",
+        "Tidak ada paper yang mengisi kuadran kanan-atas: ambang dari konsekuensi keputusan + headroom",
         size=7.4, color=GREEN_D, bold=True)
     txt(ax, x0, 0.42,
         "yang diterjemahkan ke rasio hash per-koneksi sadar SRLG.",
@@ -435,10 +435,10 @@ def d03():
          "C4 · ADR-03"),
         ("Histeresis asimetris",
          "Ya — handover LEO; margin tetap", "paper: P32, P33, P34",
-         ["Asimetri h↓ vs h↑ diturunkan dari biaya keputusan",
+         ["Asimetri h↓ vs h↑ diturunkan dari konsekuensi keputusan",
           "+ headroom, bukan parameter tetap"],
          "C5 · ADR-04"),
-        ("Model biaya",
+        ("Model konsekuensi keputusan",
          "Ada di quality control / SD-WAN", "paper: P39, P40, P19",
          ["Memuat komitmen per-koneksi λ, w, L, G —",
           "bukan hanya batasan alarm palsu (ARL)"],
@@ -468,7 +468,7 @@ def d03():
 
     txt(ax, 0.55, 0.78,
         "Klaim aman: bukan «PCC/CUSUM/histeresis baru», melainkan penurunan asimetri ambang "
-        "dari biaya komitmen per-koneksi + headroom,",
+        "dari konsekuensi komitmen per-koneksi + headroom,",
         size=7.6, color=GREEN_D, bold=True)
     txt(ax, 0.55, 0.48,
         "lalu diterjemahkan ke rasio hash yang sadar SRLG dan meminimalkan perubahan pemetaan.",
@@ -511,11 +511,11 @@ def d04():
          "H1 / H2",
          ["Replay + testbed;", "uji sensitivitas L"],
          ["metrik: E_new, E_traffic",
-          "indikator: model biaya",
+          "indikator: model konsekuensi keputusan",
           "mem-prediksi asimetri"]),
         ("K2", AMBER, AMBER_T,
          ["Bagaimana menurunkan ambang evakuasi/",
-          "pemulihan asimetris dari biaya, tunda,",
+          "pemulihan asimetris dari konsekuensi, tunda,",
           "dan headroom?"],
          "H1",
          ["E–U frontier (R2);", "banding oracle;", "strata headroom H"],

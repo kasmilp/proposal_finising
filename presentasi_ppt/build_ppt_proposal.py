@@ -93,7 +93,7 @@ def slide_cover(prs):
              shape=MSO_SHAPE.RECTANGLE)
     add_text(s, 1.08, 3.84, 9.4, 0.95,
              "Penyesuaian rasio pembagian beban per-koneksi yang diturunkan dari "
-             "biaya keputusan — studi kasus PCC pada Router MikroTik dengan satu "
+             "konsekuensi keputusan per-koneksi — studi kasus PCC pada Router MikroTik dengan satu "
              "jalur FO dan dua jalur satelit LEO Starlink.",
              size=14.5, color="C9D6E2", line_spacing=1.14)
 
@@ -197,7 +197,7 @@ def slide_background(prs):
     add_text(s, 10.49, 2.20, 2.05, 3.4,
              "Keputusan rasio tidak «menyadari» kondisi jalur terkini.\n\n"
              "Asimetri terbukti bermanfaat — tetapi besarnya tidak boleh "
-             "ditebak); ia harus diturunkan dari biaya keputusan "
+             "ditebak); ia harus diturunkan dari konsekuensi keputusan "
              "dan ketersediaan headroom kapasitas.",
              size=9.6, color=WHITE, line_spacing=1.16)
     add_rect(s, 10.49, 5.66, 2.0, 0.02, fill="2E4356", line=None,
@@ -238,12 +238,12 @@ def slide_literature(prs):
           "Pertukaran tunda deteksi ↔ ARL alarm palsu; ARL tumbuh eksponensial "
           "terhadap ambang h",
           "Output: status jalur SEHAT / DIEVAKUASI dari probe yang bising"],
-         "Celah: ambang dari ARL, bukan biaya (G2); asumsi i.i.d. (G7)"),
+         "Celah: ambang dari ARL, bukan konsekuensi keputusan (G2); asumsi i.i.d. (G7)"),
         ("BIDANG 3", "Histeresis · SRLG · Biaya komitmen", INDIGO, INDIGO_PALE,
          "«Kapan pindah, dan ke mana?»",
          ["Histeresis: dua syarat aktivasi/deaktivasi → zona penyangga anti-flapping",
-          "Margin di literatur = parameter rekayasa, bukan fungsi biaya/headroom",
-          "SRLG: jalur berbagi penyebab degradasi; biaya keputusan = "
+          "Margin di literatur = parameter rekayasa, bukan fungsi konsekuensi/headroom",
+          "SRLG: jalur berbagi penyebab degradasi; konsekuensi keputusan = "
           "f(λ, w, L, G)"],
          "Celah: margin heuristik (G3), SRLG primer/backup saja (G5)"),
     ]
@@ -271,7 +271,7 @@ def slide_literature(prs):
     add_text(s, 0.80, 6.28, 11.7, 0.42,
              "Telaah 50 paper (2023–2026) pada 10 subbab → 7 temuan utama → "
              "8 celah (G1–G8). Pembeda utama: ambang deteksi yang diturunkan dari "
-             "biaya komitmen per-koneksi + headroom, diterjemahkan ke rasio hash sadar SRLG.",
+             "konsekuensi komitmen per-koneksi + headroom, diterjemahkan ke rasio hash sadar SRLG.",
              size=9.2, color=WHITE, bold=True, align=PP_ALIGN.CENTER,
              line_spacing=1.08)
 
@@ -293,12 +293,12 @@ def slide_gapmap(prs):
              color=AMBER, bold=True, spacing=100)
     gaps = [
         "G1  rasio PCC/SD-WAN statis",
-        "G2  ambang QCD dari ARL, bukan biaya",
+        "G2  ambang QCD dari ARL, bukan konsekuensi keputusan",
         "G3  histeresis simetris/heuristik",
         "G4  hash belum sadar status jalur",
         "G5  SRLG hanya primer/backup",
         "G6  TE LEO di dalam konstelasi",
-        "G7  biaya tanpa umur koneksi",
+        "G7  model tanpa umur koneksi",
         "G8  evaluasi E/U/F belum standar",
     ]
     add_lines(s, 8.66, 2.04, 4.07, 2.5, gaps, size=9.4, color=SLATE,
@@ -317,7 +317,7 @@ def slide_gapmap(prs):
 
     add_rect(s, 8.66, 6.06, 4.07, 0.78, fill=NAVY, line=None, radius=0.08)
     add_text(s, 8.84, 6.14, 3.75, 0.62,
-             "Klaim defensible: ambang asimetris dari biaya + headroom → "
+             "Klaim defensible: ambang asimetris dari konsekuensi keputusan + headroom → "
              "rasio hash sadar SRLG → validasi bertahap FO+LEO.",
              size=8.4, color="C9D6E2", bold=True, line_spacing=1.08)
 
@@ -352,7 +352,7 @@ def slide_problem(prs):
          "CUSUM dua arah per jalur dari sampel probe biner (buruk/sehat) yang "
          "bising — bukan keputusan per-sampel.", "Jawaban: Bidang 2 · 1.2.6–1.2.7"),
         ("02", "AMBANG ASIMETRIS", AMBER, AMBER_PALE,
-         "h↓ (evakuasi) ≠ h↑ (pemulihan) diturunkan dari biaya salah, biaya "
+         "h↓ (evakuasi) ≠ h↑ (pemulihan) diturunkan dari konsekuensi salah, konsekuensi "
          "tunda, divergensi informasi, dan headroom H.", "Jawaban: K2 · 1.2.8–1.2.9"),
         ("03", "RISIKO BERSAMA", INDIGO, INDIGO_PALE,
          "Porsi Starlink yang dievakuasi dialihkan ke FO (bukan Starlink lain) "
@@ -397,7 +397,7 @@ def slide_hypotheses(prs):
 
     hs = [
         ("H1", "Kerja · stabilitas keputusan", TEAL, TEAL_PALE,
-         "Ambang asimetris yang diturunkan dari biaya keputusan menghasilkan "
+         "Ambang asimetris yang diturunkan dari konsekuensi keputusan per-koneksi menghasilkan "
          "paparan (E) lebih rendah dibanding histeresis k-sampel-berturut dan "
          "CUSUM simetris pada kapasitas tertahan (U) setara, dengan frekuensi "
          "rekonfigurasi (F) lebih rendah.",
@@ -480,7 +480,7 @@ def slide_objectives(prs):
              color="9FD7D4", bold=True, spacing=120)
     add_text(s, 0.84, 2.12, 11.7, 0.8,
              "Mengembangkan lapisan keputusan histeresis asimetris sekuensial "
-             "yang didasarkan pada biaya keputusan untuk penyesuaian rasio dinamis "
+             "yang didasarkan pada konsekuensi keputusan per-koneksi untuk penyesuaian rasio dinamis "
              "pembagian beban per-koneksi pada jaringan multi-WAN heterogen (satu "
              "jalur FO dan dua jalur LEO Starlink) yang diwujudkan pada PCC Router "
              "MikroTik, tanpa mengorbankan stabilitas keputusan.",
@@ -494,9 +494,9 @@ def slide_objectives(prs):
          "Luaran: formulasi + definisi operasional E/U/F"),
         ("T2", "DETEKSI + AMBANG", AMBER, AMBER_PALE,
          "Merancang uji CUSUM dua arah berbasis model observasi multi-target "
-         "dan menurunkan ambang evakuasi serta pemulihan dari biaya keputusan "
-         "salah, biaya penundaan, dan headroom kapasitas.",
-         "Luaran: fungsi h↓(biaya, H) dan h↑(biaya, H)"),
+         "dan menurunkan ambang evakuasi serta pemulihan dari konsekuensi keputusan "
+         "per-koneksi dan headroom kapasitas.",
+         "Luaran: fungsi h↓(konsekuensi, H) dan h↑(konsekuensi, H)"),
         ("T3", "PEMETAAN + AKTUATOR", INDIGO, INDIGO_PALE,
          "Merancang peta aksi yang memperhitungkan risiko bersama antarjalur dan "
          "kuantisasi rasio dengan perubahan pemetaan minimal — diwujudkan pada "
@@ -540,8 +540,8 @@ def slide_system(prs):
          "menjadi log-likelihood ratio (LLR).", TEAL, TEAL_PALE),
         ("TAHAP 3", "CUSUM dua arah", "Statistik degradasi & pemulihan "
          "diakumulasi per jalur, dibatasi nol (Page, 1954).", AMBER, AMBER_PALE),
-        ("TAHAP 4", "Ambang adaptif", "h↓ ≠ h↑ diturunkan dari biaya salah, "
-         "biaya tunda, divergensi, dan headroom H.", AMBER, AMBER_PALE),
+        ("TAHAP 4", "Ambang adaptif", "h↓ ≠ h↑ diturunkan dari konsekuensi salah, "
+         "konsekuensi tunda, divergensi, dan headroom H.", AMBER, AMBER_PALE),
         ("TAHAP 5", "Peta aksi SRLG", "Status → bobot target; Starlink yang "
          "dievakuasi dialihkan ke FO (bukan Starlink lain).", INDIGO, INDIGO_PALE),
         ("TAHAP 6", "Kuantisasi + aktuator", "Bobot ke N bucket, minimal-remap, "
@@ -568,7 +568,7 @@ def slide_system(prs):
     loops = [
         "Loop cepat (detik): probe → LLR → akumulasi → perbandingan ambang "
         "— ringan, hanya penjumlahan & banding.",
-        "Loop lambat (menit): estimasi biaya (λ, w, L, G) dan pembaruan "
+        "Loop lambat (menit): estimasi parameter keputusan (λ, w, L, G) dan pembaruan "
         "headroom H → penyesuaian h↓ / h↑.",
     ]
     add_lines(s, 0.84, 5.08, 5.4, 1.1, ["• " + t for t in loops], size=8.9,
@@ -600,17 +600,17 @@ def slide_contributions(prs):
     set_bg(s, BG)
     header(s, "Kontribusi", "Empat titik kontribusi dan bukti pembedanya",
            "Kebaruan tidak ada pada komponen tunggal (CUSUM, histeresis, PCC sudah "
-           "ada), melainkan pada penurunan ambang dari biaya dan penerjemahannya "
+           "ada), melainkan pada penurunan ambang dari konsekuensi keputusan dan penerjemahannya "
            "ke rasio hash.", 9, footer=FOOTER)
 
     ks = [
         ("K1", "Model komitmen per-koneksi", TEAL, TEAL_PALE,
-         "Keputusan hanya memengaruhi koneksi baru; biaya keputusan salah = "
+         "Keputusan hanya memengaruhi koneksi baru; konsekuensi keputusan salah = "
          "f(laju koneksi baru λ, porsi beban w, umur koneksi L, sisa degradasi G). "
          "Netral-vendor: PCC, nftables, ECMP, SD-WAN.",
          "Pembeda: P38, P40, P19 · G1/G7"),
         ("K2", "Ambang adaptif", AMBER, AMBER_PALE,
-         "h↓ dan h↑ diturunkan dari biaya salah, biaya tunda, divergensi "
+         "h↓ dan h↑ diturunkan dari konsekuensi salah, konsekuensi tunda, divergensi "
          "informasi, dan headroom H — asimetri bukan parameter tetap, melainkan "
          "fungsi kapasitas. Peringkat defensible tertinggi.",
          "Pembeda: P23, P24, P40 · ADR-04 · G2/G3"),
@@ -641,7 +641,7 @@ def slide_contributions(prs):
 
     add_rect(s, M, 6.96, 12.13, 0.42, fill=NAVY, line=None, radius=0.08)
     add_text(s, 0.80, 7.03, 11.7, 0.28,
-             "Kalimat klaim: «ambang asimetris diturunkan dari biaya komitmen "
+             "Kalimat klaim: «ambang asimetris diturunkan dari konsekuensi komitmen "
              "per-koneksi dan headroom, diterjemahkan menjadi rasio hash sadar "
              "SRLG dengan pemetaan minimal, divalidasi bertahap pada FO+LEO nyata.»",
              size=8.8, color=WHITE, bold=True, align=PP_ALIGN.CENTER)
@@ -667,7 +667,7 @@ def slide_closing(prs):
         ("02", "Hipotesisnya teruji dan berpasangan.",
          "H1 (D vs B/C: E & F lebih rendah pada U setara), H2 (D vs A: E lebih "
          "rendah + QoS lebih baik), uji-t berpasangan/Wilcoxon pada α = 0,05."),
-        ("03", "Kontribusinya ada pada penurunan ambang dari biaya.",
+        ("03", "Kontribusinya ada pada penurunan ambang dari konsekuensi keputusan.",
          "K1 komitmen per-koneksi → K2 ambang adaptif + headroom → K3 peta "
          "aksi SRLG + minimal-remap → K4 validasi bertahap replay→produksi."),
     ]
@@ -721,14 +721,14 @@ def main():
         "Studi pendahuluan 10 jam rekaman (13 & 17 Nov 2026): korelasi Starlink "
         "0,70–0,78, 76% siklus buruk dari FO, dan skala E dari 6,52% (statis) "
         "hingga 0,26% (asimetris 4×) — tetapi asimetri 8× menahan 17,8% kapasitas "
-        "sehat, jadi besarnya harus diturunkan dari biaya + headroom.",
+        "sehat, jadi besarnya harus diturunkan dari konsekuensi keputusan + headroom.",
         "Literatur terkait dipetakan ke tiga bidang sesuai subbab 1.2: "
         "QoS/FO-LEO/PCC-SD-WAN (bagaimana dibagi), QCD/CUSUM (kapan berubah), "
-        "histeresis/SRLG/biaya (kapan pindah & ke mana). Telaah 50 paper 2023–2026 "
+        "histeresis/SRLG/konsekuensi keputusan (kapan pindah & ke mana). Telaah 50 paper 2023–2026 "
         "→ 7 temuan → 8 celah G1–G8.",
         "Peta celah → kontribusi (bipartit G→K): tiap celah tersambung ke "
         "kontribusi dengan panah berwarna. Klaim paling defensible: ambang dari "
-        "biaya komitmen per-koneksi + headroom yang diterjemahkan ke rasio hash "
+        "konsekuensi komitmen per-koneksi + headroom yang diterjemahkan ke rasio hash "
         "sadar SRLG — peringkat K2 > K3 > K1 > K4.",
         "Rumusan masalah 1.3 kini satu pertanyaan tunggal: memodifikasi keputusan "
         "pembagian beban per-koneksi multi-WAN agar adaptif terhadap degradasi dan "
@@ -742,21 +742,21 @@ def main():
         "setara), H2 = D vs A (E lebih rendah + QoS lebih baik), H0 = tidak ada "
         "perbedaan signifikan. Skenario A–E; uji-t berpasangan atau Wilcoxon, "
         "α = 0,05, plus ukuran efek dan CI bootstrap 95%.",
-        "Tujuan 1.5: umum (lapisan keputusan histeresis asimetris berbasis biaya "
+        "Tujuan 1.5: umum (lapisan keputusan histeresis asimetris berbasis konsekuensi "
         "pada multi-WAN 1 FO + 2 LEO diwujudkan di PCC MikroTik) dan empat "
         "khusus berurutan: model netral-vendor + metrik E/U/F → CUSUM dua arah "
-        "+ ambang dari biaya → peta aksi SRLG + minimal-remap → evaluasi vs "
+        "+ ambang dari konsekuensi keputusan → peta aksi SRLG + minimal-remap → evaluasi vs "
         "A/B/C lewat replay, mode bayangan, produksi aktif.",
         "Sistem usulan (1.2.10): enam tahap probe → model observasi → CUSUM dua "
         "arah → ambang adaptif → peta aksi SRLG → kuantisasi + aktuator. Dua "
         "skala waktu: loop cepat detik (ringan), loop lambat menit (estimasi "
-        "biaya/headroom). Netral-vendor; hanya koneksi baru terpengaruh.",
+        "konsekuensi/headroom). Netral-vendor; hanya koneksi baru terpengaruh.",
         "Kontribusi: K1 komitmen per-koneksi (jembatan), K2 ambang adaptif + "
         "headroom (inti, defensible tertinggi), K3 peta aksi SRLG + minimal-remap, "
         "K4 validasi bertahap FO+LEO. Kebaruan pada gabungan, bukan komponen "
         "tunggal.",
         "Penutup: tiga hal — masalah empiris, hipotesis teruji berpasangan, "
-        "kontribusi pada penurunan ambang dari biaya. Terima kasih.",
+        "kontribusi pada penurunan ambang dari konsekuensi keputusan. Terima kasih.",
     ]
     for slide, note in zip(prs.slides, notes):
         slide.notes_slide.notes_text_frame.text = note

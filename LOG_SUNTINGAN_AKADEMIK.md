@@ -368,3 +368,123 @@ SHA sebelumnya: `642fe813…` (Laporan Kepuluh, pra-B2). Salinan Laporan 8–10 
 - `daftar_istilah_baku.md`: baris SHA rujukan diperbarui ke SHA final di atas.
 - Sifat rekursif: catatan ini (memuat SHA final) mustahil ikut ter-salin ke dalam artefak yang SHA-nya disebutkannya; karena itu salinan di dalam dokumen = versi log sebelum catatan ini.
 
+---
+
+# Laporan Kesebelas — Rumusan H1 dan H2 Sesuai Masukan Penulis
+
+Artefak: `proposal_baru.pre_selaras.bak.docx` — SHA-256: `c2d47718d21b2fcb274b1e88f377a161e77682a327089a5e2b816604bb5508b6` (3.819.882 byte)
+Sebelum: `cb1ab140…` (pasca-B2).
+
+## A. Perubahan (4 titik, 1.4 + turunannya)
+| # | Lokasi | Sesudah |
+|---|---|---|
+| H1 | 1.4 par. 169 | `H1 — Kinerja Ambang Adaptif:` ambang adaptif berbasis kondisi operasional pada histeresis asimetris sekuensial yang mempertimbangkan komitmen per-koneksi dan kapasitas cadangan → E dan F lebih rendah daripada histeresis k-sampel-berturut dan CUSUM simetris pada U setara |
+| H2 | 1.4 par. 170 | `H2 — Kinerja Pembagian Beban Adaptif:` lapisan keputusan usulan → E lebih rendah dan QoS sisi klien (delay, jitter, packet loss) lebih baik daripada PCC rasio statis, tanpa meningkatkan U secara signifikan |
+| T9 | Tabel 9 baris H2 | ringkasan `menurunkan E, memperbaiki QoS klien, dan tidak menaikkan U`; kolom variabel `E, U, dan QoS klien per jam: Skenario D vs A` |
+| K | 2.7.3 par. 545 | kriteria arah: `E lebih rendah, QoS lebih baik, dan U tidak meningkat secara signifikan pada H2` |
+
+- Judul hipotesis memakai pemisah em-dash pada label (`H1 — …`), mengikuti masukan penulis; badan kalimat memakai istilah baku (tanpa *sadar-biaya*/*penyesuaian*).
+- Verifikasi rumusan: frasa "tidak sadar" tidak dipakai; `histeresis k-sampel-berturut` dan `CUSUM simetris` (pembanding H1) konsisten dgn 2.7.3 dan Tabel 9; `PCC rasio statis` (pembanding H2) konsisten dgn Skenario A.
+- Paragraf pengantar (par. 168) dan H0 (par. 171) tidak berubah — keduanya sudah netral terhadap rumusan baru.
+
+## B. Verifikasi
+- Struktur identik: paragraf 911, tabel 13, `m:oMath` 44, `fldChar` 231, `instrText` 77; run 2376 (susunan ulang 2 paragraf hipotesis + 1 sel tabel + 1 paragraf kriteria).
+- Italic: istilah asing (`QoS`, `delay`, `jitter`, `packet loss`, `PCC`) tetap italic; total run italic 448.
+- Halaman (Word 16.0): **PAGES 49**; Daftar Isi **56/56 (selisih 0)**; Daftar Tabel **9/9**; Daftar Gambar **11/11**.
+- Satu nomor bergeser akibat H1/H2 bertambah panjang: `2.7.4 Analisis Frekuensi Flapping` 28 → 29 (diperbarui). Saat memperbarui, pencocokan longgar sempat membuat `BAB II` tertulis 1; dipulihkan ke 13 dan verifikasi diubah menjadi **eksak untuk entri BAB** + batas kata untuk subbab → 0 entri bermasalah.
+- `zip test` OK, XML well-formed, 20 caption tetap pada halamannya.
+
+
+---
+
+# Laporan Keduabelas — Penetapan Satuan Biaya dan Penggantian Istilah pada Prosa
+
+Artefak: `proposal_baru.docx` — SHA-256: `f1dbcc01d161fcfdcaf2f8c651647d374e5f683a050e0d04d7ecc9d10bcb4fb1` (3.784.417 byte)
+Prasyarat (keadaan sebelum suntingan): SHA-256 `9f0beb8d92dc41e7d5f7be1517ecf683a368b4ed754837a4e07e60dc0aa28fe1`, 338 paragraf.
+
+## A. Masalah yang diselesaikan
+Kata `biaya` dipakai pada dua peran sekaligus: sebagai nama besaran matematis (sah) dan
+sebagai bahasa prosa (menyesatkan). Pada peran kedua, pembaca Indonesia membacanya sebagai
+biaya uang sehingga muncul pertanyaan "biaya apa?". Selain itu, ambang hanya bergantung pada
+**rasio** `C_salah/C_tunda`, sehingga tidak diperlukan nilai absolut — hal ini belum dinyatakan
+di naskah.
+
+## B. Perubahan
+| # | Lokasi | Sebelum → Sesudah |
+|---|---|---|
+| 1 | 2.5.4 setelah par. 240 | **paragraf baru**: biaya dinyatakan dalam koneksi-detik dan kapasitas-detik, bukan uang; ambang hanya bergantung pada rasio sehingga skala absolut saling membatalkan di dalam logaritma |
+| 2 | 1.1 par. 98 | `tanpa dikaitkan dengan biaya keputusan yang sesungguhnya` → `tanpa dikaitkan dengan konsekuensi keputusan bagi koneksi yang sedang berjalan` |
+| 3 | 1.1 par. 99 | `dari biaya komitmen per-koneksi tersebut` → `dari komitmen per-koneksi tersebut` (sesuai kalimat celah 1.2.8) |
+| 4 | 1.1 par. 101 | `dari biaya keputusan salah, biaya penundaan, dan headroom kapasitas` → `dari konsekuensi keputusan per-koneksi dan headroom kapasitas` |
+| 5 | 1.2.5 par. 117 | `tidak diturunkan dari model biaya` → `tidak diturunkan dari model konsekuensi keputusan` |
+| 6 | 1.2.6 par. 122 | `dapat dikaitkan langsung dengan biaya` → `dapat dikaitkan langsung dengan konsekuensi keputusan` |
+| 7 | 1.2.6 par. 126 | `sebelum asimetri biaya ditambahkan` → `sebelum asimetri konsekuensi ditambahkan` |
+| 8 | 1.2.9 par. 132 | `Struktur biaya ini menjelaskan` → `Struktur konsekuensi ini menjelaskan` |
+| 9 | 1.2.10 par. 136 | `estimasi biaya yang lebih mahal` → `estimasi parameter keputusan yang lebih mahal` |
+| 10 | 1.4 par. 141 (H1) | `yang diturunkan dari biaya keputusan` → `yang diturunkan dari konsekuensi keputusan per-koneksi` |
+| 11 | 1.5 par. 147 | `dari biaya keputusan salah, biaya penundaan, dan headroom kapasitas` → `dari konsekuensi keputusan per-koneksi dan headroom kapasitas` |
+| 12 | 1.6 par. 153 | `dengan biaya komitmen per-koneksi` → `dengan komitmen per-koneksi` |
+| 13 | 1.7 par. 163 | `dari model biaya orde-pertama` → `dari model konsekuensi keputusan orde-pertama` |
+| 14 | 2.3 par. 187 | `untuk estimasi biaya dan pembaruan ambang` → `untuk estimasi parameter keputusan dan pembaruan ambang` |
+| 15 | 2.3 par. 195 | `parameter kalibrasi  dan model biaya` → `parameter kalibrasi dan model konsekuensi keputusan` (spasi ganda dirapikan) |
+| 16 | Tabel 9 (6 sel) | `biaya keputusan` / `asimetri biaya` → `konsekuensi keputusan` / `asimetri konsekuensi`; dua sel `biaya komitmen` → `komitmen per-koneksi` |
+
+**Dikecualikan (sengaja dipertahankan):** `hemat biaya` (par. 94), `rasio biaya-manfaat`
+(par. 108), `biaya (cost) setara` ECMP (par. 116), `biaya perangkat` (par. 157), dan
+`biaya pensinyalan` pada sel tabel sitasi (Stevens-Navarro et al., 2008).
+Seluruh §2.5.4 (`biaya satu keputusan salah`, `biaya setiap siklus penundaan`, dua definisi
+per arah) tetap utuh sebagai istilah matematis.
+
+## C. Verifikasi
+- Struktur: paragraf 338 → **339** (satu paragraf sisipan); tabel tetap **10**.
+- `m:oMath` **58** dan `m:oMathPara` **14** identik dengan prasyarat → tidak ada rumus rusak.
+- `w:fldChar` **462**, `w:hyperlink` **80** identik → sitasi dan caption aman.
+- Seluruh part XML lolos parse; `zip test` OK; 318 bookmark tanpa ID/nama duplikat.
+- Diff paragraf: **15 paragraf berubah + 1 paragraf baru**, sisanya identik; sel tabel berubah **6**.
+- `biaya` pada prosa turun dari **44 → 12** (11 kata berdiri sendiri + 1 `berbiaya`).
+  Rinciannya: 5 retensi idiomatis/teknis (`hemat biaya`, `rasio biaya-manfaat`,
+  `biaya (cost) setara`, `biaya peralihan`, `biaya perangkat`) dan 7 definisi
+  matematis di §2.5.4. `konsekuensi` = **10**.
+- Paragraf sisipan memakai gaya `Normal` dengan indentasi baris pertama 426 twip dan
+  perataan justify, sama dengan paragraf body 2.5.4 lainnya.
+- Paginasi: lihat §F. Ringkasnya 42 halaman, 0 pergeseran nomor halaman, dan seluruh
+  daftar (isi/tabel/gambar) konsisten dengan isi.
+
+## D. Berkas pendukung yang diselaraskan
+- `daftar_istilah_baku.md`: baris #13 diberi satuan dan aturan tiga tingkat; tabel varian
+  ditambah dua baris (`biaya keputusan`/`biaya komitmen` → `konsekuensi keputusan per-koneksi`,
+  `model biaya` → `model konsekuensi keputusan`); catatan penggunaan `biaya` diperluas.
+- `pembelajaran_proposal/novelty/01_RESEARCH_GAP.md`: G2, G7, rantai gap, §1.4, §1.5, §1.6,
+  ringkasan, dan kunci ringkas diselaraskan; ditambah bagian **"Jawaban siap pakai: biaya
+  komitmen itu apa?"** berisi satuan, tabel empat jenis konsekuensi, dan kalimat penutup rasio.
+- `pembelajaran_proposal/09_PERTANYAAN_UJIAN.md`: kunci Q7 diselaraskan ke rumusan naskah
+  (`dinamika operasional jalur, komitmen per-koneksi, dan headroom kapasitas`).
+- `presentasi_ppt/build_ppt_{novelty,proposal,arsitektur}.py`, `G/render_png.py`, dan
+  `pemetaan_novelty/diagram/render_png.py`: seluruh kemunculan `biaya` pada teks
+  pembentuk slide/gambar diganti.
+
+## E. Keluaran yang dirender ulang
+- `presentasi_ppt/Novelty_Kontribusi_Penelitian.pptx` (11 slide), `Proposal_Penelitian.pptx`
+  (10 slide), `Arsitektur_Lama_vs_Baru_PCC.pptx` (15 slide) — verifikasi: **0 kemunculan
+  "biaya"** pada seluruh text frame.
+- `pemetaan_novelty/diagram/0{1..4}_*.png` dirender ulang dari skrip yang sudah diselaraskan.
+
+## F. Paginasi (diverifikasi terhadap `proposal_baru.pre_selaras.bak.docx`)
+
+Penggantian istilah mengubah panjang teks sehingga berpotensi menggeser paginasi. Setelah
+tiga penyesuaian panjang (par. 116 `model konsekuensi keputusan` → `model konsekuensi`;
+par. 131 `Kerugian dari kedua jenis` → `Kerugian kedua jenis`; par. 135 `estimasi parameter
+keputusan` → `estimasi parameter`), paginasi **kembali persis**:
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Jumlah halaman | **42** (sama) |
+| Nomor tercetak per halaman fisik (1–42) | **0 perbedaan** |
+| Entri Daftar Isi (60 entri) vs halaman sebenarnya | **0 menyimpang** |
+| Daftar Tabel (9 entri) vs caption | **0 menyimpang** |
+| Daftar Gambar (11 entri) vs caption | **0 menyimpang** |
+| Caption gambar 1–11 | seluruhnya berada di halaman yang sama dengan gambarnya |
+
+Catatan: `proposal_baru.pre_selaras.bak.docx` **tidak** memenuhi kriteria ini — Daftar Isi,
+Daftar Tabel, dan Daftar Gambarnya menyimpang 15, 3, dan 3 entri, dan berkas itu masih
+memuat lampiran "Laporan Penyuntingan Naskah" (halaman 36–48) yang bukan bagian proposal.

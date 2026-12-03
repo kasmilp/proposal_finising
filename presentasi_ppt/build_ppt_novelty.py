@@ -133,7 +133,7 @@ def slide_summary(prs):
              color=NAVY, bold=True)
     gaps = [
         "Rasio PCC/SD-WAN statis (G1)",
-        "Ambang QCD dari ARL, bukan biaya (G2)",
+        "Ambang QCD dari ARL, bukan konsekuensi keputusan (G2)",
         "Histeresis simetris/heuristik (G3)",
         "Hash belum sadar status jalur (G4)",
         "SRLG hanya primer/backup (G5)",
@@ -151,7 +151,7 @@ def slide_summary(prs):
     add_text(s, 4.97, 2.14, 3.5, 0.4, "4 titik (K1–K4)", size=20,
              color=NAVY, bold=True)
     ks = [
-        ("K1", "Model komitmen per-koneksi", "biaya = f(λ, w, L, G)"),
+        ("K1", "Model komitmen per-koneksi", "konsekuensi = f(λ, w, L, G)"),
         ("K2", "Ambang adaptif + headroom", "h↓ ≠ h↑, bukan tebakan"),
         ("K3", "Peta aksi SRLG + minimal-remap", "Starlink → FO, F rendah"),
         ("K4", "Validasi FO+LEO bertahap", "replay → produksi"),
@@ -172,7 +172,7 @@ def slide_summary(prs):
     add_text(s, 9.04, 2.16, 3.45, 0.3, "Bukan klaim baru, tetapi:", size=9.5,
              color="9FB0C0")
     add_text(s, 9.04, 2.46, 3.45, 2.5,
-             "«Ambang asimetris yang diturunkan dari biaya komitmen "
+             "«Ambang asimetris yang diturunkan dari konsekuensi keputusan "
              "per-koneksi dan headroom, lalu diterjemahkan menjadi rasio hash "
              "yang sadar SRLG dan meminimalkan perubahan pemetaan, serta "
              "divalidasi bertahap pada jaringan FO+LEO nyata.»",
@@ -215,7 +215,7 @@ def slide_fields(prs):
          "«Kapan jalur berubah?»",
          ["Deteksi sekuensial: CUSUM, quickest change detection",
           "Output: status jalur (SEHAT / DIEVAKUASI)",
-          "Celah: G2 ambang dari ARL; G7 biaya tanpa umur koneksi"],
+          "Celah: G2 ambang dari ARL; G7 model tanpa umur koneksi"],
          "Ketika deteksi optimal secara statistik"),
         ("BIDANG 2", "PCC / Hash / SD-WAN", AMBER, AMBER_PALE,
          "«Bagaimana trafik dibagi per koneksi?»",
@@ -277,7 +277,7 @@ def slide_gapmap(prs):
         ("Warna = kontribusi", "Panah amber berujung K2, indigo ke K3, "
                                "teal ke K1, hijau ke K4."),
         ("Peringkat defensible", "K2 > K3 > K1 > K4: K2 paling kuat karena "
-                                 "menghubungkan QCD dengan biaya; K1 jembatan."),
+                                 "menghubungkan QCD dengan konsekuensi keputusan; K1 jembatan."),
     ], accent=AMBER, gap=1.30)
 
     add_rect(s, 8.68, 5.72, 4.05, 1.0, fill=AMBER_PALE, line=AMBER_LIGHT,
@@ -296,18 +296,18 @@ def slide_position(prs):
     set_bg(s, BG)
     header(s, "Posisi", "Di mana usulan berdiri terhadap literatur",
            "Sumbu X: granularitas keputusan · Sumbu Y: dasar ambang dari "
-           "heuristik menuju biaya + headroom.", 5, footer=FOOTER)
+           "heuristik menuju konsekuensi keputusan + headroom.", 5, footer=FOOTER)
 
     place_png(s, "02_peta_posisi.png", 0.72, 1.66, 7.48, 5.22,
               caption="pemetaan_novelty/diagram/02_peta_posisi.png")
 
     side_notes(s, 8.60, 1.70, 4.13, "TEMUAN POSISI", [
         ("Kuadran kanan-atas kosong", "Belum ada paper yang menggabungkan "
-                                      "ambang dari biaya + headroom dengan "
+                                      "ambang dari konsekuensi keputusan + headroom dengan "
                                       "rasio hash per-koneksi sadar SRLG."),
         ("Tetangga terdekat", "P04/P38 cost-aware multipath (per-paket, tanpa "
                               "hash) dan P13/P14 kuantisasi hash (kapasitas "
-                              "server, tanpa biaya)."),
+                              "server, tanpa konsekuensi keputusan)."),
         ("Wilayah usulan", "K1–K4 — satu-satunya penghuni kuadran tersebut."),
     ], accent=GREEN, gap=1.34)
 
@@ -328,16 +328,16 @@ def slide_matrix(prs):
     set_bg(s, BG)
     header(s, "Kebaruan", "Komponen per komponen: yang sudah ada vs yang baru",
            "Kebaruan tidak berada di komponen tunggal, melainkan pada "
-           "penurunan ambang dari biaya dan penerjemahannya ke rasio hash.",
+           "penurunan ambang dari konsekuensi keputusan dan penerjemahannya ke rasio hash.",
            6, footer=FOOTER)
 
     place_png(s, "03_matriks_kebaruan.png", 0.72, 1.66, 8.72, 4.72,
               caption="pemetaan_novelty/diagram/03_matriks_kebaruan.png")
 
     side_notes(s, 9.74, 1.70, 2.99, "INTI", [
-        ("Lima komponen", "CUSUM, histeresis, model biaya, SRLG, kuantisasi "
+        ("Lima komponen", "CUSUM, histeresis, model konsekuensi, SRLG, kuantisasi "
                           "hash — semuanya sudah ada."),
-        ("Yang ditambahkan", "Asimetri dari biaya + headroom; komitmen "
+        ("Yang ditambahkan", "Asimetri dari konsekuensi keputusan + headroom; komitmen "
                               "per-koneksi; sadar status; minimal-remap."),
         ("Titik di arsitektur", "C4–C7 dengan ADR-03 s/d ADR-06."),
     ], accent=TEAL, gap=1.30)
@@ -362,13 +362,13 @@ def slide_contributions(prs):
 
     ks = [
         ("K1", "Model komitmen per-koneksi", TEAL, TEAL_PALE,
-         "Keputusan hanya memengaruhi koneksi baru; biaya keputusan salah = "
+         "Keputusan hanya memengaruhi koneksi baru; konsekuensi keputusan salah = "
          "f(laju koneksi baru λ, porsi beban w, umur koneksi L, sisa "
          "degradasi G). Netral-vendor: PCC, nftables, ECMP, SD-WAN.",
          "Pembeda: P38, P40, P19", "RQ1 · H1/H2 · replay + testbed"),
         ("K2", "Ambang adaptif", AMBER, AMBER_PALE,
-         "h↓ (evakuasi) dan h↑ (pemulihan) diturunkan dari biaya salah, "
-         "biaya tunda, divergensi informasi, dan headroom H — asimetri bukan "
+         "h↓ (evakuasi) dan h↑ (pemulihan) diturunkan dari konsekuensi salah, "
+         "konsekuensi tunda, divergensi informasi, dan headroom H — asimetri bukan "
          "parameter tetap melainkan fungsi kapasitas.",
          "Pembeda: P23, P24, P40 · ADR-04", "RQ2 · H1 · E–U frontier + oracle"),
         ("K3", "Peta aksi SRLG + minimal-remap", INDIGO, INDIGO_PALE,
@@ -444,7 +444,7 @@ def slide_claims(prs):
     set_bg(s, BG)
     header(s, "Bahasa klaim", "Menulis novelty tanpa overclaim",
            "Klaim yang paling defensible bukan «PCC dinamis» atau «CUSUM», "
-           "tetapi penurunan ambang dari biaya dan penerjemahannya ke rasio hash.",
+           "tetapi penurunan ambang dari konsekuensi keputusan dan penerjemahannya ke rasio hash.",
            9, footer=FOOTER)
 
     # jangan
@@ -455,7 +455,7 @@ def slide_claims(prs):
         ("«PCC belum pernah diteliti»", "PCC sudah banyak dipakai — yang "
                                         "masih statis adalah rasionya."),
         ("«CUSUM belum pernah dipakai untuk jaringan»", "Sudah dipakai; yang "
-                                                        "belum: ambang dari biaya komitmen per-koneksi."),
+                                                        "belum: ambang dari konsekuensi komitmen per-koneksi."),
         ("«algoritma baru» (G4/G5)", "Hanya menggabungkan komponen ada — "
                                      "klaim yang tepat: formulasi minimal-remap dengan batasan SRLG."),
         ("«belum ada penelitian yang…»", "Tanpa kualifikasi — ganti dengan "
@@ -476,10 +476,10 @@ def slide_claims(prs):
              size=9.5, color=TEAL_DARK, bold=True, spacing=110)
     good = [
         "«Literatur PCC/SD-WAN menunjukkan manfaat pembagian beban adaptif, "
-        "tetapi keputusannya belum diturunkan dari biaya komitmen per-koneksi "
+        "tetapi keputusannya belum diturunkan dari konsekuensi komitmen per-koneksi "
         "dan belum diterjemahkan menjadi rasio hash yang stabil.»",
         "«Literatur QCD memberikan optimalitas deteksi, tetapi ambangnya "
-        "diturunkan dari batasan alarm palsu, bukan dari biaya evakuasi "
+        "diturunkan dari batasan alarm palsu, bukan dari konsekuensi evakuasi "
         "versus pemulihan.»",
         "«Literatur SRLG memberikan jalur disjoint, tetapi belum "
         "menghubungkannya dengan kuantisasi bobot hash per-koneksi.»",
@@ -551,7 +551,7 @@ def slide_revisions(prs):
         "R4  model observasi M=2 diperkuat",
         "R5  tabel aksi 8 status + SRLG",
         "R6  pseudocode kuantisasi + sapuan N",
-        "R8  tabel parameter biaya ±25%",
+        "R8  tabel parameter konsekuensi ±25%",
         "R9  evaluasi shadow-mode anti-bias",
         "R10 timeline 3 bulan + pilot",
         "R11 inkonsistensi dokumen",
@@ -578,7 +578,7 @@ def slide_closing(prs):
 
     items = [
         ("01", "Novelty ada pada gabungannya, bukan komponennya.",
-         "CUSUM, histeresis, PCC sudah ada — yang baru: ambang dari biaya "
+         "CUSUM, histeresis, PCC sudah ada — yang baru: ambang dari konsekuensi "
          "komitmen per-koneksi + headroom, diterjemahkan ke rasio hash sadar SRLG."),
         ("02", "Peringkat defensible: K2 > K3 > K1 > K4.",
          "K2 menghubungkan QCD dengan desain ekonomi; K1 adalah jembatan agar "
@@ -646,9 +646,9 @@ def main():
         "kontribusi. Peringkat defensible K2 > K3 > K1 > K4; catatan kritis: "
         "tanpa K1, K2 hanya cost-aware threshold generik.",
         "Peta posisi dua sumbu: granularitas keputusan terhadap dasar ambang. "
-        "Kuadran kanan-atas — ambang dari biaya yang diterjemahkan ke rasio "
+        "Kuadran kanan-atas — ambang dari konsekuensi keputusan yang diterjemahkan ke rasio "
         "hash per-koneksi — kosong. Tetangga terdekat P04/P38 dan P13/P14 "
-        "masing-masing kehilangan hash dan biaya. Kualifikasi wajib: sejauh "
+        "masing-masing kehilangan hash dan konsekuensi keputusan. Kualifikasi wajib: sejauh "
         "penelusuran penulis pada literatur 2023–2026.",
         "Matriks kebaruan per komponen: lima komponen sudah ada di literatur; "
         "kolom hijau adalah penambahan nyata. Bukti pembeda ada di tiga titik "

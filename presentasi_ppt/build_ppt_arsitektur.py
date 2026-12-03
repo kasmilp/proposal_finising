@@ -418,7 +418,7 @@ def slide_summary(prs):
     set_bg(s, BG)
     header(s, "Ringkasan", "Satu jaringan, dua cara mengambil keputusan",
            "Arsitektur lama bereaksi saat link putus; arsitektur baru bereaksi "
-           "terhadap bukti degradasi dan biaya.", 2)
+           "terhadap bukti degradasi dan konsekuensi keputusan.", 2)
 
     # old card
     card(s, M, 1.68, 5.55, 4.12, accent=AMBER)
@@ -447,7 +447,7 @@ def slide_summary(prs):
     add_text(s, 7.46, 2.62, 4.95, 0.3, "Usulan · Skenario D", size=9.5, color=SLATE)
     items_new = [
         ("Probe + CUSUM", "Bukti degradasi diakumulasi lintas waktu."),
-        ("Ambang adaptif", "h↓ dan h↑ diturunkan dari biaya serta headroom."),
+        ("Ambang adaptif", "h↓ dan h↑ diturunkan dari konsekuensi keputusan serta headroom."),
         ("Aktuator minimal", "Hanya bucket yang berubah; koneksi lama tetap."),
     ]
     yy = 3.12
@@ -464,7 +464,7 @@ def slide_summary(prs):
              size=8.6, color=AMBER_DARK, italic=True)
     add_rect(s, 7.46, 5.36, 4.95, 0.008, fill=TEAL_LIGHT, line=None, shape=MSO_SHAPE.RECTANGLE)
     add_text(s, 7.46, 5.44, 4.95, 0.28,
-             "Konsekuensi: kualitas mengikuti bukti dan biaya.",
+             "Konsekuensi: kualitas mengikuti bukti dan konsekuensi keputusan.",
              size=8.6, color=TEAL_DARK, italic=True)
 
     # center arrow
@@ -632,7 +632,7 @@ def slide_limits(prs):
     set_bg(s, BG)
     header(s, "Keterbatasan", "Lima titik buta arsitektur lama",
            "Bukan karena PCC buruk, tetapi karena keputusan rasio tidak punya model "
-           "observasi dan biaya.", 5)
+           "observasi dan konsekuensi keputusan.", 5)
 
     cards = [
         ("01", "Buta degradasi parsial", "Failover hanya saat link down; loss dan RTT yang naik tidak memicu apa pun.",
@@ -643,8 +643,8 @@ def slide_limits(prs):
          "Dampak: evakuasi tidak benar-benar aman."),
         ("04", "Flapping & intervensi manual", "Perubahan rasio manual; otomasi naif dapat berosilasi.",
          "Dampak: osilasi dan intervensi berulang."),
-        ("05", "Tanpa dasar biaya", "Kapasitas mahal bisa terbuang, atau jalur sehat justru overload.",
-         "Dampak: biaya dan QoS tidak seimbang."),
+        ("05", "Tanpa dasar konsekuensi", "Kapasitas mahal bisa terbuang, atau jalur sehat justru overload.",
+         "Dampak: konsekuensi keputusan dan QoS tidak seimbang."),
     ]
     coords = [(M, 1.68), (4.68, 1.68), (8.76, 1.68), (M, 3.82), (4.68, 3.82)]
     for (num, t, d, impact), (x, y) in zip(cards, coords):
@@ -666,7 +666,7 @@ def slide_limits(prs):
              size=9.8, color="C9D6E2", line_spacing=1.12)
 
     add_text(s, M, 6.10, 12.1, 0.4,
-             "Kebutuhan sebenarnya: keputusan rasio yang sadar bukti, sadar risiko, dan mempertimbangkan biaya.",
+             "Kebutuhan sebenarnya: keputusan rasio yang sadar bukti, sadar risiko, dan mempertimbangkan konsekuensi keputusan.",
              size=12.5, color=TEAL_DARK, bold=True, italic=True)
 
 
@@ -707,7 +707,7 @@ def slide_principles(prs):
         ("Pisahkan control plane", "Probe dan keputusan di server; forwarding tetap di router."),
         ("Ukur kualitas, bukan status", "Loss dan RTT per target, bukan hanya link up/down."),
         ("Akumulasi bukti", "CUSUM dua arah, bukan threshold satu sampel."),
-        ("Turunkan ambang dari biaya", "C_salah, C_tunda, dan headroom H — bukan angka tebakan."),
+        ("Turunkan ambang dari konsekuensi keputusan", "C_salah, C_tunda, dan headroom H — bukan angka tebakan."),
         ("Ubah sesedikit mungkin", "Event-driven, kuantisasi bucket, tulis hanya bila berubah."),
     ]
     x = 5.20
@@ -861,7 +861,7 @@ def slide_components(prs):
 def slide_loops(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     set_bg(s, BG)
-    header(s, "Alur kerja", "Dua loop: cepat untuk status, lambat untuk biaya",
+    header(s, "Alur kerja", "Dua loop: cepat untuk status, lambat untuk parameter keputusan",
            "Loop cepat berjalan setiap siklus probe; loop lambat memperbarui parameter "
            "dari tabel koneksi.", 9)
 
@@ -901,7 +901,7 @@ def slide_loops(prs):
     slow = [
         ("Tabel koneksi", "cuplikan per menit"),
         ("λ · umur · headroom H", "laju & komitmen"),
-        ("Hitung ulang h↓ / h↑", "struktur biaya"),
+        ("Hitung ulang h↓ / h↑", "struktur konsekuensi"),
         ("Update ambang", "loop cepat berikutnya"),
     ]
     x0, y0, w, h, gap = 0.86, 4.72, 2.10, 0.92, 0.26
@@ -932,7 +932,7 @@ def slide_hysteresis(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     set_bg(s, BG)
     header(s, "Mekanisme kunci", "Histeresis asimetris: evakuasi cepat, pemulihan hati-hati",
-           "Dua ambang, dua struktur biaya, satu zona penyangga untuk menahan flapping.", 10)
+           "Dua ambang, dua struktur konsekuensi, satu zona penyangga untuk menahan flapping.", 10)
 
     # left state machine
     add_rect(s, M, 1.66, 6.55, 4.95, fill=WHITE, line=LINE, radius=0.05)
@@ -1018,7 +1018,7 @@ def slide_compare(prs):
         ("Degradasi parsial", "Tidak terdeteksi", "Loss & RTT per target probe"),
         ("Risiko bersama", "Tidak dipertimbangkan", "Evakuasi Starlink → FO"),
         ("Flapping", "Rawan; bergantung pada operator", "CUSUM + histeresis asimetris"),
-        ("Dasar biaya", "Tidak eksplisit", "C_salah, C_tunda, headroom H"),
+        ("Dasar konsekuensi", "Tidak eksplisit", "C_salah, C_tunda, headroom H"),
         ("Perubahan config", "Manual, menyentuh seluruh router", "Event-driven, minimal remap"),
         ("Peran operator", "Intervensi rutin", "Supervisi + rollback"),
         ("Audit", "Log router terbatas", "Log keputusan + basis data metrik"),
@@ -1247,8 +1247,8 @@ def slide_closing(prs):
     items = [
         ("01", "Lama: statis, reaktif, manual.",
          "PCC 1:1:1 tidak melihat degradasi parsial dan risiko bersama."),
-        ("02", "Baru: kontroler + CUSUM + biaya.",
-         "Bukti diakumulasi, ambang diturunkan dari biaya, keputusan dapat diaudit."),
+        ("02", "Baru: kontroler + CUSUM + konsekuensi keputusan.",
+         "Bukti diakumulasi, ambang diturunkan dari konsekuensi keputusan, keputusan dapat diaudit."),
         ("03", "Perubahan dijaga minimal.",
          "Hanya koneksi baru, hanya bucket yang berubah, dengan rollback."),
     ]
@@ -1306,21 +1306,21 @@ def main():
     slide_closing(prs)
 
     notes = [
-        "Deck ini membandingkan arsitektur PCC statis yang berjalan saat ini dengan arsitektur yang diusulkan. Fokusnya bukan mengganti router, tetapi menambahkan lapisan keputusan yang mengamati kualitas jalur dan biaya.",
-        "Ringkasan satu slide: arsitektur lama memakai rasio tetap dan bereaksi saat link putus; arsitektur baru memakai probe, CUSUM, dan ambang yang diturunkan dari biaya. Tiga pertanyaan di bagian bawah menjadi alur presentasi.",
+        "Deck ini membandingkan arsitektur PCC statis yang berjalan saat ini dengan arsitektur yang diusulkan. Fokusnya bukan mengganti router, tetapi menambahkan lapisan keputusan yang mengamati kualitas jalur dan konsekuensi keputusan.",
+        "Ringkasan satu slide: arsitektur lama memakai rasio tetap dan bereaksi saat link putus; arsitektur baru memakai probe, CUSUM, dan ambang yang diturunkan dari konsekuensi keputusan. Tiga pertanyaan di bagian bawah menjadi alur presentasi.",
         "Konteks jaringan: satu FO IndiHome dan dua Starlink LEO. FO relatif stabil; kedua Starlink dinamis dan saling berkorelasi. Karena NAT/conntrack, keputusan hanya memengaruhi koneksi baru.",
         "Arsitektur lama: koneksi baru di-hash ke bucket PCC, lalu ditandai routing-mark. Rasio 1:1:1 statis dan tidak ada control plane yang memantau kualitas jalur. Perubahan hanya terjadi saat operator turun tangan.",
-        "Lima titik buta: degradasi parsial tidak terlihat, rasio tidak representatif, shared risk diabaikan, flapping/ intervensi manual, dan tidak ada dasar biaya. Akar masalahnya adalah tidak ada loop umpan balik yang utuh.",
-        "Lima prinsip desain: pisahkan control plane, ukur kualitas, akumulasi bukti, turunkan ambang dari biaya, dan ubah sesedikit mungkin. Router tetap menjadi eksekutor; kontroler berada di luar data plane.",
+        "Lima titik buta: degradasi parsial tidak terlihat, rasio tidak representatif, shared risk diabaikan, flapping/ intervensi manual, dan tidak ada dasar konsekuensi keputusan. Akar masalahnya adalah tidak ada loop umpan balik yang utuh.",
+        "Lima prinsip desain: pisahkan control plane, ukur kualitas, akumulasi bukti, turunkan ambang dari konsekuensi keputusan, dan ubah sesedikit mungkin. Router tetap menjadi eksekutor; kontroler berada di luar data plane.",
         "Arsitektur baru: kontroler mengirim probe melalui setiap WAN, membaca statistik koneksi, dan menulis pemetaan bucket melalui API. Pembanding dihitung selama mode bayangan dari stream probe yang sama, tanpa menyentuh trafik pelanggan.",
         "Enam komponen: probe, model observasi/LLR, CUSUM dua arah, ambang adaptif, peta aksi/kuantisasi, dan aktuator/audit. Setiap komponen punya peran tunggal sehingga keputusan dapat ditelusuri.",
-        "Dua loop: loop cepat setiap siklus probe menentukan status jalur; loop lambat setiap beberapa menit memperbarui parameter biaya dan headroom. Penulisan ke router hanya dilakukan bila pemetaan berubah.",
+        "Dua loop: loop cepat setiap siklus probe menentukan status jalur; loop lambat setiap beberapa menit memperbarui parameter keputusan dan headroom. Penulisan ke router hanya dilakukan bila pemetaan berubah.",
         "Histeresis asimetris: evakuasi memakai ambang rendah karena false alarm relatif murah saat headroom besar; pemulihan memakai ambang tinggi karena koneksi yang tertambat di jalur buruk lebih mahal. Saat headroom langka, asimetri mengecil.",
-        "Tabel perbandingan merangkum sepuluh dimensi: sumber keputusan, pemicu, bentuk keputusan, degradasi parsial, shared risk, flapping, dasar biaya, perubahan konfigurasi, peran operator, dan audit.",
+        "Tabel perbandingan merangkum sepuluh dimensi: sumber keputusan, pemicu, bentuk keputusan, degradasi parsial, shared risk, flapping, dasar konsekuensi keputusan, perubahan konfigurasi, peran operator, dan audit.",
         "Pembuktian memakai lima skenario A–E dan tiga tingkat pengujian: replay offline, mode bayangan, lalu produksi aktif bertahap. Metrik utamanya E, U, F, dan QoS klien.",
         "Studi pendahuluan menunjukkan CUSUM berada di bawah kurva k-sampel. Saat rasio dinaikkan dari 1 ke 4, E turun dari 2,39% ke 0,26% dan perubahan status turun dari 12,8 ke 1,6 per jam, dengan U naik dari 1,2% ke 4,6%. Di atas rasio 4, U melonjak 17,8%.",
         "Manfaat yang diharapkan: H1 menurunkan E dan F pada U setara; H2 menurunkan E dan memperbaiki QoS klien. Risiko utama adalah kegagalan controller/API, keamanan API, pergeseran kalibrasi, dan cakupan yang terbatas; semuanya punya mitigasi.",
-        "Tiga hal yang perlu diingat: arsitektur lama statis dan reaktif; arsitektur baru mengakumulasi bukti dan menurunkan ambang dari biaya; perubahan dijaga minimal dengan rollback. Terima kasih.",
+        "Tiga hal yang perlu diingat: arsitektur lama statis dan reaktif; arsitektur baru mengakumulasi bukti dan menurunkan ambang dari konsekuensi keputusan; perubahan dijaga minimal dengan rollback. Terima kasih.",
     ]
     for slide, note in zip(prs.slides, notes):
         slide.notes_slide.notes_text_frame.text = note

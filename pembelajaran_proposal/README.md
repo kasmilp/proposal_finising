@@ -31,10 +31,15 @@ Folder ini dibuat untuk membantu **memahami proposal secara bertahap** — dari 
 | 09 | `09_PERTANYAAN_UJIAN.md` | Pertanyaan yang mungkin diajukan penguji + cara menjawab | semua |
 | 10 | `10_KUIS.md` | Kuis pilihan ganda + esai + kunci jawaban | semua |
 | — | `studi_kasus/` | **Studi kasus nyata**: metrik terukur dari 3 run baseline, pemetaan rumus ↔ data (386/386 verifikasi cocok), dan tahapan T1–T7 pembahasan rumus × data | 05, 06 |
+| — | `novelty/` | **Modul pertahanan seminar**: research gap & novelty, arsitektur, ERD/data flow, formulasi matematis berhitung, letak novelty, tanya-jawab penguji, latihan + kunci | 05, 06, 07 |
 
 Untuk folder `studi_kasus/`: mulai dari `studi_kasus/README.md` — metrik sudah
 diambil, tinggal ikuti `studi_kasus/03_TAHAPAN_PEMBAHASAN.md` saat menulis
 pembahasan.
+
+Untuk folder `novelty/`: mulai dari `novelty/README.md`. Urutannya **wajib**
+01 → 07; berkas `05_LETAK_NOVELTY.md` baru dibaca setelah formulasi (`04`)
+dipahami, karena klaim novelty tanpa formulasi hanya slogan.
 
 ---
 

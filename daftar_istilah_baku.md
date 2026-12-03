@@ -1,6 +1,6 @@
 # Daftar Istilah Baku
 
-Artefak rujukan: `proposal_baru.pre_selaras.bak.docx` — SHA-256: `cb1ab1409ea18911609b42f806408f7de8a42ebc865b5eb294ae53e9535f6425`
+Artefak rujukan: `proposal_baru.pre_selaras.bak.docx` — SHA-256: `c2d47718d21b2fcb274b1e88f377a161e77682a327089a5e2b816604bb5508b6`
 Satu konsep satu istilah baku; lokasi dihitung otomatis dari isi dokumen (jumlah kemunculan + subbab terdekat).
 
 | # | Istilah baku | Definisi ringkas | Kemunculan | Lokasi (subbab terdekat) |
@@ -17,7 +17,7 @@ Satu konsep satu istilah baku; lokasi dihitung otomatis dari isi dokumen (jumlah
 | 10 | **PCC (Per Connection Classifier)** | Mekanisme klasifikasi per koneksi pada RouterOS MikroTik yang membagi koneksi ke jalur menurut rasio terpilih; dipakai sebagai aktuator netral-vendor. | 4 | 1.1 Latar Belakang; 1.2.4 Per Connection Classifier (PCC); 2.7.5 Analisis Stratifikasi Berdasarkan Kondisi Lingkungan |
 | 11 | **NDLC (Network Development Life Cycle)** | Kerangka tahapan penelitian: Analysis, Design, Simulation Prototyping, Implementation, Monitoring, Management. | 2 | 2.1 Jenis Penelitian; 2.3 Tahapan Penelitian |
 | 12 | **Simulation Prototyping** | Tahapan pengujian sebelum jaringan produksi: replay offline atas rekaman probe dan mode bayangan pada jalur produksi. | 7 | 2.1 Jenis Penelitian; 2.2 Waktu dan Lokasi Penelitian; 2.3.3 Simulation Prototyping (Pembuatan Prototipe); 2.5.3 Perancangan Model Observasi dan Uji CUSUM Dua Arah |
-| 13 | **biaya keputusan** | Istilah matematis yang dipertahankan hanya pada konteks turunan model: biaya keputusan salah dan biaya penundaan pada fungsi objektif serta derivasi H1 — bukan nama identitas metode. | 8 | 1.1 Latar Belakang; 1.4 Hipotesis Penelitian; 1.5 Tujuan Penelitian; 2.5.4 Penentuan Ambang Adaptif Berbasis Kondisi Operasional |
+| 13 | **biaya keputusan** | Istilah matematis yang dipertahankan hanya pada konteks turunan model: biaya keputusan salah dan biaya penundaan pada fungsi objektif serta derivasi H1 — bukan nama identitas metode. Di luar 2.5.4, prosa memakai **konsekuensi keputusan per-koneksi**. Satuan: koneksi-detik dan kapasitas-detik (bukan uang); ambang hanya bergantung pada rasionya. | 8 | 1.1 Latar Belakang; 1.4 Hipotesis Penelitian; 2.5.4 Penentuan Ambang Adaptif Berbasis Kondisi Operasional |
 | 14 | **alarm palsu dan tunda deteksi** | Dua jenis kesalahan prosedur deteksi perubahan sekuensial yang saling berhadapan; keduanya diturunkan menjadi batas alarm palsu (ARL) dan tunda deteksi pada ambang optimum. | 12 | 1.1 Latar Belakang; 1.2.6 Deteksi Perubahan Sekuensial (Quickest Change Detection); 1.2.7 Cumulative Sum (CUSUM) Dua Arah; 2.5.3 Perancangan Model Observasi dan Uji CUSUM Dua Arah |
 
 ## Varian yang dihapus/diseragamkan
@@ -31,6 +31,8 @@ Satu konsep satu istilah baku; lokasi dihitung otomatis dari isi dokumen (jumlah
 | Prototiping (label gambar) | Simulation Prototyping |
 | Readroom (label gambar) | Headroom |
 | biaya keputusan sebagai identitas metode | dipertahankan hanya pada fungsi objektif/derivasi H1 |
+| biaya keputusan / biaya komitmen (di prosa luar 2.5.4) | konsekuensi keputusan per-koneksi |
+| model biaya (di luar 2.5.4) | model konsekuensi keputusan |
 
 ## Istilah teknis yang dipertahankan apa adanya
 
@@ -39,3 +41,9 @@ Satu konsep satu istilah baku; lokasi dihitung otomatis dari isi dokumen (jumlah
 ## Catatan penggunaan `biaya`
 
 Kata `biaya` hanya muncul pada konteks matematis/teoretis: definisi biaya per-arah pada fungsi objektif (2.5.4), derivasi H1, kritik celah literatur prior-art, dan definisi biaya komitmen per-koneksi — bukan sebagai nama identitas metode.
+
+**Aturan tiga tingkat (berlaku pada naskah `proposal_baru.docx`):**
+
+1. **2.5.4 — pertahankan `biaya`.** Definisi simbol (`biaya satu keputusan salah`, `biaya setiap siklus penundaan`), dua definisi per arah, dan rumus tetap memakai kata `biaya` karena menjadi jangkar ke *economic design of control charts*. Paragraf satuan menyertainya: biaya dinyatakan dalam **koneksi-detik** dan **kapasitas-detik**, bukan uang; ambang hanya bergantung pada **rasio**.
+2. **Prosa di luar 2.5.4 — ganti.** `biaya keputusan`, `biaya komitmen`, `model biaya`, `struktur biaya`, `estimasi biaya` → `konsekuensi keputusan per-koneksi`, `model konsekuensi keputusan`, `struktur konsekuensi`, `estimasi parameter keputusan`.
+3. **Dikecualikan (dipertahankan apa adanya):** `hemat biaya`, `rasio biaya-manfaat`, `biaya (cost) setara` (ECMP), `biaya perangkat`, dan `biaya pensinyalan` pada sitasi tabel prior-art.

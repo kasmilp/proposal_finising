@@ -57,6 +57,16 @@ DURATION=7d
 
 ## Uji Cepat
 
+Cek koneksi saja (tanpa menulis data; berguna saat router tidak terjangkau):
+
+```bash
+python collector.py --check
+```
+
+Keluaran `OK terhubung ke <host>:<port> (identity: <nama>)` dan exit code 0,
+atau pesan `GAGAL: router tidak dapat dihubungi` beserta langkah pemeriksaan
+dan exit code 2.
+
 Ambil satu snapshot tanpa ping:
 
 ```bash
@@ -81,6 +91,28 @@ Pada tabel besar (mis. 15.000 koneksi), pembacaan dapat memakan 1–2 menit;
 gunakan interval ≥120 detik.
 
 Jika berhasil, akan muncul path data dan log di akhir.
+
+### Satu instance per folder
+
+Setiap sesi menulis ke berkas baru
+`data/<tag>_<router>_<stamp>_p<pid>.jsonl` (mode eksklusif, tidak append), dan
+sebuah kunci `logs/collector.lock` mencegah dua kolektor berjalan bersamaan di
+folder yang sama. Jika proses berhenti tidak wajar, kunci basi otomatis dibuang
+pada run berikutnya. Dua proses sekaligus adalah penyebab baris JSON robek atau
+duplikat pada rekaman lama.
+
+### Exit code
+
+| Kode | Arti |
+|---:|---|
+| 0 | Sukses |
+| 2 | Koneksi/config gagal (router tidak terjangkau) |
+| 3 | Kolektor lain masih berjalan di folder ini |
+
+Saat start, kolektor mencoba koneksi beberapa kali dengan backoff
+(`CONNECT_RETRIES`, default 5). Jika koneksi putus saat pengambilan data,
+kolektor menulis rekaman `error` lalu menyambung ulang dengan backoff, tanpa
+menghentikan sesi.
 
 ## Jalankan Baseline
 
@@ -191,11 +223,13 @@ Satu baris JSON per observasi:
 
 | Gejala | Penyebab | Solusi |
 |---|---|---|
+| `GAGAL: router tidak dapat dihubungi` / `TimeoutError: timed out` | Port API tidak terjangkau: tunnel/VPN mati, port-forward dihapus, `api-ssl` dimatikan, atau `address` user dibatasi | Uji `python collector.py --check`; cek `/ip/service print` (api-ssl), NAT/port-forward, alamat di `/ip/firewall/address-list`, dan status tunnel. Port lain yang terbuka (mis. 443) tidak menjamin API terbuka |
 | `handshake_failure` | Cipher ADH tidak didukung default | Skrip sudah memakai `ALL:@SECLEVEL=0` + `OP_LEGACY_SERVER_CONNECT` |
-| `TimeoutError` | Koneksi/jaringan lambat | Naikkan timeout atau cek tunnel |
+| `TimeoutError` | Koneksi/jaringan lambat | Naikkan `ROS_TIMEOUT`/timeout, atau cek tunnel |
 | `TrapError unknown parameter` | Versi RouterOS berbeda | Gunakan parameter yang didukung; `/ping interface=` sudah diuji |
 | Data probe kosong | `/ping` tidak diizinkan | Pastikan group punya policy `test` |
 | Koneksi tabel timeout | Tabel conntrack besar | Biarkan `--connections` nonaktif |
+| `Batal: Kolektor lain masih berjalan` | Ada proses lain di folder yang sama | Hentikan proses itu, atau hapus `logs/collector.lock` bila proses sudah mati |
 
 ## Batasan
 
