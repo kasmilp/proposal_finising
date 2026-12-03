@@ -114,6 +114,52 @@ Saat start, kolektor mencoba koneksi beberapa kali dengan backoff
 kolektor menulis rekaman `error` lalu menyambung ulang dengan backoff, tanpa
 menghentikan sesi.
 
+## Gabung Semua Data (Dataset Bertanggal)
+
+Berkas `data/*.jsonl` menumpuk satu per sesi. `merge_dataset.py` menggabungkannya
+menjadi **satu dataset bertanggal**, terurut global berdasarkan `ts_utc`, tanpa
+mengubah satu baris pun dari data asli.
+
+```bash
+python merge_dataset.py           # gabung + verifikasi (exit 1 kalau gagal)
+python merge_dataset.py --check   # verifikasi ulang, tidak menghitung ulang
+```
+
+Keluaran di `merged/`:
+
+| Berkas | Isi |
+|---|---|
+| `baseline_merged.jsonl` | semua `kind`, terurut `ts_utc` |
+| `probe_merged.csv` | hanya `kind=probe`, siap untuk deret waktu |
+| `errors_merged.jsonl` | hanya `kind=error`, dipisah agar CSV tidak terkontaminasi |
+| `manifest.json` | SHA-256 tiap berkas sumber, jumlah per tanggal, daftar berkas dibuang |
+
+Tiap rekaman bertambah empat kolom: `date` (UTC, konsisten `ts_utc`),
+`date_wib` (Asia/Jakarta), `session` (berkas asal), `seq` (urutan global).
+
+Aturan masuk: berkas 0-byte dan berkas yang berisi satu rekaman `error` saja
+dibuang; sisanya masuk apa adanya. Sort dilakukan secara eksternal (chunk 150 ribu
+baris) sehingga 1 juta rekaman tidak dimuat ke RAM sekaligus.
+
+Verifikasi wajib lulus sebelum keluaran disimpan: jumlah rekaman, probe, `error`,
+dan probe per tanggal UTC harus persis sama dengan hitungan sumber. Kalau ada
+selisih, file sementara dihapus dan exit code 1.
+
+Pemakaian dataset gabungan:
+
+```bash
+python analyze_baseline.py --data-dir . --glob merged/baseline_merged.jsonl --out merged/report_merged.md
+python analyze_periodicity.py merged/baseline_merged.jsonl --out merged/periodicity_merged.md
+python cek_cakupan_harian.py --glob "merged/baseline_merged.jsonl"
+python uji_independensi_segmen.py --glob "merged/baseline_merged.jsonl" --out merged/uji_independensi_AB_segmen.md
+```
+
+`cek_cakupan_harian.py` dan `uji_independensi_segmen.py` menerima `--glob`
+opsional; **default tetap pola lama** `data/baseline_rb1100ahx4_2026111*.jsonl`
+(juga `--out` untuk yang kedua), sehingga perilaku sebelumnya tidak berubah.
+Catatan: pola lama hanya mencakup November; data 25 Nov–3 Des baru tercakup
+ketika diarahkan ke dataset gabungan.
+
 ## Jalankan Baseline
 
 ```bash

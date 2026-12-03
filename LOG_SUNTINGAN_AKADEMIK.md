@@ -488,3 +488,196 @@ keputusan` → `estimasi parameter`), paginasi **kembali persis**:
 Catatan: `proposal_baru.pre_selaras.bak.docx` **tidak** memenuhi kriteria ini — Daftar Isi,
 Daftar Tabel, dan Daftar Gambarnya menyimpang 15, 3, dan 3 entri, dan berkas itu masih
 memuat lampiran "Laporan Penyuntingan Naskah" (halaman 36–48) yang bukan bagian proposal.
+
+---
+
+# Laporan Ketigabelas — Pengecekan Academic-Humanizer pada `proposal_baru.docx`
+
+Tanggal: 3 Desember 2026
+Artefak: `proposal_baru.docx` — SHA-256 hasil: `d6f8c81bef0216bf2155896458f8741413ce05f05ae63caa7c5f242ea61ce6bb`
+Titik awal: `proposal_baru.pre_audit.bak.docx` — SHA-256 `f1dbcc01d161fcfdcaf2f8c651647d374e5f683a050e0d04d7ecc9d10bcb4fb1`
+Basis audit: `AUDIT_proposal_bak_20261203.md`
+
+## A. Kesalahan mekanis yang diperbaiki (4 titik)
+
+| # | Lokasi | Sebelum | Sesudah |
+|---|---|---|---|
+| A1 | [93] akhir paragraf | `(Chen et al., 2025)` tanpa titik | `(Chen et al., 2025).` |
+| A2 | [93] | `heterogenmenghadirkan` | `heterogen menghadirkan` |
+| A3 | [96] | `standar TIPHON. (Amalia et al., 2022).` | `standar TIPHON (Amalia et al., 2022).` |
+| A4 | [289] | `...kapasitas cadangan menipis, Strata cuaca...` | `...menipis. Strata cuaca...` |
+
+Tambahan: `2 starlink` → `satu jalur FO dan dua jalur Starlink`; `dipergunakan` → `digunakan`;
+`di-reset` → `direset` (2×, italik dihapus).
+
+## B. Konsistensi istilah dan judul (8 titik)
+
+| Lokasi | Sebelum | Sesudah |
+|---|---|---|
+| Judul 1.2.2 | `... dan VSAT/LEO (Starlink)` | `... dan Satelit LEO (Starlink)` |
+| Judul 1.2.5 | `Load Balancing Techniques Comparison` | `Perbandingan Teknik Pembagian Beban` |
+| Judul 2.7.4 | `Analisis Frekuensi Flapping` | `Analisis Frekuensi Perubahan Status` |
+| Caption + Daftar Gambar 11 | `Main flowchart sistem` | `Diagram alur utama sistem` |
+| Lampiran | `Tabel 12.` | `Tabel 10.` |
+| [99] | `antar-kondisi` | `antarkondisi` |
+| Tabel 9 H2 (variabel) | `E dan QoS klien per jam` | `E, U, dan QoS klien per jam` |
+| Tabel 9 H2 (uji) | `..., sesuai hasil uji normalitas` | `... untuk data berpasangan; Mann–Whitney U untuk fase produksi berurutan` |
+
+## C. Diksi dan kohesi
+
+`banyak dimanfaatkan` → `digunakan secara luas`; `sejumlah kelompok` → `N kelompok`;
+`sejumlah sampel` → `k sampel`; `akan tetapi` → `tetapi`; `masih merupakan parameter` →
+`masih berupa parameter`; `Margin tersebut bahkan dapat` → `Margin tersebut dapat`;
+`yaitu bahwa asimetri` → `yaitu asimetri`; `diuji secara eksperimental` → `diuji secara empiris`;
+`Perbandingan karena itu tetap berpasangan` → `Karena itu, perbandingan tetap berpasangan`.
+
+## D. Klaim yang dilunakkan
+
+- `jalur yang terbukti buruk dalam 60 detik` → `jalur yang teridentifikasi buruk dalam 60 detik`
+- `Asimetri tersebut terbukti bermanfaat` → `Pada rekaman ini, asimetri tersebut bermanfaat`
+
+Tetap dipertahankan karena didukung sitasi: `terbukti optimal secara asimtotik` (Lorden, 1971;
+Moustakides, 1986) dan `terbukti meniadakan osilasi` (Tournaire et al., 2023).
+
+## E. Struktur
+
+- 5 paragraf gambar bergaya **Heading 3** ([111], [118], [123], [127], [211]) → gaya **Normal**.
+- 5 paragraf **Heading kosong** dihapus: [64], [77], [108], [110], [293].
+- 4 paragraf panjang dipecah menjadi 7 (total kata identik, diverifikasi per karakter):
+  studi pendahuluan 266 → 88 + 178 → 97 + 81; karakteristik jalur 218 → 118 + 100;
+  integrasi keputusan 210 → 167 + 43. Paragraf terpanjang kini 167 kata.
+
+## F. Paginasi
+
+Pemecahan paragraf menambah satu halaman (42 → **43**), sehingga nomor daftar diukur ulang
+lewat Word COM dan disinkronkan: Daftar Isi 60 entri, Daftar Tabel 9, Daftar Gambar 11 —
+**0 menyimpang**; pengukuran kedua kali **0 perubahan**; simpan ulang Word 16.0 OK
+(43 halaman, 10.604 kata).
+
+## G. Konfirmasi integritas
+
+| Butir | Sebelum | Sesudah |
+|---|---:|---:|
+| Kunci sitasi `Penulis, tahun` | 85 | **85** |
+| Tahun Daftar Pustaka | — | **identik** |
+| Objek `m:oMath` | 44 | **44** |
+| `w:instrText` (CSL) | 77 | **77** |
+| Tabel | 10 | **10** |
+| Gambar | 13 | **13** |
+
+Selisih angka (881 → 879) hanya dari nomor halaman daftar dan angka `1`/`2` pada
+`(1 fiber optik dan 2 starlink)`.
+
+## H. Sisa yang memerlukan keputusan penulis
+
+1. Angka `0,57–0,78` di [99] bertentangan dengan `pembahasan_pra_penelitian/` (**0,70–0,78**).
+2. Penyebut peluang dasar untuk "sekitar 86 kali peluang dasarnya" belum dinyatakan.
+3. Panjang periode untuk "44/20/2 kali" pada Gambar 4 belum disebut.
+4. Placeholder Tabel 2 (`[isi model...]`, `[isi CPU, RAM, storage]`) belum diisi.
+
+---
+
+# Laporan Keempatbelas — Gabung Semua Data Jadi Satu Dataset Bertanggal
+
+Tanggal: 4 Desember 2026
+Artefak baru: `Kolektor_Baseline/merge_dataset.py`
+Sumber: `Kolektor_Baseline/data/*.jsonl` (28 berkas, 0,7 GB) — **hanya dibaca**
+Keluaran: `Kolektor_Baseline/merged/`
+
+## A. Temuan dari scan sumber (sebelum merge)
+
+| Butir | Nilai |
+|---|---|
+| Berkas JSONL | 28 (0,7 GB) |
+| Berkas valid / dibuang | 23 / 5 |
+| Rekaman valid | 1.003.981 (probe 896.721, error 14.402) |
+| Duplikat kunci `(ts, kind, interface, target)` | **0** |
+| Tumpang tindih timestamp antar sesi | **0** |
+| Pelanggaran urutan dalam berkas | **3 rekaman probe**, mundur maks. 2,478 s |
+| Cakupan UTC | 11 tanggal (12, 17, 18, 24–27, 30 Nov; 1–3 Des) |
+
+Dibuang: `20261125_224217`, `20261203_141350`, `20261203_141424` (0 byte) dan
+`20261203_151627_p16300`, `20261203_182104_p10392` (satu rekaman `error` saja).
+
+## B. Mekanisme
+
+1. **Enrichment per baris** (data asli tidak diubah): `date` (UTC, konsisten `ts_utc`),
+   `date_wib` (Asia/Jakarta = UTC+7, tanpa DST sejak 1988), `session`, `seq` (0..1.003.980).
+2. **External sort**: 24 chunk × 150 ribu baris diurutkan di RAM, lalu k-way merge
+   (`heapq.merge`). Sort global dipilih karena `jitter_ms` dihitung dari urutan input dan
+   3 rekaman memang mundur.
+3. **Verifikasi keras sebelum simpan**: satu selisih angka → `.part` dihapus, exit code 1.
+
+## C. Keluaran dan SHA-256
+
+| Berkas | Byte | SHA-256 |
+|---|---:|---|
+| `baseline_merged.jsonl` | 875.378.776 | `0a34b32fd44efe29a4260869dec59b198fd22399b4972d4f5e55896de5d2afbb` |
+| `probe_merged.csv` | 130.614.077 | `df0c93d9316e28b5f042b476c2c913f3810ce4b00a43bb123fb84c9329cac34e` |
+| `errors_merged.jsonl` | 5.077.021 | `4f21f5e3c0e185634ae0ca9b14fcfe72d3e6b8e237f2b5b1ef81510b26839fac` |
+| `manifest.json` | 5.226 | `8b388019f9710611cd394ab5b72690cef4f6796b15e38a210e4e02e4df760ebd` |
+
+SHA-256 ketiga berkas data identik dengan yang tercatat di `manifest.json`
+(diperiksa dua kali: saat merge dan lewat `Get-FileHash`).
+
+## D. Verifikasi — seluruhnya lulus
+
+| Pemeriksaan | Target | Hasil |
+|---|---:|---:|
+| Rekaman | 1.003.981 | **1.003.981** |
+| Probe | 896.721 | **896.721** |
+| `error` | 14.402 | **14.402** |
+| `seq` 0..n−1 tanpa lompatan | ya | **ya** |
+| `ts_utc` ascending global | ya | **ya (0 pelanggaran)** |
+| Baris JSON robek | 0 | **0** |
+| Baris CSV tanpa `interface`/`target` | 0 | **0** |
+| `python merge_dataset.py --check` | LULUS | **LULUS** |
+
+Probe per tanggal UTC (dihitung ulang dari keluaran):
+
+| Tanggal | Probe | Tanggal | Probe |
+|---|---:|---|---:|
+| 2026-11-12 | 17.763 | 2026-11-27 | 29.703 |
+| 2026-11-17 | 120.448 | 2026-11-30 | 83.313 |
+| 2026-11-18 | 53.904 | 2026-12-01 | 127.431 |
+| 2026-11-24 | 10.751 | 2026-12-02 | 121.243 |
+| 2026-11-25 | 162.979 | 2026-12-03 | 41.448 |
+| 2026-11-26 | 127.738 | **Total** | **896.721** |
+
+## E. Perbaikan dua skrip (argumen opsional, default tidak berubah)
+
+Temuan: `cek_cakupan_harian.py` dan `uji_independensi_segmen.py` memakai glob hardcoded
+`data/baseline_rb1100ahx4_2026111*.jsonl` sehingga **hanya menghitung 12–18 Nov; data
+24 Nov–3 Des tidak pernah ikut** (3 hari, 192.100 probe).
+
+| Skrip | Perubahan | Regresi default |
+|---|---|---|
+| `cek_cakupan_harian.py` | tambah `--glob` (default pola lama) | lulus: 4 berkas, 3 hari, 192.100 probe |
+| `uji_independensi_segmen.py` | tambah `--glob` dan `--out` (default lama) | lulus: keluaran lama byte-identik (`git diff` kosong) |
+
+Dengan dataset gabungan, `cek_cakupan_harian.py` melaporkan **11 hari, 896.721 probe**.
+
+## F. Uji keempat skrip analisis terhadap dataset gabungan
+
+| Skrip | Hasil |
+|---|---|
+| `analyze_baseline.py --data-dir . --glob merged/baseline_merged.jsonl --out merged/report_merged.md` | **OK** |
+| `analyze_periodicity.py merged/baseline_merged.jsonl --out merged/periodicity_merged.md` | **OK** |
+| `cek_cakupan_harian.py --glob "merged/baseline_merged.jsonl"` | **OK**, 11 hari |
+| `uji_independensi_segmen.py --glob "merged/baseline_merged.jsonl" --out merged/uji_independensi_AB_segmen.md` | **OK** |
+
+Silang-verifikasi: jumlah sampel enam baris Probe per WAN di `report_merged.md`
+(149.458 + 149.452 + 149.457 + 149.451 + 149.454 + 149.449) = **896.721**, sama dengan
+total probe merge. `analyze_baseline.py` tidak diubah sesuai keputusan penulis.
+
+## G. Catatan
+
+1. `.gitignore` belum mencakup `merged/` (0,7 GB + 130 MB). Saran: tambahkan
+   `Kolektor_Baseline/merged/` sebelum commit.
+2. Kolektor berjalan `DURATION=0`. Bila ada sesi baru, jalankan ulang
+   `python merge_dataset.py` (idempoten).
+3. `date` = UTC (konsisten `ts_utc`); `date_wib` = Asia/Jakarta. Nama berkas memakai waktu
+   lokal, sehingga tanggal nama sering satu hari lebih lambat dari tanggal isi
+   (contoh: `..._20261113_050431` berisi data 2026-11-12 UTC).
+4. `rtt_ms` boleh kosong pada CSV saat packet loss — sifat data (gotcha README), bukan
+   cacat merge; verifikasi CSV hanya mewajibkan `interface` dan `target`.

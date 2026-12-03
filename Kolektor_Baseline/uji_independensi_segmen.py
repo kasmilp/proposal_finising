@@ -14,6 +14,7 @@ Skrip ini:
 [konvensi hasil: FAKTA untuk dokumen 19/02]
 """
 
+import argparse
 import glob
 import json
 import math
@@ -175,7 +176,18 @@ def fmt(value, digits=3):
 
 
 def main():
-    paths = sorted(glob.glob("data/baseline_rb1100ahx4_2026111*.jsonl"))
+    ap = argparse.ArgumentParser(
+        description="Uji independensi A-B per segmen kontinu (data asli)")
+    ap.add_argument("--glob", default="data/baseline_rb1100ahx4_2026111*.jsonl",
+                    help="pola berkas (default: perilaku lama, 2026111*)")
+    ap.add_argument("--out", default="data/uji_independensi_AB_segmen.md",
+                    help="keluaran markdown (default: berkas lama)")
+    args = ap.parse_args()
+
+    paths = sorted(glob.glob(args.glob))
+    if not paths:
+        raise SystemExit(f"tidak ada berkas cocok: {args.glob}")
+    print(f"berkas: {len(paths)} ({args.glob})")
     series = load_probes(paths)
 
     # Pecah per interface-target menjadi segmen kontinu
@@ -246,7 +258,7 @@ def main():
                          f"{fmt(st['bad_jaccard'])} | {fmt(st['episode_match'])} | {st['n']} |")
             lines.append("")
 
-    Path("data/uji_independensi_AB_segmen.md").write_text("\n".join(lines), encoding="utf-8")
+    Path(args.out).write_text("\n".join(lines), encoding="utf-8")
     print(f"Segmen diperiksa: {len(all_pairs)}")
     for p in all_pairs:
         print(f"{p['start']} → {p['end']} [{p['target']}]: residual={fmt(p['residual_r'])} "

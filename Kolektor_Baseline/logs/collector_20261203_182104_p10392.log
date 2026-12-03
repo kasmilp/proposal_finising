@@ -1,0 +1,16 @@
+2026-12-03 18:21:04,772 INFO Data: C:\Users\kasmi\OneDrive\Dokumen\GitHub\proposal_finising\Kolektor_Baseline\data\baseline_rb1100ahx4_20261203_182104_p10392.jsonl
+2026-12-03 18:21:04,773 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 1/5)
+2026-12-03 18:21:14,900 WARNING Koneksi gagal: TimeoutError: timed out
+2026-12-03 18:21:14,900 INFO Coba lagi dalam 1 detik
+2026-12-03 18:21:15,901 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 2/5)
+2026-12-03 18:21:25,971 WARNING Koneksi gagal: TimeoutError: timed out
+2026-12-03 18:21:25,971 INFO Coba lagi dalam 2 detik
+2026-12-03 18:21:27,975 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 3/5)
+2026-12-03 18:21:38,303 WARNING Koneksi gagal: TimeoutError: timed out
+2026-12-03 18:21:38,306 INFO Coba lagi dalam 4 detik
+2026-12-03 18:21:42,307 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 4/5)
+2026-12-03 18:21:52,363 WARNING Koneksi gagal: TimeoutError: timed out
+2026-12-03 18:21:52,364 INFO Coba lagi dalam 8 detik
+2026-12-03 18:22:00,365 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 5/5)
+2026-12-03 18:22:10,422 WARNING Koneksi gagal: TimeoutError: timed out
+2026-12-03 18:22:10,424 ERROR Gagal terhubung: ConnectionError: Tidak dapat terhubung ke id-23.hostddns.us:6187 setelah 5 percobaan. Penyebab terakhir: TimeoutError: timed out

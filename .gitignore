@@ -1,2 +1,5 @@
 __pycache__/
 nul
+
+# Dataset gabungan (di-generate ulang oleh merge_dataset.py; ~1 GB)
+Kolektor_Baseline/merged/
