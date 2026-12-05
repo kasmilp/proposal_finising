@@ -1,0 +1,74 @@
+{
+  "slide": 4,
+  "title": "Peta Posisi Penelitian (Kuadran 2x2)",
+  "duration": 47.264,
+  "word_count": 108,
+  "sentences": 6,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.28,
+      "text": "Peta posisi kuadran dua kali dua ini memperlihatkan celah"
+    },
+    {
+      "start": 3.28,
+      "end": 4.776,
+      "text": "literatur secara langsung."
+    },
+    {
+      "start": 4.936,
+      "end": 9.099,
+      "text": "Sumbu mendatar menggambarkan granularitas keputusan, dari pemilihan jalur atau"
+    },
+    {
+      "start": 9.099,
+      "end": 13.048,
+      "text": "situs di kiri menuju rasio hash per-koneksi dengan remap minimal di kanan."
+    },
+    {
+      "start": 13.208,
+      "end": 17.321,
+      "text": "Sumbu tegak menggambarkan dasar penentuan ambang, dari heuristik atau ARL"
+    },
+    {
+      "start": 17.321,
+      "end": 21.322,
+      "text": "tetap di bawah menuju ambang adaptif berbasis konsekuensi keputusan dan"
+    },
+    {
+      "start": 21.322,
+      "end": 22.28,
+      "text": "headroom di atas."
+    },
+    {
+      "start": 22.44,
+      "end": 28.604,
+      "text": "Seluruh penelitian terdahulu—baik PCC praktis, SD-WAN, SRLG, maupun handover"
+    },
+    {
+      "start": 28.604,
+      "end": 31.848,
+      "text": "LEO—berkumpul di kuadran kiri dan bawah."
+    },
+    {
+      "start": 32.008,
+      "end": 36.856,
+      "text": "Kuadran kanan atas masih kosong, dan di sanalah penelitian ini ditempatkan."
+    },
+    {
+      "start": 37.016,
+      "end": 41.084,
+      "text": "Ini adalah gap integrasi yang terukur: kita tidak mengklaim menciptakan CUSUM"
+    },
+    {
+      "start": 41.084,
+      "end": 44.728,
+      "text": "atau hashing baru, melainkan menyatukan keduanya melalui satu patokan"
+    },
+    {
+      "start": 44.728,
+      "end": 47.264,
+      "text": "operasional yang dapat diuji secara kuantitatif."
+    }
+  ]
+}

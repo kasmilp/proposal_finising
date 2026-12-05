@@ -1,0 +1,109 @@
+{
+  "slide": 2,
+  "title": "Masalah Nyata di Lapangan (RT/RW Net Desa Waeura)",
+  "duration": 79.0,
+  "word_count": 183,
+  "sentences": 11,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.882,
+      "text": "Kita mulai dari realitas lapangan pada Bab satu titik satu di jaringan"
+    },
+    {
+      "start": 3.882,
+      "end": 8.208,
+      "text": "produksi RT/RW Net Desa Waeura yang memakai satu Fiber Optik dan dua Starlink."
+    },
+    {
+      "start": 8.368,
+      "end": 11.2,
+      "text": "Tiga fakta empiris teramati jelas."
+    },
+    {
+      "start": 11.36,
+      "end": 16.707,
+      "text": "Pertama, beban puncak 174 megabit per detik melampaui kapasitas Fiber Optik 82"
+    },
+    {
+      "start": 16.707,
+      "end": 20.888,
+      "text": "megabit per detik, sehingga jalur satelit wajib selalu aktif."
+    },
+    {
+      "start": 21.048,
+      "end": 26.129,
+      "text": "Kedua, Starlink A dan B sering jatuh bersamaan dengan korelasi 0,57 hingga"
+    },
+    {
+      "start": 26.129,
+      "end": 30.936,
+      "text": "0,78 karena berbagi cuaca dan konstelasi, atau Shared Risk Link Group."
+    },
+    {
+      "start": 31.096,
+      "end": 36.279,
+      "text": "Ketiga, pada 17 hingga 18 November, 57 persen siklus buruk justru"
+    },
+    {
+      "start": 36.279,
+      "end": 38.272,
+      "text": "berasal dari Fiber Optik."
+    },
+    {
+      "start": 38.432,
+      "end": 42.922,
+      "text": "Masalah utamanya timbul dari sifat PCC dan NAT yang mengikat tiap koneksi baru"
+    },
+    {
+      "start": 42.922,
+      "end": 45.224,
+      "text": "pada jalur awalnya hingga sesi berakhir."
+    },
+    {
+      "start": 45.384,
+      "end": 49.232,
+      "text": "Jika pemulihan terlalu cepat, koneksi baru tertambat di jalur"
+    },
+    {
+      "start": 49.232,
+      "end": 50.304,
+      "text": "yang masih rusak."
+    },
+    {
+      "start": 50.464,
+      "end": 55.539,
+      "text": "Pada replay studi pendahuluan 13 November, PCC statis menanggung paparan 6,62"
+    },
+    {
+      "start": 55.539,
+      "end": 59.296,
+      "text": "persen dan k-sampel berturut memicu 55 perubahan per jam,"
+    },
+    {
+      "start": 59.456,
+      "end": 64.779,
+      "text": "sedangkan CUSUM asimetris empat kali menekan paparan ke 0,18 persen dengan 1,6"
+    },
+    {
+      "start": 64.779,
+      "end": 66.008,
+      "text": "perubahan per jam."
+    },
+    {
+      "start": 66.168,
+      "end": 70.449,
+      "text": "Namun pada sesi 25 November yang bergangguan singkat sekitar empat detik,"
+    },
+    {
+      "start": 70.449,
+      "end": 74.496,
+      "text": "asimetri tetap delapan kali justru menahan 21 persen kapasitas sehat."
+    },
+    {
+      "start": 74.656,
+      "end": 79.0,
+      "text": "Artinya, asimetri harus adaptif terhadap kondisi jaringan."
+    }
+  ]
+}

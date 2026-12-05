@@ -1,0 +1,109 @@
+{
+  "slide": 15,
+  "title": "Sintesis 7 Temuan Pra-Penelitian & Kesiapan Desain",
+  "duration": 75.52,
+  "word_count": 148,
+  "sentences": 11,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 4.884,
+      "text": "Slide kelima belas menyarikan tujuh temuan empiris dari 20 berkas baseline"
+    },
+    {
+      "start": 4.884,
+      "end": 6.6,
+      "text": "berkapasitas 550 megabita."
+    },
+    {
+      "start": 6.76,
+      "end": 11.119,
+      "text": "Pertama, paparan 6,62 persen pada PCC statis membuktikan"
+    },
+    {
+      "start": 11.119,
+      "end": 12.832,
+      "text": "masalah empiris nyata."
+    },
+    {
+      "start": 12.992,
+      "end": 16.432,
+      "text": "Kedua, kontras asimetri empat kali melawan delapan kali"
+    },
+    {
+      "start": 16.432,
+      "end": 18.872,
+      "text": "membuktikan perlunya adaptasi headroom."
+    },
+    {
+      "start": 19.032,
+      "end": 25.488,
+      "text": "Ketiga, korelasi 0,57 hingga 0,78 antar-Starlink mengonfirmasi SRLG."
+    },
+    {
+      "start": 25.648,
+      "end": 31.406,
+      "text": "Keempat, autokorelasi ACF lag 15 detik tinggi antara 0,72 hingga 0,96 akibat"
+    },
+    {
+      "start": 31.406,
+      "end": 34.816,
+      "text": "rekonfigurasi satelit Starlink tiap 15 detik."
+    },
+    {
+      "start": 34.976,
+      "end": 39.141,
+      "text": "Kelima, banyak gangguan berdurasi beberapa detik sehingga akumulasi bukti"
+    },
+    {
+      "start": 39.141,
+      "end": 41.024,
+      "text": "lebih unggul dari hitungan tetap."
+    },
+    {
+      "start": 41.184,
+      "end": 46.198,
+      "text": "Keenam, kontras jitter Fiber Optik 0,3 milidetik melawan Starlink 6 milidetik"
+    },
+    {
+      "start": 46.198,
+      "end": 48.216,
+      "text": "mewajibkan kalibrasi per jalur."
+    },
+    {
+      "start": 48.376,
+      "end": 52.912,
+      "text": "Ketujuh, hash SHA identik memastikan replay deterministik."
+    },
+    {
+      "start": 53.072,
+      "end": 58.098,
+      "text": "Di kanan atas, parameter desain awal sudah siap dengan gerbang mode bayangan"
+    },
+    {
+      "start": 58.098,
+      "end": 59.024,
+      "text": "stabil 24 jam."
+    },
+    {
+      "start": 59.184,
+      "end": 64.136,
+      "text": "Di kanan bawah, empat item terbuka dicatat jujur sebelum produksi: konfirmasi"
+    },
+    {
+      "start": 64.136,
+      "end": 67.608,
+      "text": "pemetaan fisik antarmuka, penambahan log cuaca manual,"
+    },
+    {
+      "start": 67.768,
+      "end": 72.849,
+      "text": "aktivasi pembacaan conntrack minimal 120 detik untuk headroom hidup, serta uji"
+    },
+    {
+      "start": 72.849,
+      "end": 75.52,
+      "text": "autokorelasi residual terhadap klaim ARL."
+    }
+  ]
+}

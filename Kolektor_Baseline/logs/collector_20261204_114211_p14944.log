@@ -1,0 +1,40 @@
+2026-12-04 11:42:11,591 INFO Data: C:\Users\kasmi\OneDrive\Dokumen\GitHub\proposal_finising\Kolektor_Baseline\data\baseline_rb1100ahx4_20261204_114211_p14944.jsonl
+2026-12-04 11:42:11,591 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 1/5)
+2026-12-04 11:42:12,615 INFO Terhubung (read-only)
+2026-12-04 12:01:33,207 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 1/1)
+2026-12-04 12:01:42,120 INFO Terhubung (read-only)
+2026-12-04 12:29:21,069 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 1/1)
+2026-12-04 12:29:31,203 WARNING Koneksi gagal: TimeoutError: timed out
+2026-12-04 12:29:31,711 WARNING Gagal membaca /system/resource/print: Menunggu reconnect ke id-23.hostddns.us:6187 (2 detik)
+2026-12-04 12:29:31,711 WARNING Gagal membaca /interface/print: Menunggu reconnect ke id-23.hostddns.us:6187 (2 detik)
+2026-12-04 12:29:31,712 WARNING Gagal membaca /ip/address/print: Menunggu reconnect ke id-23.hostddns.us:6187 (2 detik)
+2026-12-04 12:29:31,712 WARNING Gagal membaca /ip/route/print: Menunggu reconnect ke id-23.hostddns.us:6187 (2 detik)
+2026-12-04 12:29:33,215 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 1/1)
+2026-12-04 12:29:43,385 WARNING Koneksi gagal: TimeoutError: timed out
+2026-12-04 12:29:43,891 WARNING Gagal membaca /system/resource/print: Menunggu reconnect ke id-23.hostddns.us:6187 (4 detik)
+2026-12-04 12:29:43,893 WARNING Gagal membaca /interface/print: Menunggu reconnect ke id-23.hostddns.us:6187 (4 detik)
+2026-12-04 12:29:43,893 WARNING Gagal membaca /ip/firewall/mangle/print: Menunggu reconnect ke id-23.hostddns.us:6187 (4 detik)
+2026-12-04 12:29:43,894 WARNING Gagal membaca /tool/netwatch/print: Menunggu reconnect ke id-23.hostddns.us:6187 (3 detik)
+2026-12-04 12:29:47,399 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 1/1)
+2026-12-04 12:29:57,529 WARNING Koneksi gagal: TimeoutError: timed out
+2026-12-04 12:29:58,032 WARNING Gagal membaca /system/resource/print: Menunggu reconnect ke id-23.hostddns.us:6187 (8 detik)
+2026-12-04 12:29:58,033 WARNING Gagal membaca /interface/print: Menunggu reconnect ke id-23.hostddns.us:6187 (8 detik)
+2026-12-04 12:30:05,551 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 1/1)
+2026-12-04 12:30:12,089 INFO Terhubung (read-only)
+2026-12-04 12:30:12,394 INFO Koneksi pulih; 50 error selama putus ditekan
+2026-12-04 13:00:20,221 WARNING Gagal membaca /system/resource/print: The read operation timed out
+2026-12-04 13:00:20,728 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 1/1)
+2026-12-04 13:00:30,825 WARNING Koneksi gagal: TimeoutError: timed out
+2026-12-04 13:00:30,827 WARNING Gagal membaca /interface/print: Tidak dapat terhubung ke id-23.hostddns.us:6187 setelah 1 percobaan. Penyebab terakhir: TimeoutError: timed out
+2026-12-04 13:00:30,829 WARNING Gagal membaca /ip/address/print: Menunggu reconnect ke id-23.hostddns.us:6187 (2 detik)
+2026-12-04 13:00:31,331 WARNING Gagal membaca /system/resource/print: Menunggu reconnect ke id-23.hostddns.us:6187 (1 detik)
+2026-12-04 13:00:31,331 WARNING Gagal membaca /ip/route/print: Menunggu reconnect ke id-23.hostddns.us:6187 (1 detik)
+2026-12-04 13:00:32,834 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 1/1)
+2026-12-04 13:00:42,923 WARNING Koneksi gagal: TimeoutError: timed out
+2026-12-04 13:00:43,428 WARNING Gagal membaca /system/resource/print: Menunggu reconnect ke id-23.hostddns.us:6187 (4 detik)
+2026-12-04 13:00:43,428 WARNING Gagal membaca /interface/print: Menunggu reconnect ke id-23.hostddns.us:6187 (4 detik)
+2026-12-04 13:00:43,428 WARNING Gagal membaca /ip/firewall/mangle/print: Menunggu reconnect ke id-23.hostddns.us:6187 (4 detik)
+2026-12-04 13:00:43,429 WARNING Gagal membaca /tool/netwatch/print: Menunggu reconnect ke id-23.hostddns.us:6187 (4 detik)
+2026-12-04 13:00:46,936 INFO Menghubungkan ke id-23.hostddns.us:6187 (percobaan 1/1)
+2026-12-04 13:00:50,565 INFO Terhubung (read-only)
+2026-12-04 13:00:50,874 INFO Koneksi pulih; 26 error selama putus ditekan

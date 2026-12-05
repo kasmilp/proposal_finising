@@ -1,0 +1,89 @@
+{
+  "slide": 3,
+  "title": "Tinjauan Pustaka: Mengapa Pendekatan Saat Ini Belum Cukup",
+  "duration": 58.848,
+  "word_count": 131,
+  "sentences": 7,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 4.061,
+      "text": "Pada Subbab satu titik dua dan Tabel sepuluh, kita membandingkan empat"
+    },
+    {
+      "start": 4.061,
+      "end": 5.976,
+      "text": "kelompok pendekatan di literatur."
+    },
+    {
+      "start": 6.136,
+      "end": 11.023,
+      "text": "Pertama, PCC statis dan ECMP menjaga konsistensi sesi TCP dan ringan di"
+    },
+    {
+      "start": 11.023,
+      "end": 14.464,
+      "text": "router, namun buta terhadap degradasi waktu nyata."
+    },
+    {
+      "start": 14.624,
+      "end": 18.843,
+      "text": "Kedua, failover k-sampel berturut dan SD-WAN praktis sudah memakai probe aktif"
+    },
+    {
+      "start": 18.843,
+      "end": 23.063,
+      "text": "serta timer hold-down, tetapi memperlakukan setiap sampel gagal secara seragam"
+    },
+    {
+      "start": 23.063,
+      "end": 25.064,
+      "text": "dengan ambang heuristik dan simetris."
+    },
+    {
+      "start": 25.224,
+      "end": 29.596,
+      "text": "Ketiga, skoring sesaat seperti SAW dan TOPSIS tanpa memori memicu osilasi,"
+    },
+    {
+      "start": 29.596,
+      "end": 33.672,
+      "text": "sementara machine learning menuntut data berlabel besar dan kesulitan"
+    },
+    {
+      "start": 33.672,
+      "end": 35.976,
+      "text": "memprediksi gangguan cuaca satelit LEO."
+    },
+    {
+      "start": 36.136,
+      "end": 40.151,
+      "text": "Keempat, deteksi perubahan sekuensial CUSUM klasik dari Lorden serta"
+    },
+    {
+      "start": 40.151,
+      "end": 43.576,
+      "text": "histeresis handover satelit sudah matang secara matematis,"
+    },
+    {
+      "start": 43.736,
+      "end": 48.466,
+      "text": "namun ambangnya hanya diturunkan dari batas alarm palsu ARL, belum dari"
+    },
+    {
+      "start": 48.466,
+      "end": 52.064,
+      "text": "komitmen per-koneksi, headroom kapasitas, maupun SRLG."
+    },
+    {
+      "start": 52.224,
+      "end": 56.819,
+      "text": "Kesimpulannya: seluruh alat pembentuknya sudah matang secara terpisah, tetapi"
+    },
+    {
+      "start": 56.819,
+      "end": 58.848,
+      "text": "titik sambungnya belum dirumuskan."
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "slide": 14,
+  "title": "Bukti Pemantauan Serentak 3 Jalur: FO & Starlink B (896.721 Probe)",
+  "duration": 57.664,
+  "word_count": 135,
+  "sentences": 5,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 6.097,
+      "text": "Seluruh pengamatan dilakukan serentak dengan 896.721 probe lintas tiga WAN"
+    },
+    {
+      "start": 6.097,
+      "end": 10.464,
+      "text": "pada Lampiran dua Gambar 12, Gambar 13, dan Tabel 11."
+    },
+    {
+      "start": 10.624,
+      "end": 15.147,
+      "text": "Di kiri atas, Fiber Optik selama 106,0 jam jauh lebih bersih dengan alarm"
+    },
+    {
+      "start": 15.147,
+      "end": 19.795,
+      "text": "palsu tepat 0,00 per jam, namun tetap memiliki gangguan independen sehingga"
+    },
+    {
+      "start": 19.795,
+      "end": 24.256,
+      "text": "deteksi tetap diperlukan, dengan transisi turun dari 45 menjadi 36 kali."
+    },
+    {
+      "start": 24.416,
+      "end": 28.708,
+      "text": "Di kanan atas, Starlink B selama 106,0 jam menampilkan pita gangguan yang"
+    },
+    {
+      "start": 28.708,
+      "end": 32.882,
+      "text": "sejajar waktunya dengan Starlink A—bukti visual langsung atas SRLG yang"
+    },
+    {
+      "start": 32.882,
+      "end": 35.528,
+      "text": "membenarkan evakuasi Starlink ke Fiber Optik."
+    },
+    {
+      "start": 35.688,
+      "end": 40.716,
+      "text": "Transisi Starlink B turun dari 320 kali pada k-sampel menjadi 60 pada CUSUM"
+    },
+    {
+      "start": 40.716,
+      "end": 45.609,
+      "text": "simetris, dan 50 kali atau 0,47 per jam pada CUSUM asimetris dengan alarm"
+    },
+    {
+      "start": 45.609,
+      "end": 47.352,
+      "text": "palsu bersih 0,33 per jam."
+    },
+    {
+      "start": 47.512,
+      "end": 52.862,
+      "text": "Perbedaan tajam rasio tunda bawaan—6,6 kali pada Fiber Optik versus 2,7 hingga"
+    },
+    {
+      "start": 52.862,
+      "end": 57.664,
+      "text": "2,8 kali pada Starlink—menegaskan kalibrasi wajib dilakukan per jalur."
+    }
+  ]
+}

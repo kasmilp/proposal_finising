@@ -1,0 +1,1140 @@
+1
+00:00:00,900 --> 00:00:04,164
+Assalamu'alaikum warahmatullahi wabarakatuh.
+
+2
+00:00:04,324 --> 00:00:08,742
+Yang terhormat Bapak dan Ibu penguji serta pembimbing saya, Bapak Doktor
+
+3
+00:00:08,782 --> 00:00:10,516
+Insinyur Ady Wahyudi Paundu.
+
+4
+00:00:10,676 --> 00:00:13,880
+Saya Kasmil Papalia, mahasiswa Magister Teknik
+
+5
+00:00:13,920 --> 00:00:16,388
+Informatika Universitas Hasanuddin,
+
+6
+00:00:16,548 --> 00:00:20,660
+akan memaparkan proposal tesis berjudul: Pengembangan Histeresis Asimetris
+
+7
+00:00:20,700 --> 00:00:24,250
+Sekuensial untuk Penyesuaian Rasio Dinamis Multi-WAN Fiber Optik
+
+8
+00:00:24,290 --> 00:00:25,188
+dan Satelit LEO.
+
+9
+00:00:25,348 --> 00:00:29,201
+Inti gagasan penelitian ini bukan sekadar mendeteksi gangguan, melainkan
+
+10
+00:00:29,241 --> 00:00:33,093
+menurunkan besar asimetri ambang evakuasi dan pemulihan dari konsekuensi
+
+11
+00:00:33,133 --> 00:00:35,620
+komitmen per-koneksi serta headroom kapasitas,
+
+12
+00:00:35,780 --> 00:00:39,942
+lalu menerjemahkannya ke rasio hash sadar risiko bersama dengan perubahan
+
+13
+00:00:39,982 --> 00:00:43,148
+pemetaan minimal, menggunakan studi kasus PCC MikroTik.
+
+14
+00:00:43,308 --> 00:00:48,131
+Paparan ini mencakup masalah lapangan, tinjauan pustaka dan letak kontribusi,
+
+15
+00:00:48,171 --> 00:00:50,508
+arsitektur dua loop serta skema data,
+
+16
+00:00:50,668 --> 00:00:55,639
+mekanisme CUSUM dan ambang adaptif, bukti 106 jam pengamatan, rencana
+
+17
+00:00:55,679 --> 00:00:59,020
+pengujian NDLC, hingga antisipasi tanya jawab.
+
+18
+00:01:00,120 --> 00:01:03,962
+Kita mulai dari realitas lapangan pada Bab satu titik satu di jaringan
+
+19
+00:01:04,002 --> 00:01:08,328
+produksi RT/RW Net Desa Waeura yang memakai satu Fiber Optik dan dua Starlink.
+
+20
+00:01:08,488 --> 00:01:11,320
+Tiga fakta empiris teramati jelas.
+
+21
+00:01:11,480 --> 00:01:16,787
+Pertama, beban puncak 174 megabit per detik melampaui kapasitas Fiber Optik 82
+
+22
+00:01:16,827 --> 00:01:21,008
+megabit per detik, sehingga jalur satelit wajib selalu aktif.
+
+23
+00:01:21,168 --> 00:01:26,209
+Kedua, Starlink A dan B sering jatuh bersamaan dengan korelasi 0,57 hingga
+
+24
+00:01:26,249 --> 00:01:31,056
+0,78 karena berbagi cuaca dan konstelasi, atau Shared Risk Link Group.
+
+25
+00:01:31,216 --> 00:01:36,359
+Ketiga, pada 17 hingga 18 November, 57 persen siklus buruk justru
+
+26
+00:01:36,399 --> 00:01:38,392
+berasal dari Fiber Optik.
+
+27
+00:01:38,552 --> 00:01:43,002
+Masalah utamanya timbul dari sifat PCC dan NAT yang mengikat tiap koneksi baru
+
+28
+00:01:43,042 --> 00:01:45,344
+pada jalur awalnya hingga sesi berakhir.
+
+29
+00:01:45,504 --> 00:01:49,312
+Jika pemulihan terlalu cepat, koneksi baru tertambat di jalur
+
+30
+00:01:49,352 --> 00:01:50,424
+yang masih rusak.
+
+31
+00:01:50,584 --> 00:01:55,619
+Pada replay studi pendahuluan 13 November, PCC statis menanggung paparan 6,62
+
+32
+00:01:55,659 --> 00:01:59,416
+persen dan k-sampel berturut memicu 55 perubahan per jam,
+
+33
+00:01:59,576 --> 00:02:04,859
+sedangkan CUSUM asimetris empat kali menekan paparan ke 0,18 persen dengan 1,6
+
+34
+00:02:04,899 --> 00:02:06,128
+perubahan per jam.
+
+35
+00:02:06,288 --> 00:02:10,529
+Namun pada sesi 25 November yang bergangguan singkat sekitar empat detik,
+
+36
+00:02:10,569 --> 00:02:14,616
+asimetri tetap delapan kali justru menahan 21 persen kapasitas sehat.
+
+37
+00:02:14,776 --> 00:02:19,120
+Artinya, asimetri harus adaptif terhadap kondisi jaringan.
+
+38
+00:02:20,220 --> 00:02:24,241
+Pada Subbab satu titik dua dan Tabel sepuluh, kita membandingkan empat
+
+39
+00:02:24,281 --> 00:02:26,196
+kelompok pendekatan di literatur.
+
+40
+00:02:26,356 --> 00:02:31,203
+Pertama, PCC statis dan ECMP menjaga konsistensi sesi TCP dan ringan di
+
+41
+00:02:31,243 --> 00:02:34,684
+router, namun buta terhadap degradasi waktu nyata.
+
+42
+00:02:34,844 --> 00:02:39,023
+Kedua, failover k-sampel berturut dan SD-WAN praktis sudah memakai probe aktif
+
+43
+00:02:39,063 --> 00:02:43,243
+serta timer hold-down, tetapi memperlakukan setiap sampel gagal secara seragam
+
+44
+00:02:43,283 --> 00:02:45,284
+dengan ambang heuristik dan simetris.
+
+45
+00:02:45,444 --> 00:02:49,776
+Ketiga, skoring sesaat seperti SAW dan TOPSIS tanpa memori memicu osilasi,
+
+46
+00:02:49,816 --> 00:02:53,852
+sementara machine learning menuntut data berlabel besar dan kesulitan
+
+47
+00:02:53,892 --> 00:02:56,196
+memprediksi gangguan cuaca satelit LEO.
+
+48
+00:02:56,356 --> 00:03:00,331
+Keempat, deteksi perubahan sekuensial CUSUM klasik dari Lorden serta
+
+49
+00:03:00,371 --> 00:03:03,796
+histeresis handover satelit sudah matang secara matematis,
+
+50
+00:03:03,956 --> 00:03:08,646
+namun ambangnya hanya diturunkan dari batas alarm palsu ARL, belum dari
+
+51
+00:03:08,686 --> 00:03:12,284
+komitmen per-koneksi, headroom kapasitas, maupun SRLG.
+
+52
+00:03:12,444 --> 00:03:16,999
+Kesimpulannya: seluruh alat pembentuknya sudah matang secara terpisah, tetapi
+
+53
+00:03:17,039 --> 00:03:19,068
+titik sambungnya belum dirumuskan.
+
+54
+00:03:20,168 --> 00:03:23,408
+Peta posisi kuadran dua kali dua ini memperlihatkan celah
+
+55
+00:03:23,448 --> 00:03:24,944
+literatur secara langsung.
+
+56
+00:03:25,104 --> 00:03:29,227
+Sumbu mendatar menggambarkan granularitas keputusan, dari pemilihan jalur atau
+
+57
+00:03:29,267 --> 00:03:33,216
+situs di kiri menuju rasio hash per-koneksi dengan remap minimal di kanan.
+
+58
+00:03:33,376 --> 00:03:37,449
+Sumbu tegak menggambarkan dasar penentuan ambang, dari heuristik atau ARL
+
+59
+00:03:37,489 --> 00:03:41,450
+tetap di bawah menuju ambang adaptif berbasis konsekuensi keputusan dan
+
+60
+00:03:41,490 --> 00:03:42,448
+headroom di atas.
+
+61
+00:03:42,608 --> 00:03:48,732
+Seluruh penelitian terdahulu—baik PCC praktis, SD-WAN, SRLG, maupun handover
+
+62
+00:03:48,772 --> 00:03:52,016
+LEO—berkumpul di kuadran kiri dan bawah.
+
+63
+00:03:52,176 --> 00:03:57,024
+Kuadran kanan atas masih kosong, dan di sanalah penelitian ini ditempatkan.
+
+64
+00:03:57,184 --> 00:04:01,212
+Ini adalah gap integrasi yang terukur: kita tidak mengklaim menciptakan CUSUM
+
+65
+00:04:01,252 --> 00:04:04,856
+atau hashing baru, melainkan menyatukan keduanya melalui satu patokan
+
+66
+00:04:04,896 --> 00:04:07,432
+operasional yang dapat diuji secara kuantitatif.
+
+67
+00:04:08,532 --> 00:04:12,272
+Slide kelima ini memisahkan secara tegas antara komponen adopsi
+
+68
+00:04:12,312 --> 00:04:13,932
+dan letak kontribusi utama.
+
+69
+00:04:14,092 --> 00:04:19,012
+Di sisi kiri adalah komponen adopsi yang bukan klaim kebaruan: CUSUM dua arah,
+
+70
+00:04:19,052 --> 00:04:23,782
+histeresis ambang ganda, konsep SRLG, quantized hashing, kontroler dua loop
+
+71
+00:04:23,822 --> 00:04:27,892
+sebagai desain pendukung, dan PCC MikroTik sebagai aktuator uji.
+
+72
+00:04:28,052 --> 00:04:31,563
+Letak kebaruan dipasang tepat pada titik sambung di kotak tengah
+
+73
+00:04:31,603 --> 00:04:33,212
+melalui tiga kontribusi inti.
+
+74
+00:04:33,372 --> 00:04:38,316
+K1 merumuskan model komitmen per-koneksi sebagai dasar konsekuensi keputusan.
+
+75
+00:04:38,476 --> 00:04:43,084
+K2, klaim terkuat tesis ini, menurunkan besar asimetri ambang secara dinamis
+
+76
+00:04:43,124 --> 00:04:46,814
+dari konsekuensi komitmen per-koneksi dan headroom kapasitas,
+
+77
+00:04:46,854 --> 00:04:48,628
+bukan sebagai konstanta kaku.
+
+78
+00:04:48,788 --> 00:04:53,030
+K3 mengikat peta aksi sadar-SRLG dengan kuantisasi hash minimal-remap agar
+
+79
+00:04:53,070 --> 00:04:55,964
+beban Starlink terganggu dialihkan ke Fiber Optik.
+
+80
+00:04:56,124 --> 00:05:01,850
+Di sisi kanan, K4 membuktikan klaim lewat hipotesis H1, H2, uji ablasi tetap
+
+81
+00:05:01,890 --> 00:05:05,532
+versus adaptif, serta pembanding Linux nftables.
+
+82
+00:05:06,632 --> 00:05:10,468
+Rumusan masalah pada Subbab satu titik tiga menanyakan bagaimana merumuskan
+
+83
+00:05:10,508 --> 00:05:14,189
+keputusan pembagian beban per-koneksi multi-WAN satu Fiber Optik dan dua
+
+84
+00:05:14,229 --> 00:05:17,072
+Starlink agar adaptif terhadap degradasi dan pemulihan,
+
+85
+00:05:17,232 --> 00:05:22,069
+memakai histeresis asimetris sekuensial dengan ambang adaptif berbasis kondisi
+
+86
+00:05:22,109 --> 00:05:25,570
+operasional, sadar SRLG dan headroom, serta meminimalkan
+
+87
+00:05:25,610 --> 00:05:27,048
+perubahan pemetaan PCC.
+
+88
+00:05:27,208 --> 00:05:32,483
+Empat tujuan khusus pada Subbab satu titik lima memetakan satu-ke-satu ke K1
+
+89
+00:05:32,523 --> 00:05:36,928
+hingga K4: T1 merumuskan model netral-vendor dan metrik E, U, F
+
+90
+00:05:37,088 --> 00:05:41,456
+T2 merancang CUSUM dua arah dan ambang adaptif berbasis headroom
+
+91
+00:05:41,616 --> 00:05:46,944
+T3 merancang peta aksi SRLG minimal-remap pada RouterOS dan Linux nftables
+
+92
+00:05:47,104 --> 00:05:51,342
+serta T4 mengevaluasinya secara berjenjang lewat replay, mode
+
+93
+00:05:51,382 --> 00:05:53,416
+bayangan, dan produksi aktif.
+
+94
+00:05:53,576 --> 00:05:58,077
+Pada Subbab satu titik tujuh, empat batasan diakui jujur: satu lokasi RT/RW
+
+95
+00:05:58,117 --> 00:06:02,557
+Net, pengamatan dua target ping tanpa telemetri Starlink, penurunan ambang
+
+96
+00:06:02,597 --> 00:06:06,896
+orde-pertama, dan hanya mengatur koneksi baru tanpa migrasi sesi aktif.
+
+97
+00:06:07,996 --> 00:06:12,988
+Pada Bab dua titik lima, sistem memisahkan data plane router dan kontroler
+
+98
+00:06:13,028 --> 00:06:14,524
+eksternal via API-SSL.
+
+99
+00:06:14,684 --> 00:06:20,449
+Router MikroTik RB1100AHx4 fokus meneruskan paket, menjalankan ping per WAN,
+
+100
+00:06:20,489 --> 00:06:24,308
+mencatat stok koneksi, dan membagi trafik via PCC.
+
+101
+00:06:24,468 --> 00:06:28,836
+Seluruh otak keputusan berjalan di server kontroler dengan dua skala waktu.
+
+102
+00:06:28,996 --> 00:06:33,080
+Loop cepat berjalan setiap enam detik; bebannya sangat ringan karena hanya
+
+103
+00:06:33,120 --> 00:06:37,372
+menjumlah dan membandingkan statistik CUSUM, menentukan status, lalu mengubah
+
+104
+00:06:37,412 --> 00:06:39,028
+bucket jika terjadi transisi.
+
+105
+00:06:39,188 --> 00:06:43,641
+Loop lambat berjalan setiap dua menit untuk menaksir laju dan umur koneksi,
+
+106
+00:06:43,681 --> 00:06:46,916
+menghitung headroom, serta memperbarui ambang adaptif.
+
+107
+00:06:47,076 --> 00:06:51,291
+Perlu ditegaskan: parameter normal q0 tidak diperbarui di loop lambat,
+
+108
+00:06:51,331 --> 00:06:54,492
+melainkan hanya melalui kalibrasi berlabel terpisah.
+
+109
+00:06:54,652 --> 00:06:58,985
+Enam langkah kerja berurutan dari mengukur dua target, menimbang bukti,
+
+110
+00:06:59,025 --> 00:07:03,419
+akumulasi CUSUM, uji ambang, pemetaan SRLG, hingga remap minimal, dengan
+
+111
+00:07:03,459 --> 00:07:08,140
+seluruh deret waktu tersimpan di JSONL untuk audit dan replay deterministik.
+
+112
+00:07:09,240 --> 00:07:13,561
+Membedah lebih dalam diagram container C4 level dua di sisi kiri, server
+
+113
+00:07:13,601 --> 00:07:18,144
+kontroler terdiri atas 14 komponen modular dalam lima lapisan L1 hingga L5.
+
+114
+00:07:18,304 --> 00:07:22,843
+Disiplin utamanya: hanya lapisan empat, yaitu Actuator Adapter setelah lolos
+
+115
+00:07:22,883 --> 00:07:27,040
+validasi Safety Supervisor, yang memegang kredensial tulis ke router.
+
+116
+00:07:27,200 --> 00:07:32,528
+Lapisan sensing, keputusan, dan observabilitas bersifat read-only.
+
+117
+00:07:32,688 --> 00:07:36,672
+Untuk melindungi pelanggan produksi, lima invarian keamanan wajib
+
+118
+00:07:36,712 --> 00:07:38,136
+dikunci di kanan bawah.
+
+119
+00:07:38,296 --> 00:07:42,801
+Pertama, data plane mandiri penuh: bila kontroler mati, router tetap
+
+120
+00:07:42,841 --> 00:07:45,448
+meneruskan trafik dengan peta terakhir.
+
+121
+00:07:45,608 --> 00:07:50,378
+Kedua, satu penulis tunggal dan tidak ada penulisan tanpa transisi, disertai
+
+122
+00:07:50,418 --> 00:07:52,760
+verifikasi baca-balik atau read-back.
+
+123
+00:07:52,920 --> 00:07:57,482
+Ketiga, fail-safe otomatis ke rasio nominal satu banding satu banding satu
+
+124
+00:07:57,522 --> 00:08:00,072
+jika state korup atau API gagal berulang.
+
+125
+00:08:00,232 --> 00:08:04,649
+Keempat, urutan CUSUM memakai indeks siklus dengan jam monotonik agar kebal
+
+126
+00:08:04,689 --> 00:08:06,472
+terhadap loncatan jam dinding.
+
+127
+00:08:07,572 --> 00:08:11,705
+Pada Subbab dua titik lima titik dua, basis data deret waktu menjadi syarat
+
+128
+00:08:11,745 --> 00:08:15,084
+mutlak karena statistik CUSUM bergantung pada urutan siklus.
+
+129
+00:08:15,244 --> 00:08:19,396
+Gambar sembilan di sebelah kiri memetakan enam jenis rekaman utama.
+
+130
+00:08:19,556 --> 00:08:24,566
+Empat rekaman berasal dari kolektor baseline: probe yang mencatat RTT, loss,
+
+131
+00:08:24,606 --> 00:08:26,732
+dan status buruk tiap enam detik
+
+132
+00:08:26,892 --> 00:08:30,300
+connection_stock untuk estimasi loop lambat
+
+133
+00:08:30,460 --> 00:08:33,436
+mangle untuk konfigurasi PCC
+
+134
+00:08:33,596 --> 00:08:37,556
+dan interface untuk delta byte guna menghitung bobot jalur.
+
+135
+00:08:37,716 --> 00:08:43,331
+Dua rekaman sisanya ditulis lapisan keputusan: statistik_cusum yang menyimpan
+
+136
+00:08:43,371 --> 00:08:48,987
+S↓, S↑, pola biner, serta LLR; dan decision_log yang merekam setiap transisi,
+
+137
+00:08:49,027 --> 00:08:52,332
+diff bucket, latensi tulis, dan mode operasi.
+
+138
+00:08:52,492 --> 00:08:57,930
+Fondasi ini telah menghimpun 19 sesi berdurasi sekitar 106 jam
+
+139
+00:08:57,970 --> 00:09:00,532
+efektif dengan 896.721 probe.
+
+140
+00:09:00,692 --> 00:09:05,119
+Uji replay berulang menghasilkan hash SHA yang 100 persen identik antar-run,
+
+141
+00:09:05,159 --> 00:09:08,804
+menjamin perbandingan kebijakan A hingga D bebas bias masukan.
+
+142
+00:09:09,904 --> 00:09:13,730
+Bagaimana probe mentah berubah menjadi status jalur pada Subbab dua
+
+143
+00:09:13,770 --> 00:09:15,040
+titik lima titik tiga?
+
+144
+00:09:15,200 --> 00:09:19,256
+Setiap enam detik, tiap WAN mem-ping dua target publik.
+
+145
+00:09:19,416 --> 00:09:23,422
+Suatu target dinilai buruk bila paket hilang atau RTT melampaui median
+
+146
+00:09:23,462 --> 00:09:27,122
+bergulir 900 detik ditambah 30 milidetik, membentuk pola dua bit
+
+147
+00:09:27,162 --> 00:09:28,896
+dari nol-nol hingga satu-satu.
+
+148
+00:09:29,056 --> 00:09:33,989
+Model campuran pada pola satu-satu membuat nilai LLR sangat ringan: seluruh
+
+149
+00:09:34,029 --> 00:09:36,880
+pola selain satu-satu bernilai minus 0,288,
+
+150
+00:09:37,040 --> 00:09:42,386
+sedangkan pola satu-satu pada jalur LEO melonjak sekitar plus 6,11—sekitar 21
+
+151
+00:09:42,426 --> 00:09:45,224
+kali lebih tajam dari satu siklus sehat.
+
+152
+00:09:45,384 --> 00:09:50,359
+Saat sehat, S↓ menjumlahkan LLR dengan lantai nol hingga menembus h↓; saat
+
+153
+00:09:50,399 --> 00:09:54,290
+dievakuasi, S↑ mengakumulasi minus LLR hingga menembus h↑,
+
+154
+00:09:54,330 --> 00:09:56,160
+lalu keduanya di-reset nol.
+
+155
+00:09:56,320 --> 00:10:00,548
+Jejak nyata 17 November di kiri bawah menunjukkan CUSUM asimetris menyaring
+
+156
+00:10:00,588 --> 00:10:03,376
+pemulihan semu yang memicu osilasi pada k-sampel.
+
+157
+00:10:03,536 --> 00:10:08,659
+Menariknya, karena divergensi Kullback-Leibler tidak simetris, tunda pemulihan
+
+158
+00:10:08,699 --> 00:10:13,822
+bawaan otomatis lebih lama 2,7 kali pada Starlink A, 2,8 kali pada Starlink B,
+
+159
+00:10:13,862 --> 00:10:15,848
+dan 6,6 kali pada Fiber Optik.
+
+160
+00:10:16,948 --> 00:10:21,868
+Slide kesebelas merangkum inti K1 hingga K3 lewat tiga pertanyaan kunci.
+
+161
+00:10:22,028 --> 00:10:25,436
+Pertama, mengapa ambang harus asimetris?
+
+162
+00:10:25,596 --> 00:10:29,543
+Karena salah evakuasi hanya menahan kapasitas sesaat, sedangkan pemulihan
+
+163
+00:10:29,583 --> 00:10:33,516
+prematur menambat koneksi baru di jalur rusak sepanjang umur koneksinya.
+
+164
+00:10:33,676 --> 00:10:38,236
+Komitmen per-koneksi menuntut syarat pemulihan lebih ketat daripada evakuasi.
+
+165
+00:10:38,396 --> 00:10:41,660
+Kedua, seberapa besar asimetrinya?
+
+166
+00:10:41,820 --> 00:10:46,310
+Hal ini diatur otomatis oleh headroom kapasitas: saat kapasitas longgar di jam
+
+167
+00:10:46,350 --> 00:10:50,532
+normal, menahan jalur murah sehingga asimetri besar agar pemulihan pasti
+
+168
+00:10:50,692 --> 00:10:54,870
+saat kapasitas sempit di jam sibuk, menahan jalur mahal sehingga asimetri
+
+169
+00:10:54,910 --> 00:10:56,932
+mengecil otomatis setiap dua menit.
+
+170
+00:10:57,092 --> 00:11:00,452
+Ketiga, bagaimana eksekusinya di router?
+
+171
+00:11:00,612 --> 00:11:05,166
+Pada contoh tiga bucket PCC satu banding satu banding satu di bagian bawah,
+
+172
+00:11:05,206 --> 00:11:09,454
+saat Starlink A dievakuasi, hanya satu bucket—yaitu tiga-per-satu—yang
+
+173
+00:11:09,494 --> 00:11:13,476
+dipindah ke Fiber Optik, bukan ke Starlink B karena berbagi SRLG.
+
+174
+00:11:13,636 --> 00:11:17,236
+Bucket lain tidak berubah dan koneksi aktif tetap utuh.
+
+175
+00:11:18,336 --> 00:11:22,396
+Slide kedua belas menyajikan landasan matematis Subbab dua titik lima titik
+
+176
+00:11:22,436 --> 00:11:25,224
+empat dan metrik Subbab dua titik tujuh titik satu.
+
+177
+00:11:25,384 --> 00:11:29,714
+Ambang optimal diturunkan dengan meminimalkan biaya harapan per siklus antara
+
+178
+00:11:29,754 --> 00:11:31,456
+keputusan salah dan penundaan.
+
+179
+00:11:31,616 --> 00:11:36,205
+Karena ARL tumbuh eksponensial terhadap ambang sedangkan tunda tumbuh linear,
+
+180
+00:11:36,245 --> 00:11:40,895
+turunan orde-pertama memberi rumus h* mendekati logaritma natural dari C_salah
+
+181
+00:11:40,935 --> 00:11:43,640
+kali divergensi D dibagi nu, Δt, dan C_tunda.
+
+182
+00:11:43,800 --> 00:11:47,864
+Sesuai economic design of control charts, biaya di sini bersatuan
+
+183
+00:11:47,904 --> 00:11:50,808
+koneksi-detik dan kapasitas-detik, bukan uang.
+
+184
+00:11:50,968 --> 00:11:55,295
+Sifat logaritmiknya membuat rumus stabil alami: perubahan rasio sepuluh kali
+
+185
+00:11:55,335 --> 00:11:59,491
+hanya menggeser ambang sekitar 2,3 nat, sementara fungsi β(H) mengecilkan
+
+186
+00:11:59,531 --> 00:12:01,312
+asimetri saat headroom menipis.
+
+187
+00:12:01,472 --> 00:12:06,341
+Di bagian bawah, kinerja dievaluasi lewat tiga metrik frontier: paparan beban
+
+188
+00:12:06,381 --> 00:12:10,102
+ke jalur buruk E, kapasitas sehat tertahan U, dan frekuensi
+
+189
+00:12:10,142 --> 00:12:11,672
+rekonfigurasi per jam F.
+
+190
+00:12:11,832 --> 00:12:16,080
+Sistem yang unggul harus menekan E dan F pada tingkat U yang setara.
+
+191
+00:12:17,180 --> 00:12:22,388
+Sekarang kita melihat bukti lapangan dari 19 sesi pengamatan pada 13 November
+
+192
+00:12:22,428 --> 00:12:23,996
+hingga 3 Desember 2026.
+
+193
+00:12:24,156 --> 00:12:29,120
+Gambar empat menunjukkan perilaku jalur Starlink A selama 105,8 jam efektif di
+
+194
+00:12:29,160 --> 00:12:34,124
+bawah tiga aturan: k-sampel berturut dengan k sama dengan tiga, CUSUM simetris
+
+195
+00:12:34,164 --> 00:12:37,692
+ambang 12, dan CUSUM asimetris ambang 12 berbanding 48.
+
+196
+00:12:37,852 --> 00:12:41,596
+Hasilnya tampak tajam pada grafik batang di sisi kanan.
+
+197
+00:12:41,756 --> 00:12:46,885
+Aturan k-sampel berturut berubah status sebanyak 387 kali, atau 3,66 kali per
+
+198
+00:12:46,925 --> 00:12:51,020
+jam, terus bolak-balik saat gangguan satelit datang beruntun.
+
+199
+00:12:51,180 --> 00:12:56,820
+CUSUM simetris menurunkannya ke 79 kali atau turun 79,6 persen.
+
+200
+00:12:56,980 --> 00:13:02,412
+CUSUM asimetris menekannya lebih jauh menjadi hanya 60 kali dalam 105,8 jam,
+
+201
+00:13:02,452 --> 00:13:06,156
+setara 0,57 kali per jam—reduksi sebesar 84,5 persen
+
+202
+00:13:06,196 --> 00:13:08,212
+dibanding k-sampel berturut,
+
+203
+00:13:08,372 --> 00:13:13,088
+sembari menjaga alarm palsu pada kondisi bersih tetap rendah di angka 0,34
+
+204
+00:13:13,128 --> 00:13:13,964
+kali per jam.
+
+205
+00:13:15,064 --> 00:13:21,121
+Seluruh pengamatan dilakukan serentak dengan 896.721 probe lintas tiga WAN
+
+206
+00:13:21,161 --> 00:13:25,528
+pada Lampiran dua Gambar 12, Gambar 13, dan Tabel 11.
+
+207
+00:13:25,688 --> 00:13:30,171
+Di kiri atas, Fiber Optik selama 106,0 jam jauh lebih bersih dengan alarm
+
+208
+00:13:30,211 --> 00:13:34,819
+palsu tepat 0,00 per jam, namun tetap memiliki gangguan independen sehingga
+
+209
+00:13:34,859 --> 00:13:39,320
+deteksi tetap diperlukan, dengan transisi turun dari 45 menjadi 36 kali.
+
+210
+00:13:39,480 --> 00:13:43,732
+Di kanan atas, Starlink B selama 106,0 jam menampilkan pita gangguan yang
+
+211
+00:13:43,772 --> 00:13:47,906
+sejajar waktunya dengan Starlink A—bukti visual langsung atas SRLG yang
+
+212
+00:13:47,946 --> 00:13:50,592
+membenarkan evakuasi Starlink ke Fiber Optik.
+
+213
+00:13:50,752 --> 00:13:55,740
+Transisi Starlink B turun dari 320 kali pada k-sampel menjadi 60 pada CUSUM
+
+214
+00:13:55,780 --> 00:14:00,633
+simetris, dan 50 kali atau 0,47 per jam pada CUSUM asimetris dengan alarm
+
+215
+00:14:00,673 --> 00:14:02,416
+palsu bersih 0,33 per jam.
+
+216
+00:14:02,576 --> 00:14:07,886
+Perbedaan tajam rasio tunda bawaan—6,6 kali pada Fiber Optik versus 2,7 hingga
+
+217
+00:14:07,926 --> 00:14:12,728
+2,8 kali pada Starlink—menegaskan kalibrasi wajib dilakukan per jalur.
+
+218
+00:14:13,828 --> 00:14:18,672
+Slide kelima belas menyarikan tujuh temuan empiris dari 20 berkas baseline
+
+219
+00:14:18,712 --> 00:14:20,428
+berkapasitas 550 megabita.
+
+220
+00:14:20,588 --> 00:14:24,907
+Pertama, paparan 6,62 persen pada PCC statis membuktikan
+
+221
+00:14:24,947 --> 00:14:26,660
+masalah empiris nyata.
+
+222
+00:14:26,820 --> 00:14:30,220
+Kedua, kontras asimetri empat kali melawan delapan kali
+
+223
+00:14:30,260 --> 00:14:32,700
+membuktikan perlunya adaptasi headroom.
+
+224
+00:14:32,860 --> 00:14:39,316
+Ketiga, korelasi 0,57 hingga 0,78 antar-Starlink mengonfirmasi SRLG.
+
+225
+00:14:39,476 --> 00:14:45,194
+Keempat, autokorelasi ACF lag 15 detik tinggi antara 0,72 hingga 0,96 akibat
+
+226
+00:14:45,234 --> 00:14:48,644
+rekonfigurasi satelit Starlink tiap 15 detik.
+
+227
+00:14:48,804 --> 00:14:52,929
+Kelima, banyak gangguan berdurasi beberapa detik sehingga akumulasi bukti
+
+228
+00:14:52,969 --> 00:14:54,852
+lebih unggul dari hitungan tetap.
+
+229
+00:14:55,012 --> 00:14:59,986
+Keenam, kontras jitter Fiber Optik 0,3 milidetik melawan Starlink 6 milidetik
+
+230
+00:15:00,026 --> 00:15:02,044
+mewajibkan kalibrasi per jalur.
+
+231
+00:15:02,204 --> 00:15:06,740
+Ketujuh, hash SHA identik memastikan replay deterministik.
+
+232
+00:15:06,900 --> 00:15:11,886
+Di kanan atas, parameter desain awal sudah siap dengan gerbang mode bayangan
+
+233
+00:15:11,926 --> 00:15:12,852
+stabil 24 jam.
+
+234
+00:15:13,012 --> 00:15:17,924
+Di kanan bawah, empat item terbuka dicatat jujur sebelum produksi: konfirmasi
+
+235
+00:15:17,964 --> 00:15:21,436
+pemetaan fisik antarmuka, penambahan log cuaca manual,
+
+236
+00:15:21,596 --> 00:15:26,637
+aktivasi pembacaan conntrack minimal 120 detik untuk headroom hidup, serta uji
+
+237
+00:15:26,677 --> 00:15:29,348
+autokorelasi residual terhadap klaim ARL.
+
+238
+00:15:30,448 --> 00:15:34,951
+Untuk membuktikan rancangan secara aman bagi pelanggan, Bab dua merumuskan dua
+
+239
+00:15:34,991 --> 00:15:38,776
+hipotesis dan tiga jenjang validasi dalam jadwal NDLC tiga bulan.
+
+240
+00:15:38,936 --> 00:15:43,289
+Hipotesis H1 menguji inti kebaruan: ambang adaptif menurunkan paparan E dan
+
+241
+00:15:43,329 --> 00:15:47,840
+frekuensi F dibanding k-sampel dan CUSUM simetris pada tingkat U yang setara,
+
+242
+00:15:48,000 --> 00:15:53,424
+dilengkapi uji ablasi rasio tetap dua kali, empat kali, dan delapan kali.
+
+243
+00:15:53,584 --> 00:15:58,791
+Hipotesis H2 menguji manfaat klien: sistem usulan menurunkan E dan memperbaiki
+
+244
+00:15:58,831 --> 00:16:02,464
+delay, jitter, serta packet loss dibanding PCC statis.
+
+245
+00:16:02,624 --> 00:16:07,411
+Pengujian statistik memakai Shapiro-Wilk, uji-t berpasangan atau Wilcoxon,
+
+246
+00:16:07,451 --> 00:16:12,344
+serta Mann-Whitney U pada taraf alfa 0,05 dan selang kepercayaan 95 persen.
+
+247
+00:16:12,504 --> 00:16:17,472
+Validasi berjalan bertahap: pertama replay offline atas rekaman identik
+
+248
+00:16:17,632 --> 00:16:22,618
+kedua mode bayangan read-only plus uji injeksi tc/netem di jam sepi pada PCC
+
+249
+00:16:22,658 --> 00:16:23,848
+dan Linux nftables
+
+250
+00:16:24,008 --> 00:16:28,333
+dan ketiga produksi aktif dengan saklar rollback seketika serta stratifikasi
+
+251
+00:16:28,373 --> 00:16:32,624
+cuaca dan headroom, tersusun rapi dalam enam tahap NDLC selama tiga bulan.
+
+252
+00:16:33,724 --> 00:16:37,053
+Slide ketujuh belas memetakan enam pertanyaan paling kritis
+
+253
+00:16:37,093 --> 00:16:39,148
+penguji beserta garis pertahanannya.
+
+254
+00:16:39,308 --> 00:16:42,620
+Pertama, apakah ini cuma integrasi?
+
+255
+00:16:42,780 --> 00:16:48,209
+Betul, ini gap integrasi; yang diklaim adalah titik sambungnya yang diturunkan
+
+256
+00:16:48,249 --> 00:16:52,697
+lewat h*, diukur lewat E, U, F, dan direplikasi pada Subbab satu
+
+257
+00:16:52,737 --> 00:16:54,420
+titik dua titik sepuluh.
+
+258
+00:16:54,580 --> 00:16:58,396
+Kedua, apakah q0 diperbarui di loop lambat?
+
+259
+00:16:58,556 --> 00:17:03,003
+Tidak—q0 hanya lewat kalibrasi berlabel terpisah agar detektor tidak kebal
+
+260
+00:17:03,043 --> 00:17:06,500
+gangguan kronis, sesuai Subbab dua titik lima titik enam.
+
+261
+00:17:06,660 --> 00:17:10,860
+Ketiga, bukankah ini cuma memindahkan kerugian dari E ke U?
+
+262
+00:17:11,020 --> 00:17:16,045
+Justru itu alasan faktor β(H) mengecilkan asimetri saat headroom sempit, dan
+
+263
+00:17:16,085 --> 00:17:17,884
+H1 menguji E pada U setara.
+
+264
+00:17:18,044 --> 00:17:21,308
+Keempat, apakah ambang mengejar noise?
+
+265
+00:17:21,468 --> 00:17:26,360
+Dicegah pemisahan dua loop: deteksi enam detik memakai CUSUM bermemori, ambang
+
+266
+00:17:26,400 --> 00:17:28,044
+diperbarui tiap dua menit.
+
+267
+00:17:28,204 --> 00:17:32,587
+Kelima, soal satu situs: kami tidak mengklaim generalisasi lintas kota,
+
+268
+00:17:32,627 --> 00:17:36,988
+melainkan mekanisme dan kelayakan diperkuat pembanding Linux nftables.
+
+269
+00:17:37,148 --> 00:17:41,548
+Keenam, jika semua jalur buruk serentak, aturan tiga peta aksi secara sadar
+
+270
+00:17:41,588 --> 00:17:45,140
+mempertahankan rasio nominal satu banding satu banding satu.
+
+271
+00:17:46,240 --> 00:17:49,284
+Sebagai penutup, inilah satu kalimat klaim utama yang dapat
+
+272
+00:17:49,324 --> 00:17:53,048
+dipertanggungjawabkan dari proposal ini: Penelitian ini menurunkan besar
+
+273
+00:17:53,088 --> 00:17:56,446
+asimetri ambang histeresis dari konsekuensi keputusan per-koneksi
+
+274
+00:17:56,486 --> 00:17:57,688
+dan headroom kapasitas,
+
+275
+00:17:57,848 --> 00:18:02,036
+lalu menerjemahkannya ke rasio hash sadar-SRLG dengan perubahan pemetaan
+
+276
+00:18:02,076 --> 00:18:05,600
+minimal, bukan mengklaim CUSUM atau PCC sebagai temuan baru.
+
+277
+00:18:05,760 --> 00:18:10,075
+Ringkasnya: secara konsep, komitmen per-koneksi menjawab mengapa ambang
+
+278
+00:18:10,115 --> 00:18:12,936
+asimetris dan headroom menjawab seberapa besar
+
+279
+00:18:13,096 --> 00:18:19,578
+secara bukti awal, 106 jam pengamatan dengan 896.721 probe lintas tiga jalur
+
+280
+00:18:19,618 --> 00:18:24,424
+membuktikan SRLG dan reduksi transisi hingga 84,5 persen
+
+281
+00:18:24,584 --> 00:18:29,029
+dan secara kejujuran batas, studi dilakukan pada satu situs tanpa migrasi sesi
+
+282
+00:18:29,069 --> 00:18:33,152
+aktif dengan uji ablasi serta pembanding nftables pada tahap pengujian.
+
+283
+00:18:33,312 --> 00:18:37,439
+Terima kasih atas perhatian Bapak dan Ibu sekalian; saya sangat mengharapkan
+
+284
+00:18:37,479 --> 00:18:40,440
+masukan dan arahan untuk penyempurnaan penelitian ini.
+
+285
+00:18:40,600 --> 00:18:43,912
+Wassalamu'alaikum warahmatullahi wabarakatuh.
+

@@ -1,0 +1,1595 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+4%",
+  "total_audio_seconds": 1104.312,
+  "total_words": 2440,
+  "slides": [
+    {
+      "slide": 1,
+      "title": "Sampul & Gagasan Inti Tesis",
+      "duration": 58.12,
+      "word_count": 118,
+      "sentences": 8,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.264,
+          "text": "Assalamu'alaikum warahmatullahi wabarakatuh."
+        },
+        {
+          "start": 3.424,
+          "end": 7.882,
+          "text": "Yang terhormat Bapak dan Ibu penguji serta pembimbing saya, Bapak Doktor"
+        },
+        {
+          "start": 7.882,
+          "end": 9.616,
+          "text": "Insinyur Ady Wahyudi Paundu."
+        },
+        {
+          "start": 9.776,
+          "end": 13.02,
+          "text": "Saya Kasmil Papalia, mahasiswa Magister Teknik"
+        },
+        {
+          "start": 13.02,
+          "end": 15.488,
+          "text": "Informatika Universitas Hasanuddin,"
+        },
+        {
+          "start": 15.648,
+          "end": 19.8,
+          "text": "akan memaparkan proposal tesis berjudul: Pengembangan Histeresis Asimetris"
+        },
+        {
+          "start": 19.8,
+          "end": 23.39,
+          "text": "Sekuensial untuk Penyesuaian Rasio Dinamis Multi-WAN Fiber Optik"
+        },
+        {
+          "start": 23.39,
+          "end": 24.288,
+          "text": "dan Satelit LEO."
+        },
+        {
+          "start": 24.448,
+          "end": 28.341,
+          "text": "Inti gagasan penelitian ini bukan sekadar mendeteksi gangguan, melainkan"
+        },
+        {
+          "start": 28.341,
+          "end": 32.233,
+          "text": "menurunkan besar asimetri ambang evakuasi dan pemulihan dari konsekuensi"
+        },
+        {
+          "start": 32.233,
+          "end": 34.72,
+          "text": "komitmen per-koneksi serta headroom kapasitas,"
+        },
+        {
+          "start": 34.88,
+          "end": 39.082,
+          "text": "lalu menerjemahkannya ke rasio hash sadar risiko bersama dengan perubahan"
+        },
+        {
+          "start": 39.082,
+          "end": 42.248,
+          "text": "pemetaan minimal, menggunakan studi kasus PCC MikroTik."
+        },
+        {
+          "start": 42.408,
+          "end": 47.271,
+          "text": "Paparan ini mencakup masalah lapangan, tinjauan pustaka dan letak kontribusi,"
+        },
+        {
+          "start": 47.271,
+          "end": 49.608,
+          "text": "arsitektur dua loop serta skema data,"
+        },
+        {
+          "start": 49.768,
+          "end": 54.779,
+          "text": "mekanisme CUSUM dan ambang adaptif, bukti 106 jam pengamatan, rencana"
+        },
+        {
+          "start": 54.779,
+          "end": 58.12,
+          "text": "pengujian NDLC, hingga antisipasi tanya jawab."
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "title": "Masalah Nyata di Lapangan (RT/RW Net Desa Waeura)",
+      "duration": 79.0,
+      "word_count": 183,
+      "sentences": 11,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.882,
+          "text": "Kita mulai dari realitas lapangan pada Bab satu titik satu di jaringan"
+        },
+        {
+          "start": 3.882,
+          "end": 8.208,
+          "text": "produksi RT/RW Net Desa Waeura yang memakai satu Fiber Optik dan dua Starlink."
+        },
+        {
+          "start": 8.368,
+          "end": 11.2,
+          "text": "Tiga fakta empiris teramati jelas."
+        },
+        {
+          "start": 11.36,
+          "end": 16.707,
+          "text": "Pertama, beban puncak 174 megabit per detik melampaui kapasitas Fiber Optik 82"
+        },
+        {
+          "start": 16.707,
+          "end": 20.888,
+          "text": "megabit per detik, sehingga jalur satelit wajib selalu aktif."
+        },
+        {
+          "start": 21.048,
+          "end": 26.129,
+          "text": "Kedua, Starlink A dan B sering jatuh bersamaan dengan korelasi 0,57 hingga"
+        },
+        {
+          "start": 26.129,
+          "end": 30.936,
+          "text": "0,78 karena berbagi cuaca dan konstelasi, atau Shared Risk Link Group."
+        },
+        {
+          "start": 31.096,
+          "end": 36.279,
+          "text": "Ketiga, pada 17 hingga 18 November, 57 persen siklus buruk justru"
+        },
+        {
+          "start": 36.279,
+          "end": 38.272,
+          "text": "berasal dari Fiber Optik."
+        },
+        {
+          "start": 38.432,
+          "end": 42.922,
+          "text": "Masalah utamanya timbul dari sifat PCC dan NAT yang mengikat tiap koneksi baru"
+        },
+        {
+          "start": 42.922,
+          "end": 45.224,
+          "text": "pada jalur awalnya hingga sesi berakhir."
+        },
+        {
+          "start": 45.384,
+          "end": 49.232,
+          "text": "Jika pemulihan terlalu cepat, koneksi baru tertambat di jalur"
+        },
+        {
+          "start": 49.232,
+          "end": 50.304,
+          "text": "yang masih rusak."
+        },
+        {
+          "start": 50.464,
+          "end": 55.539,
+          "text": "Pada replay studi pendahuluan 13 November, PCC statis menanggung paparan 6,62"
+        },
+        {
+          "start": 55.539,
+          "end": 59.296,
+          "text": "persen dan k-sampel berturut memicu 55 perubahan per jam,"
+        },
+        {
+          "start": 59.456,
+          "end": 64.779,
+          "text": "sedangkan CUSUM asimetris empat kali menekan paparan ke 0,18 persen dengan 1,6"
+        },
+        {
+          "start": 64.779,
+          "end": 66.008,
+          "text": "perubahan per jam."
+        },
+        {
+          "start": 66.168,
+          "end": 70.449,
+          "text": "Namun pada sesi 25 November yang bergangguan singkat sekitar empat detik,"
+        },
+        {
+          "start": 70.449,
+          "end": 74.496,
+          "text": "asimetri tetap delapan kali justru menahan 21 persen kapasitas sehat."
+        },
+        {
+          "start": 74.656,
+          "end": 79.0,
+          "text": "Artinya, asimetri harus adaptif terhadap kondisi jaringan."
+        }
+      ]
+    },
+    {
+      "slide": 3,
+      "title": "Tinjauan Pustaka: Mengapa Pendekatan Saat Ini Belum Cukup",
+      "duration": 58.848,
+      "word_count": 131,
+      "sentences": 7,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.061,
+          "text": "Pada Subbab satu titik dua dan Tabel sepuluh, kita membandingkan empat"
+        },
+        {
+          "start": 4.061,
+          "end": 5.976,
+          "text": "kelompok pendekatan di literatur."
+        },
+        {
+          "start": 6.136,
+          "end": 11.023,
+          "text": "Pertama, PCC statis dan ECMP menjaga konsistensi sesi TCP dan ringan di"
+        },
+        {
+          "start": 11.023,
+          "end": 14.464,
+          "text": "router, namun buta terhadap degradasi waktu nyata."
+        },
+        {
+          "start": 14.624,
+          "end": 18.843,
+          "text": "Kedua, failover k-sampel berturut dan SD-WAN praktis sudah memakai probe aktif"
+        },
+        {
+          "start": 18.843,
+          "end": 23.063,
+          "text": "serta timer hold-down, tetapi memperlakukan setiap sampel gagal secara seragam"
+        },
+        {
+          "start": 23.063,
+          "end": 25.064,
+          "text": "dengan ambang heuristik dan simetris."
+        },
+        {
+          "start": 25.224,
+          "end": 29.596,
+          "text": "Ketiga, skoring sesaat seperti SAW dan TOPSIS tanpa memori memicu osilasi,"
+        },
+        {
+          "start": 29.596,
+          "end": 33.672,
+          "text": "sementara machine learning menuntut data berlabel besar dan kesulitan"
+        },
+        {
+          "start": 33.672,
+          "end": 35.976,
+          "text": "memprediksi gangguan cuaca satelit LEO."
+        },
+        {
+          "start": 36.136,
+          "end": 40.151,
+          "text": "Keempat, deteksi perubahan sekuensial CUSUM klasik dari Lorden serta"
+        },
+        {
+          "start": 40.151,
+          "end": 43.576,
+          "text": "histeresis handover satelit sudah matang secara matematis,"
+        },
+        {
+          "start": 43.736,
+          "end": 48.466,
+          "text": "namun ambangnya hanya diturunkan dari batas alarm palsu ARL, belum dari"
+        },
+        {
+          "start": 48.466,
+          "end": 52.064,
+          "text": "komitmen per-koneksi, headroom kapasitas, maupun SRLG."
+        },
+        {
+          "start": 52.224,
+          "end": 56.819,
+          "text": "Kesimpulannya: seluruh alat pembentuknya sudah matang secara terpisah, tetapi"
+        },
+        {
+          "start": 56.819,
+          "end": 58.848,
+          "text": "titik sambungnya belum dirumuskan."
+        }
+      ]
+    },
+    {
+      "slide": 4,
+      "title": "Peta Posisi Penelitian (Kuadran 2x2)",
+      "duration": 47.264,
+      "word_count": 108,
+      "sentences": 6,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.28,
+          "text": "Peta posisi kuadran dua kali dua ini memperlihatkan celah"
+        },
+        {
+          "start": 3.28,
+          "end": 4.776,
+          "text": "literatur secara langsung."
+        },
+        {
+          "start": 4.936,
+          "end": 9.099,
+          "text": "Sumbu mendatar menggambarkan granularitas keputusan, dari pemilihan jalur atau"
+        },
+        {
+          "start": 9.099,
+          "end": 13.048,
+          "text": "situs di kiri menuju rasio hash per-koneksi dengan remap minimal di kanan."
+        },
+        {
+          "start": 13.208,
+          "end": 17.321,
+          "text": "Sumbu tegak menggambarkan dasar penentuan ambang, dari heuristik atau ARL"
+        },
+        {
+          "start": 17.321,
+          "end": 21.322,
+          "text": "tetap di bawah menuju ambang adaptif berbasis konsekuensi keputusan dan"
+        },
+        {
+          "start": 21.322,
+          "end": 22.28,
+          "text": "headroom di atas."
+        },
+        {
+          "start": 22.44,
+          "end": 28.604,
+          "text": "Seluruh penelitian terdahulu—baik PCC praktis, SD-WAN, SRLG, maupun handover"
+        },
+        {
+          "start": 28.604,
+          "end": 31.848,
+          "text": "LEO—berkumpul di kuadran kiri dan bawah."
+        },
+        {
+          "start": 32.008,
+          "end": 36.856,
+          "text": "Kuadran kanan atas masih kosong, dan di sanalah penelitian ini ditempatkan."
+        },
+        {
+          "start": 37.016,
+          "end": 41.084,
+          "text": "Ini adalah gap integrasi yang terukur: kita tidak mengklaim menciptakan CUSUM"
+        },
+        {
+          "start": 41.084,
+          "end": 44.728,
+          "text": "atau hashing baru, melainkan menyatukan keduanya melalui satu patokan"
+        },
+        {
+          "start": 44.728,
+          "end": 47.264,
+          "text": "operasional yang dapat diuji secara kuantitatif."
+        }
+      ]
+    },
+    {
+      "slide": 5,
+      "title": "Letak Kontribusi & Batas Klaim (Inti Tesis)",
+      "duration": 57.0,
+      "word_count": 126,
+      "sentences": 7,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.78,
+          "text": "Slide kelima ini memisahkan secara tegas antara komponen adopsi"
+        },
+        {
+          "start": 3.78,
+          "end": 5.4,
+          "text": "dan letak kontribusi utama."
+        },
+        {
+          "start": 5.56,
+          "end": 10.52,
+          "text": "Di sisi kiri adalah komponen adopsi yang bukan klaim kebaruan: CUSUM dua arah,"
+        },
+        {
+          "start": 10.52,
+          "end": 15.29,
+          "text": "histeresis ambang ganda, konsep SRLG, quantized hashing, kontroler dua loop"
+        },
+        {
+          "start": 15.29,
+          "end": 19.36,
+          "text": "sebagai desain pendukung, dan PCC MikroTik sebagai aktuator uji."
+        },
+        {
+          "start": 19.52,
+          "end": 23.071,
+          "text": "Letak kebaruan dipasang tepat pada titik sambung di kotak tengah"
+        },
+        {
+          "start": 23.071,
+          "end": 24.68,
+          "text": "melalui tiga kontribusi inti."
+        },
+        {
+          "start": 24.84,
+          "end": 29.784,
+          "text": "K1 merumuskan model komitmen per-koneksi sebagai dasar konsekuensi keputusan."
+        },
+        {
+          "start": 29.944,
+          "end": 34.592,
+          "text": "K2, klaim terkuat tesis ini, menurunkan besar asimetri ambang secara dinamis"
+        },
+        {
+          "start": 34.592,
+          "end": 38.322,
+          "text": "dari konsekuensi komitmen per-koneksi dan headroom kapasitas,"
+        },
+        {
+          "start": 38.322,
+          "end": 40.096,
+          "text": "bukan sebagai konstanta kaku."
+        },
+        {
+          "start": 40.256,
+          "end": 44.538,
+          "text": "K3 mengikat peta aksi sadar-SRLG dengan kuantisasi hash minimal-remap agar"
+        },
+        {
+          "start": 44.538,
+          "end": 47.432,
+          "text": "beban Starlink terganggu dialihkan ke Fiber Optik."
+        },
+        {
+          "start": 47.592,
+          "end": 53.358,
+          "text": "Di sisi kanan, K4 membuktikan klaim lewat hipotesis H1, H2, uji ablasi tetap"
+        },
+        {
+          "start": 53.358,
+          "end": 57.0,
+          "text": "versus adaptif, serta pembanding Linux nftables."
+        }
+      ]
+    },
+    {
+      "slide": 6,
+      "title": "Rumusan Masalah, Tujuan Khusus (T1–T4), & Batasan",
+      "duration": 60.264,
+      "word_count": 134,
+      "sentences": 7,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.876,
+          "text": "Rumusan masalah pada Subbab satu titik tiga menanyakan bagaimana merumuskan"
+        },
+        {
+          "start": 3.876,
+          "end": 7.597,
+          "text": "keputusan pembagian beban per-koneksi multi-WAN satu Fiber Optik dan dua"
+        },
+        {
+          "start": 7.597,
+          "end": 10.44,
+          "text": "Starlink agar adaptif terhadap degradasi dan pemulihan,"
+        },
+        {
+          "start": 10.6,
+          "end": 15.477,
+          "text": "memakai histeresis asimetris sekuensial dengan ambang adaptif berbasis kondisi"
+        },
+        {
+          "start": 15.477,
+          "end": 18.978,
+          "text": "operasional, sadar SRLG dan headroom, serta meminimalkan"
+        },
+        {
+          "start": 18.978,
+          "end": 20.416,
+          "text": "perubahan pemetaan PCC."
+        },
+        {
+          "start": 20.576,
+          "end": 25.891,
+          "text": "Empat tujuan khusus pada Subbab satu titik lima memetakan satu-ke-satu ke K1"
+        },
+        {
+          "start": 25.891,
+          "end": 30.296,
+          "text": "hingga K4: T1 merumuskan model netral-vendor dan metrik E, U, F"
+        },
+        {
+          "start": 30.456,
+          "end": 34.824,
+          "text": "T2 merancang CUSUM dua arah dan ambang adaptif berbasis headroom"
+        },
+        {
+          "start": 34.984,
+          "end": 40.312,
+          "text": "T3 merancang peta aksi SRLG minimal-remap pada RouterOS dan Linux nftables"
+        },
+        {
+          "start": 40.472,
+          "end": 44.75,
+          "text": "serta T4 mengevaluasinya secara berjenjang lewat replay, mode"
+        },
+        {
+          "start": 44.75,
+          "end": 46.784,
+          "text": "bayangan, dan produksi aktif."
+        },
+        {
+          "start": 46.944,
+          "end": 51.485,
+          "text": "Pada Subbab satu titik tujuh, empat batasan diakui jujur: satu lokasi RT/RW"
+        },
+        {
+          "start": 51.485,
+          "end": 55.965,
+          "text": "Net, pengamatan dua target ping tanpa telemetri Starlink, penurunan ambang"
+        },
+        {
+          "start": 55.965,
+          "end": 60.264,
+          "text": "orde-pertama, dan hanya mengatur koneksi baru tanpa migrasi sesi aktif."
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "title": "Konsep Kerja Sistem & Arsitektur Dua Skala Waktu",
+      "duration": 60.144,
+      "word_count": 134,
+      "sentences": 7,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 5.032,
+          "text": "Pada Bab dua titik lima, sistem memisahkan data plane router dan kontroler"
+        },
+        {
+          "start": 5.032,
+          "end": 6.528,
+          "text": "eksternal via API-SSL."
+        },
+        {
+          "start": 6.688,
+          "end": 12.493,
+          "text": "Router MikroTik RB1100AHx4 fokus meneruskan paket, menjalankan ping per WAN,"
+        },
+        {
+          "start": 12.493,
+          "end": 16.312,
+          "text": "mencatat stok koneksi, dan membagi trafik via PCC."
+        },
+        {
+          "start": 16.472,
+          "end": 20.84,
+          "text": "Seluruh otak keputusan berjalan di server kontroler dengan dua skala waktu."
+        },
+        {
+          "start": 21.0,
+          "end": 25.124,
+          "text": "Loop cepat berjalan setiap enam detik; bebannya sangat ringan karena hanya"
+        },
+        {
+          "start": 25.124,
+          "end": 29.416,
+          "text": "menjumlah dan membandingkan statistik CUSUM, menentukan status, lalu mengubah"
+        },
+        {
+          "start": 29.416,
+          "end": 31.032,
+          "text": "bucket jika terjadi transisi."
+        },
+        {
+          "start": 31.192,
+          "end": 35.685,
+          "text": "Loop lambat berjalan setiap dua menit untuk menaksir laju dan umur koneksi,"
+        },
+        {
+          "start": 35.685,
+          "end": 38.92,
+          "text": "menghitung headroom, serta memperbarui ambang adaptif."
+        },
+        {
+          "start": 39.08,
+          "end": 43.335,
+          "text": "Perlu ditegaskan: parameter normal q0 tidak diperbarui di loop lambat,"
+        },
+        {
+          "start": 43.335,
+          "end": 46.496,
+          "text": "melainkan hanya melalui kalibrasi berlabel terpisah."
+        },
+        {
+          "start": 46.656,
+          "end": 51.029,
+          "text": "Enam langkah kerja berurutan dari mengukur dua target, menimbang bukti,"
+        },
+        {
+          "start": 51.029,
+          "end": 55.463,
+          "text": "akumulasi CUSUM, uji ambang, pemetaan SRLG, hingga remap minimal, dengan"
+        },
+        {
+          "start": 55.463,
+          "end": 60.144,
+          "text": "seluruh deret waktu tersimpan di JSONL untuk audit dan replay deterministik."
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "title": "Detail Arsitektur 5 Lapisan & 10 Invarian Keamanan",
+      "duration": 57.232,
+      "word_count": 125,
+      "sentences": 8,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.361,
+          "text": "Membedah lebih dalam diagram container C4 level dua di sisi kiri, server"
+        },
+        {
+          "start": 4.361,
+          "end": 8.904,
+          "text": "kontroler terdiri atas 14 komponen modular dalam lima lapisan L1 hingga L5."
+        },
+        {
+          "start": 9.064,
+          "end": 13.643,
+          "text": "Disiplin utamanya: hanya lapisan empat, yaitu Actuator Adapter setelah lolos"
+        },
+        {
+          "start": 13.643,
+          "end": 17.8,
+          "text": "validasi Safety Supervisor, yang memegang kredensial tulis ke router."
+        },
+        {
+          "start": 17.96,
+          "end": 23.288,
+          "text": "Lapisan sensing, keputusan, dan observabilitas bersifat read-only."
+        },
+        {
+          "start": 23.448,
+          "end": 27.472,
+          "text": "Untuk melindungi pelanggan produksi, lima invarian keamanan wajib"
+        },
+        {
+          "start": 27.472,
+          "end": 28.896,
+          "text": "dikunci di kanan bawah."
+        },
+        {
+          "start": 29.056,
+          "end": 33.601,
+          "text": "Pertama, data plane mandiri penuh: bila kontroler mati, router tetap"
+        },
+        {
+          "start": 33.601,
+          "end": 36.208,
+          "text": "meneruskan trafik dengan peta terakhir."
+        },
+        {
+          "start": 36.368,
+          "end": 41.178,
+          "text": "Kedua, satu penulis tunggal dan tidak ada penulisan tanpa transisi, disertai"
+        },
+        {
+          "start": 41.178,
+          "end": 43.52,
+          "text": "verifikasi baca-balik atau read-back."
+        },
+        {
+          "start": 43.68,
+          "end": 48.282,
+          "text": "Ketiga, fail-safe otomatis ke rasio nominal satu banding satu banding satu"
+        },
+        {
+          "start": 48.282,
+          "end": 50.832,
+          "text": "jika state korup atau API gagal berulang."
+        },
+        {
+          "start": 50.992,
+          "end": 55.449,
+          "text": "Keempat, urutan CUSUM memakai indeks siklus dengan jam monotonik agar kebal"
+        },
+        {
+          "start": 55.449,
+          "end": 57.232,
+          "text": "terhadap loncatan jam dinding."
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "title": "Skema Data, Kolektor Baseline, & Replay Deterministik",
+      "duration": 61.232,
+      "word_count": 128,
+      "sentences": 9,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.173,
+          "text": "Pada Subbab dua titik lima titik dua, basis data deret waktu menjadi syarat"
+        },
+        {
+          "start": 4.173,
+          "end": 7.512,
+          "text": "mutlak karena statistik CUSUM bergantung pada urutan siklus."
+        },
+        {
+          "start": 7.672,
+          "end": 11.824,
+          "text": "Gambar sembilan di sebelah kiri memetakan enam jenis rekaman utama."
+        },
+        {
+          "start": 11.984,
+          "end": 17.034,
+          "text": "Empat rekaman berasal dari kolektor baseline: probe yang mencatat RTT, loss,"
+        },
+        {
+          "start": 17.034,
+          "end": 19.16,
+          "text": "dan status buruk tiap enam detik"
+        },
+        {
+          "start": 19.32,
+          "end": 22.728,
+          "text": "connection_stock untuk estimasi loop lambat"
+        },
+        {
+          "start": 22.888,
+          "end": 25.864,
+          "text": "mangle untuk konfigurasi PCC"
+        },
+        {
+          "start": 26.024,
+          "end": 29.984,
+          "text": "dan interface untuk delta byte guna menghitung bobot jalur."
+        },
+        {
+          "start": 30.144,
+          "end": 35.799,
+          "text": "Dua rekaman sisanya ditulis lapisan keputusan: statistik_cusum yang menyimpan"
+        },
+        {
+          "start": 35.799,
+          "end": 41.455,
+          "text": "S↓, S↑, pola biner, serta LLR; dan decision_log yang merekam setiap transisi,"
+        },
+        {
+          "start": 41.455,
+          "end": 44.76,
+          "text": "diff bucket, latensi tulis, dan mode operasi."
+        },
+        {
+          "start": 44.92,
+          "end": 50.398,
+          "text": "Fondasi ini telah menghimpun 19 sesi berdurasi sekitar 106 jam"
+        },
+        {
+          "start": 50.398,
+          "end": 52.96,
+          "text": "efektif dengan 896.721 probe."
+        },
+        {
+          "start": 53.12,
+          "end": 57.587,
+          "text": "Uji replay berulang menghasilkan hash SHA yang 100 persen identik antar-run,"
+        },
+        {
+          "start": 57.587,
+          "end": 61.232,
+          "text": "menjamin perbandingan kebijakan A hingga D bebas bias masukan."
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "title": "Mekanisme CUSUM Dua Arah, LLR Biner, & Asimetri Informasi Bawaan",
+      "duration": 65.944,
+      "word_count": 153,
+      "sentences": 8,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.866,
+          "text": "Bagaimana probe mentah berubah menjadi status jalur pada Subbab dua"
+        },
+        {
+          "start": 3.866,
+          "end": 5.136,
+          "text": "titik lima titik tiga?"
+        },
+        {
+          "start": 5.296,
+          "end": 9.352,
+          "text": "Setiap enam detik, tiap WAN mem-ping dua target publik."
+        },
+        {
+          "start": 9.512,
+          "end": 13.558,
+          "text": "Suatu target dinilai buruk bila paket hilang atau RTT melampaui median"
+        },
+        {
+          "start": 13.558,
+          "end": 17.258,
+          "text": "bergulir 900 detik ditambah 30 milidetik, membentuk pola dua bit"
+        },
+        {
+          "start": 17.258,
+          "end": 18.992,
+          "text": "dari nol-nol hingga satu-satu."
+        },
+        {
+          "start": 19.152,
+          "end": 24.125,
+          "text": "Model campuran pada pola satu-satu membuat nilai LLR sangat ringan: seluruh"
+        },
+        {
+          "start": 24.125,
+          "end": 26.976,
+          "text": "pola selain satu-satu bernilai minus 0,288,"
+        },
+        {
+          "start": 27.136,
+          "end": 32.522,
+          "text": "sedangkan pola satu-satu pada jalur LEO melonjak sekitar plus 6,11—sekitar 21"
+        },
+        {
+          "start": 32.522,
+          "end": 35.32,
+          "text": "kali lebih tajam dari satu siklus sehat."
+        },
+        {
+          "start": 35.48,
+          "end": 40.495,
+          "text": "Saat sehat, S↓ menjumlahkan LLR dengan lantai nol hingga menembus h↓; saat"
+        },
+        {
+          "start": 40.495,
+          "end": 44.426,
+          "text": "dievakuasi, S↑ mengakumulasi minus LLR hingga menembus h↑,"
+        },
+        {
+          "start": 44.426,
+          "end": 46.256,
+          "text": "lalu keduanya di-reset nol."
+        },
+        {
+          "start": 46.416,
+          "end": 50.684,
+          "text": "Jejak nyata 17 November di kiri bawah menunjukkan CUSUM asimetris menyaring"
+        },
+        {
+          "start": 50.684,
+          "end": 53.472,
+          "text": "pemulihan semu yang memicu osilasi pada k-sampel."
+        },
+        {
+          "start": 53.632,
+          "end": 58.795,
+          "text": "Menariknya, karena divergensi Kullback-Leibler tidak simetris, tunda pemulihan"
+        },
+        {
+          "start": 58.795,
+          "end": 63.958,
+          "text": "bawaan otomatis lebih lama 2,7 kali pada Starlink A, 2,8 kali pada Starlink B,"
+        },
+        {
+          "start": 63.958,
+          "end": 65.944,
+          "text": "dan 6,6 kali pada Fiber Optik."
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "title": "Konsep Inti: Mengapa Asimetris, Kapan Adaptif, & Peta Aksi SRLG Minimal-Remap",
+      "duration": 60.288,
+      "word_count": 132,
+      "sentences": 10,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.92,
+          "text": "Slide kesebelas merangkum inti K1 hingga K3 lewat tiga pertanyaan kunci."
+        },
+        {
+          "start": 5.08,
+          "end": 8.488,
+          "text": "Pertama, mengapa ambang harus asimetris?"
+        },
+        {
+          "start": 8.648,
+          "end": 12.635,
+          "text": "Karena salah evakuasi hanya menahan kapasitas sesaat, sedangkan pemulihan"
+        },
+        {
+          "start": 12.635,
+          "end": 16.568,
+          "text": "prematur menambat koneksi baru di jalur rusak sepanjang umur koneksinya."
+        },
+        {
+          "start": 16.728,
+          "end": 21.288,
+          "text": "Komitmen per-koneksi menuntut syarat pemulihan lebih ketat daripada evakuasi."
+        },
+        {
+          "start": 21.448,
+          "end": 24.712,
+          "text": "Kedua, seberapa besar asimetrinya?"
+        },
+        {
+          "start": 24.872,
+          "end": 29.402,
+          "text": "Hal ini diatur otomatis oleh headroom kapasitas: saat kapasitas longgar di jam"
+        },
+        {
+          "start": 29.402,
+          "end": 33.584,
+          "text": "normal, menahan jalur murah sehingga asimetri besar agar pemulihan pasti"
+        },
+        {
+          "start": 33.744,
+          "end": 37.962,
+          "text": "saat kapasitas sempit di jam sibuk, menahan jalur mahal sehingga asimetri"
+        },
+        {
+          "start": 37.962,
+          "end": 39.984,
+          "text": "mengecil otomatis setiap dua menit."
+        },
+        {
+          "start": 40.144,
+          "end": 43.504,
+          "text": "Ketiga, bagaimana eksekusinya di router?"
+        },
+        {
+          "start": 43.664,
+          "end": 48.258,
+          "text": "Pada contoh tiga bucket PCC satu banding satu banding satu di bagian bawah,"
+        },
+        {
+          "start": 48.258,
+          "end": 52.546,
+          "text": "saat Starlink A dievakuasi, hanya satu bucket—yaitu tiga-per-satu—yang"
+        },
+        {
+          "start": 52.546,
+          "end": 56.528,
+          "text": "dipindah ke Fiber Optik, bukan ke Starlink B karena berbagi SRLG."
+        },
+        {
+          "start": 56.688,
+          "end": 60.288,
+          "text": "Bucket lain tidak berubah dan koneksi aktif tetap utuh."
+        }
+      ]
+    },
+    {
+      "slide": 12,
+      "title": "Formulasi Ambang Adaptif & Metrik Frontier (E, U, F)",
+      "duration": 57.744,
+      "word_count": 139,
+      "sentences": 7,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.1,
+          "text": "Slide kedua belas menyajikan landasan matematis Subbab dua titik lima titik"
+        },
+        {
+          "start": 4.1,
+          "end": 6.888,
+          "text": "empat dan metrik Subbab dua titik tujuh titik satu."
+        },
+        {
+          "start": 7.048,
+          "end": 11.418,
+          "text": "Ambang optimal diturunkan dengan meminimalkan biaya harapan per siklus antara"
+        },
+        {
+          "start": 11.418,
+          "end": 13.12,
+          "text": "keputusan salah dan penundaan."
+        },
+        {
+          "start": 13.28,
+          "end": 17.909,
+          "text": "Karena ARL tumbuh eksponensial terhadap ambang sedangkan tunda tumbuh linear,"
+        },
+        {
+          "start": 17.909,
+          "end": 22.599,
+          "text": "turunan orde-pertama memberi rumus h* mendekati logaritma natural dari C_salah"
+        },
+        {
+          "start": 22.599,
+          "end": 25.304,
+          "text": "kali divergensi D dibagi nu, Δt, dan C_tunda."
+        },
+        {
+          "start": 25.464,
+          "end": 29.568,
+          "text": "Sesuai economic design of control charts, biaya di sini bersatuan"
+        },
+        {
+          "start": 29.568,
+          "end": 32.472,
+          "text": "koneksi-detik dan kapasitas-detik, bukan uang."
+        },
+        {
+          "start": 32.632,
+          "end": 36.999,
+          "text": "Sifat logaritmiknya membuat rumus stabil alami: perubahan rasio sepuluh kali"
+        },
+        {
+          "start": 36.999,
+          "end": 41.195,
+          "text": "hanya menggeser ambang sekitar 2,3 nat, sementara fungsi β(H) mengecilkan"
+        },
+        {
+          "start": 41.195,
+          "end": 42.976,
+          "text": "asimetri saat headroom menipis."
+        },
+        {
+          "start": 43.136,
+          "end": 48.045,
+          "text": "Di bagian bawah, kinerja dievaluasi lewat tiga metrik frontier: paparan beban"
+        },
+        {
+          "start": 48.045,
+          "end": 51.806,
+          "text": "ke jalur buruk E, kapasitas sehat tertahan U, dan frekuensi"
+        },
+        {
+          "start": 51.806,
+          "end": 53.336,
+          "text": "rekonfigurasi per jam F."
+        },
+        {
+          "start": 53.496,
+          "end": 57.744,
+          "text": "Sistem yang unggul harus menekan E dan F pada tingkat U yang setara."
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "title": "Bukti Pengamatan Nyata 106 Jam: Starlink A (Gambar 4)",
+      "duration": 56.784,
+      "word_count": 126,
+      "sentences": 7,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 5.248,
+          "text": "Sekarang kita melihat bukti lapangan dari 19 sesi pengamatan pada 13 November"
+        },
+        {
+          "start": 5.248,
+          "end": 6.816,
+          "text": "hingga 3 Desember 2026."
+        },
+        {
+          "start": 6.976,
+          "end": 11.98,
+          "text": "Gambar empat menunjukkan perilaku jalur Starlink A selama 105,8 jam efektif di"
+        },
+        {
+          "start": 11.98,
+          "end": 16.984,
+          "text": "bawah tiga aturan: k-sampel berturut dengan k sama dengan tiga, CUSUM simetris"
+        },
+        {
+          "start": 16.984,
+          "end": 20.512,
+          "text": "ambang 12, dan CUSUM asimetris ambang 12 berbanding 48."
+        },
+        {
+          "start": 20.672,
+          "end": 24.416,
+          "text": "Hasilnya tampak tajam pada grafik batang di sisi kanan."
+        },
+        {
+          "start": 24.576,
+          "end": 29.745,
+          "text": "Aturan k-sampel berturut berubah status sebanyak 387 kali, atau 3,66 kali per"
+        },
+        {
+          "start": 29.745,
+          "end": 33.84,
+          "text": "jam, terus bolak-balik saat gangguan satelit datang beruntun."
+        },
+        {
+          "start": 34.0,
+          "end": 39.64,
+          "text": "CUSUM simetris menurunkannya ke 79 kali atau turun 79,6 persen."
+        },
+        {
+          "start": 39.8,
+          "end": 45.272,
+          "text": "CUSUM asimetris menekannya lebih jauh menjadi hanya 60 kali dalam 105,8 jam,"
+        },
+        {
+          "start": 45.272,
+          "end": 49.016,
+          "text": "setara 0,57 kali per jam—reduksi sebesar 84,5 persen"
+        },
+        {
+          "start": 49.016,
+          "end": 51.032,
+          "text": "dibanding k-sampel berturut,"
+        },
+        {
+          "start": 51.192,
+          "end": 55.948,
+          "text": "sembari menjaga alarm palsu pada kondisi bersih tetap rendah di angka 0,34"
+        },
+        {
+          "start": 55.948,
+          "end": 56.784,
+          "text": "kali per jam."
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "title": "Bukti Pemantauan Serentak 3 Jalur: FO & Starlink B (896.721 Probe)",
+      "duration": 57.664,
+      "word_count": 135,
+      "sentences": 5,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 6.097,
+          "text": "Seluruh pengamatan dilakukan serentak dengan 896.721 probe lintas tiga WAN"
+        },
+        {
+          "start": 6.097,
+          "end": 10.464,
+          "text": "pada Lampiran dua Gambar 12, Gambar 13, dan Tabel 11."
+        },
+        {
+          "start": 10.624,
+          "end": 15.147,
+          "text": "Di kiri atas, Fiber Optik selama 106,0 jam jauh lebih bersih dengan alarm"
+        },
+        {
+          "start": 15.147,
+          "end": 19.795,
+          "text": "palsu tepat 0,00 per jam, namun tetap memiliki gangguan independen sehingga"
+        },
+        {
+          "start": 19.795,
+          "end": 24.256,
+          "text": "deteksi tetap diperlukan, dengan transisi turun dari 45 menjadi 36 kali."
+        },
+        {
+          "start": 24.416,
+          "end": 28.708,
+          "text": "Di kanan atas, Starlink B selama 106,0 jam menampilkan pita gangguan yang"
+        },
+        {
+          "start": 28.708,
+          "end": 32.882,
+          "text": "sejajar waktunya dengan Starlink A—bukti visual langsung atas SRLG yang"
+        },
+        {
+          "start": 32.882,
+          "end": 35.528,
+          "text": "membenarkan evakuasi Starlink ke Fiber Optik."
+        },
+        {
+          "start": 35.688,
+          "end": 40.716,
+          "text": "Transisi Starlink B turun dari 320 kali pada k-sampel menjadi 60 pada CUSUM"
+        },
+        {
+          "start": 40.716,
+          "end": 45.609,
+          "text": "simetris, dan 50 kali atau 0,47 per jam pada CUSUM asimetris dengan alarm"
+        },
+        {
+          "start": 45.609,
+          "end": 47.352,
+          "text": "palsu bersih 0,33 per jam."
+        },
+        {
+          "start": 47.512,
+          "end": 52.862,
+          "text": "Perbedaan tajam rasio tunda bawaan—6,6 kali pada Fiber Optik versus 2,7 hingga"
+        },
+        {
+          "start": 52.862,
+          "end": 57.664,
+          "text": "2,8 kali pada Starlink—menegaskan kalibrasi wajib dilakukan per jalur."
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "title": "Sintesis 7 Temuan Pra-Penelitian & Kesiapan Desain",
+      "duration": 75.52,
+      "word_count": 148,
+      "sentences": 11,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.884,
+          "text": "Slide kelima belas menyarikan tujuh temuan empiris dari 20 berkas baseline"
+        },
+        {
+          "start": 4.884,
+          "end": 6.6,
+          "text": "berkapasitas 550 megabita."
+        },
+        {
+          "start": 6.76,
+          "end": 11.119,
+          "text": "Pertama, paparan 6,62 persen pada PCC statis membuktikan"
+        },
+        {
+          "start": 11.119,
+          "end": 12.832,
+          "text": "masalah empiris nyata."
+        },
+        {
+          "start": 12.992,
+          "end": 16.432,
+          "text": "Kedua, kontras asimetri empat kali melawan delapan kali"
+        },
+        {
+          "start": 16.432,
+          "end": 18.872,
+          "text": "membuktikan perlunya adaptasi headroom."
+        },
+        {
+          "start": 19.032,
+          "end": 25.488,
+          "text": "Ketiga, korelasi 0,57 hingga 0,78 antar-Starlink mengonfirmasi SRLG."
+        },
+        {
+          "start": 25.648,
+          "end": 31.406,
+          "text": "Keempat, autokorelasi ACF lag 15 detik tinggi antara 0,72 hingga 0,96 akibat"
+        },
+        {
+          "start": 31.406,
+          "end": 34.816,
+          "text": "rekonfigurasi satelit Starlink tiap 15 detik."
+        },
+        {
+          "start": 34.976,
+          "end": 39.141,
+          "text": "Kelima, banyak gangguan berdurasi beberapa detik sehingga akumulasi bukti"
+        },
+        {
+          "start": 39.141,
+          "end": 41.024,
+          "text": "lebih unggul dari hitungan tetap."
+        },
+        {
+          "start": 41.184,
+          "end": 46.198,
+          "text": "Keenam, kontras jitter Fiber Optik 0,3 milidetik melawan Starlink 6 milidetik"
+        },
+        {
+          "start": 46.198,
+          "end": 48.216,
+          "text": "mewajibkan kalibrasi per jalur."
+        },
+        {
+          "start": 48.376,
+          "end": 52.912,
+          "text": "Ketujuh, hash SHA identik memastikan replay deterministik."
+        },
+        {
+          "start": 53.072,
+          "end": 58.098,
+          "text": "Di kanan atas, parameter desain awal sudah siap dengan gerbang mode bayangan"
+        },
+        {
+          "start": 58.098,
+          "end": 59.024,
+          "text": "stabil 24 jam."
+        },
+        {
+          "start": 59.184,
+          "end": 64.136,
+          "text": "Di kanan bawah, empat item terbuka dicatat jujur sebelum produksi: konfirmasi"
+        },
+        {
+          "start": 64.136,
+          "end": 67.608,
+          "text": "pemetaan fisik antarmuka, penambahan log cuaca manual,"
+        },
+        {
+          "start": 67.768,
+          "end": 72.849,
+          "text": "aktivasi pembacaan conntrack minimal 120 detik untuk headroom hidup, serta uji"
+        },
+        {
+          "start": 72.849,
+          "end": 75.52,
+          "text": "autokorelasi residual terhadap klaim ARL."
+        }
+      ]
+    },
+    {
+      "slide": 16,
+      "title": "Hipotesis H1–H2, Validasi Bertahap Aman, & Jadwal NDLC 3 Bulan",
+      "duration": 62.176,
+      "word_count": 143,
+      "sentences": 8,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 4.543,
+          "text": "Untuk membuktikan rancangan secara aman bagi pelanggan, Bab dua merumuskan dua"
+        },
+        {
+          "start": 4.543,
+          "end": 8.328,
+          "text": "hipotesis dan tiga jenjang validasi dalam jadwal NDLC tiga bulan."
+        },
+        {
+          "start": 8.488,
+          "end": 12.881,
+          "text": "Hipotesis H1 menguji inti kebaruan: ambang adaptif menurunkan paparan E dan"
+        },
+        {
+          "start": 12.881,
+          "end": 17.392,
+          "text": "frekuensi F dibanding k-sampel dan CUSUM simetris pada tingkat U yang setara,"
+        },
+        {
+          "start": 17.552,
+          "end": 22.976,
+          "text": "dilengkapi uji ablasi rasio tetap dua kali, empat kali, dan delapan kali."
+        },
+        {
+          "start": 23.136,
+          "end": 28.383,
+          "text": "Hipotesis H2 menguji manfaat klien: sistem usulan menurunkan E dan memperbaiki"
+        },
+        {
+          "start": 28.383,
+          "end": 32.016,
+          "text": "delay, jitter, serta packet loss dibanding PCC statis."
+        },
+        {
+          "start": 32.176,
+          "end": 37.003,
+          "text": "Pengujian statistik memakai Shapiro-Wilk, uji-t berpasangan atau Wilcoxon,"
+        },
+        {
+          "start": 37.003,
+          "end": 41.896,
+          "text": "serta Mann-Whitney U pada taraf alfa 0,05 dan selang kepercayaan 95 persen."
+        },
+        {
+          "start": 42.056,
+          "end": 47.024,
+          "text": "Validasi berjalan bertahap: pertama replay offline atas rekaman identik"
+        },
+        {
+          "start": 47.184,
+          "end": 52.21,
+          "text": "kedua mode bayangan read-only plus uji injeksi tc/netem di jam sepi pada PCC"
+        },
+        {
+          "start": 52.21,
+          "end": 53.4,
+          "text": "dan Linux nftables"
+        },
+        {
+          "start": 53.56,
+          "end": 57.925,
+          "text": "dan ketiga produksi aktif dengan saklar rollback seketika serta stratifikasi"
+        },
+        {
+          "start": 57.925,
+          "end": 62.176,
+          "text": "cuaca dan headroom, tersusun rapi dalam enam tahap NDLC selama tiga bulan."
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "title": "Antisipasi Pertanyaan Kunci Penguji & Garis Pertahanan Klaim",
+      "duration": 71.416,
+      "word_count": 155,
+      "sentences": 11,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.369,
+          "text": "Slide ketujuh belas memetakan enam pertanyaan paling kritis"
+        },
+        {
+          "start": 3.369,
+          "end": 5.424,
+          "text": "penguji beserta garis pertahanannya."
+        },
+        {
+          "start": 5.584,
+          "end": 8.896,
+          "text": "Pertama, apakah ini cuma integrasi?"
+        },
+        {
+          "start": 9.056,
+          "end": 14.525,
+          "text": "Betul, ini gap integrasi; yang diklaim adalah titik sambungnya yang diturunkan"
+        },
+        {
+          "start": 14.525,
+          "end": 19.013,
+          "text": "lewat h*, diukur lewat E, U, F, dan direplikasi pada Subbab satu"
+        },
+        {
+          "start": 19.013,
+          "end": 20.696,
+          "text": "titik dua titik sepuluh."
+        },
+        {
+          "start": 20.856,
+          "end": 24.672,
+          "text": "Kedua, apakah q0 diperbarui di loop lambat?"
+        },
+        {
+          "start": 24.832,
+          "end": 29.319,
+          "text": "Tidak—q0 hanya lewat kalibrasi berlabel terpisah agar detektor tidak kebal"
+        },
+        {
+          "start": 29.319,
+          "end": 32.776,
+          "text": "gangguan kronis, sesuai Subbab dua titik lima titik enam."
+        },
+        {
+          "start": 32.936,
+          "end": 37.136,
+          "text": "Ketiga, bukankah ini cuma memindahkan kerugian dari E ke U?"
+        },
+        {
+          "start": 37.296,
+          "end": 42.361,
+          "text": "Justru itu alasan faktor β(H) mengecilkan asimetri saat headroom sempit, dan"
+        },
+        {
+          "start": 42.361,
+          "end": 44.16,
+          "text": "H1 menguji E pada U setara."
+        },
+        {
+          "start": 44.32,
+          "end": 47.584,
+          "text": "Keempat, apakah ambang mengejar noise?"
+        },
+        {
+          "start": 47.744,
+          "end": 52.676,
+          "text": "Dicegah pemisahan dua loop: deteksi enam detik memakai CUSUM bermemori, ambang"
+        },
+        {
+          "start": 52.676,
+          "end": 54.32,
+          "text": "diperbarui tiap dua menit."
+        },
+        {
+          "start": 54.48,
+          "end": 58.903,
+          "text": "Kelima, soal satu situs: kami tidak mengklaim generalisasi lintas kota,"
+        },
+        {
+          "start": 58.903,
+          "end": 63.264,
+          "text": "melainkan mekanisme dan kelayakan diperkuat pembanding Linux nftables."
+        },
+        {
+          "start": 63.424,
+          "end": 67.864,
+          "text": "Keenam, jika semua jalur buruk serentak, aturan tiga peta aksi secara sadar"
+        },
+        {
+          "start": 67.864,
+          "end": 71.416,
+          "text": "mempertahankan rasio nominal satu banding satu banding satu."
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "title": "Penutup & Kalimat Klaim Utama",
+      "duration": 57.672,
+      "word_count": 122,
+      "sentences": 7,
+      "cues": [
+        {
+          "start": 0.0,
+          "end": 3.084,
+          "text": "Sebagai penutup, inilah satu kalimat klaim utama yang dapat"
+        },
+        {
+          "start": 3.084,
+          "end": 6.848,
+          "text": "dipertanggungjawabkan dari proposal ini: Penelitian ini menurunkan besar"
+        },
+        {
+          "start": 6.848,
+          "end": 10.246,
+          "text": "asimetri ambang histeresis dari konsekuensi keputusan per-koneksi"
+        },
+        {
+          "start": 10.246,
+          "end": 11.448,
+          "text": "dan headroom kapasitas,"
+        },
+        {
+          "start": 11.608,
+          "end": 15.836,
+          "text": "lalu menerjemahkannya ke rasio hash sadar-SRLG dengan perubahan pemetaan"
+        },
+        {
+          "start": 15.836,
+          "end": 19.36,
+          "text": "minimal, bukan mengklaim CUSUM atau PCC sebagai temuan baru."
+        },
+        {
+          "start": 19.52,
+          "end": 23.875,
+          "text": "Ringkasnya: secara konsep, komitmen per-koneksi menjawab mengapa ambang"
+        },
+        {
+          "start": 23.875,
+          "end": 26.696,
+          "text": "asimetris dan headroom menjawab seberapa besar"
+        },
+        {
+          "start": 26.856,
+          "end": 33.378,
+          "text": "secara bukti awal, 106 jam pengamatan dengan 896.721 probe lintas tiga jalur"
+        },
+        {
+          "start": 33.378,
+          "end": 38.184,
+          "text": "membuktikan SRLG dan reduksi transisi hingga 84,5 persen"
+        },
+        {
+          "start": 38.344,
+          "end": 42.829,
+          "text": "dan secara kejujuran batas, studi dilakukan pada satu situs tanpa migrasi sesi"
+        },
+        {
+          "start": 42.829,
+          "end": 46.912,
+          "text": "aktif dengan uji ablasi serta pembanding nftables pada tahap pengujian."
+        },
+        {
+          "start": 47.072,
+          "end": 51.239,
+          "text": "Terima kasih atas perhatian Bapak dan Ibu sekalian; saya sangat mengharapkan"
+        },
+        {
+          "start": 51.239,
+          "end": 54.2,
+          "text": "masukan dan arahan untuk penyempurnaan penelitian ini."
+        },
+        {
+          "start": 54.36,
+          "end": 57.672,
+          "text": "Wassalamu'alaikum warahmatullahi wabarakatuh."
+        }
+      ]
+    }
+  ]
+}

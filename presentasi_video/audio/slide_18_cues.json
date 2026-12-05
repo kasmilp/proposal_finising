@@ -1,0 +1,84 @@
+{
+  "slide": 18,
+  "title": "Penutup & Kalimat Klaim Utama",
+  "duration": 57.672,
+  "word_count": 122,
+  "sentences": 7,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.084,
+      "text": "Sebagai penutup, inilah satu kalimat klaim utama yang dapat"
+    },
+    {
+      "start": 3.084,
+      "end": 6.848,
+      "text": "dipertanggungjawabkan dari proposal ini: Penelitian ini menurunkan besar"
+    },
+    {
+      "start": 6.848,
+      "end": 10.246,
+      "text": "asimetri ambang histeresis dari konsekuensi keputusan per-koneksi"
+    },
+    {
+      "start": 10.246,
+      "end": 11.448,
+      "text": "dan headroom kapasitas,"
+    },
+    {
+      "start": 11.608,
+      "end": 15.836,
+      "text": "lalu menerjemahkannya ke rasio hash sadar-SRLG dengan perubahan pemetaan"
+    },
+    {
+      "start": 15.836,
+      "end": 19.36,
+      "text": "minimal, bukan mengklaim CUSUM atau PCC sebagai temuan baru."
+    },
+    {
+      "start": 19.52,
+      "end": 23.875,
+      "text": "Ringkasnya: secara konsep, komitmen per-koneksi menjawab mengapa ambang"
+    },
+    {
+      "start": 23.875,
+      "end": 26.696,
+      "text": "asimetris dan headroom menjawab seberapa besar"
+    },
+    {
+      "start": 26.856,
+      "end": 33.378,
+      "text": "secara bukti awal, 106 jam pengamatan dengan 896.721 probe lintas tiga jalur"
+    },
+    {
+      "start": 33.378,
+      "end": 38.184,
+      "text": "membuktikan SRLG dan reduksi transisi hingga 84,5 persen"
+    },
+    {
+      "start": 38.344,
+      "end": 42.829,
+      "text": "dan secara kejujuran batas, studi dilakukan pada satu situs tanpa migrasi sesi"
+    },
+    {
+      "start": 42.829,
+      "end": 46.912,
+      "text": "aktif dengan uji ablasi serta pembanding nftables pada tahap pengujian."
+    },
+    {
+      "start": 47.072,
+      "end": 51.239,
+      "text": "Terima kasih atas perhatian Bapak dan Ibu sekalian; saya sangat mengharapkan"
+    },
+    {
+      "start": 51.239,
+      "end": 54.2,
+      "text": "masukan dan arahan untuk penyempurnaan penelitian ini."
+    },
+    {
+      "start": 54.36,
+      "end": 57.672,
+      "text": "Wassalamu'alaikum warahmatullahi wabarakatuh."
+    }
+  ]
+}

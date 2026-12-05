@@ -1,0 +1,79 @@
+{
+  "slide": 13,
+  "title": "Bukti Pengamatan Nyata 106 Jam: Starlink A (Gambar 4)",
+  "duration": 56.784,
+  "word_count": 126,
+  "sentences": 7,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 5.248,
+      "text": "Sekarang kita melihat bukti lapangan dari 19 sesi pengamatan pada 13 November"
+    },
+    {
+      "start": 5.248,
+      "end": 6.816,
+      "text": "hingga 3 Desember 2026."
+    },
+    {
+      "start": 6.976,
+      "end": 11.98,
+      "text": "Gambar empat menunjukkan perilaku jalur Starlink A selama 105,8 jam efektif di"
+    },
+    {
+      "start": 11.98,
+      "end": 16.984,
+      "text": "bawah tiga aturan: k-sampel berturut dengan k sama dengan tiga, CUSUM simetris"
+    },
+    {
+      "start": 16.984,
+      "end": 20.512,
+      "text": "ambang 12, dan CUSUM asimetris ambang 12 berbanding 48."
+    },
+    {
+      "start": 20.672,
+      "end": 24.416,
+      "text": "Hasilnya tampak tajam pada grafik batang di sisi kanan."
+    },
+    {
+      "start": 24.576,
+      "end": 29.745,
+      "text": "Aturan k-sampel berturut berubah status sebanyak 387 kali, atau 3,66 kali per"
+    },
+    {
+      "start": 29.745,
+      "end": 33.84,
+      "text": "jam, terus bolak-balik saat gangguan satelit datang beruntun."
+    },
+    {
+      "start": 34.0,
+      "end": 39.64,
+      "text": "CUSUM simetris menurunkannya ke 79 kali atau turun 79,6 persen."
+    },
+    {
+      "start": 39.8,
+      "end": 45.272,
+      "text": "CUSUM asimetris menekannya lebih jauh menjadi hanya 60 kali dalam 105,8 jam,"
+    },
+    {
+      "start": 45.272,
+      "end": 49.016,
+      "text": "setara 0,57 kali per jam—reduksi sebesar 84,5 persen"
+    },
+    {
+      "start": 49.016,
+      "end": 51.032,
+      "text": "dibanding k-sampel berturut,"
+    },
+    {
+      "start": 51.192,
+      "end": 55.948,
+      "text": "sembari menjaga alarm palsu pada kondisi bersih tetap rendah di angka 0,34"
+    },
+    {
+      "start": 55.948,
+      "end": 56.784,
+      "text": "kali per jam."
+    }
+  ]
+}

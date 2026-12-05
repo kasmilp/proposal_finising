@@ -1,0 +1,84 @@
+{
+  "slide": 5,
+  "title": "Letak Kontribusi & Batas Klaim (Inti Tesis)",
+  "duration": 57.0,
+  "word_count": 126,
+  "sentences": 7,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.78,
+      "text": "Slide kelima ini memisahkan secara tegas antara komponen adopsi"
+    },
+    {
+      "start": 3.78,
+      "end": 5.4,
+      "text": "dan letak kontribusi utama."
+    },
+    {
+      "start": 5.56,
+      "end": 10.52,
+      "text": "Di sisi kiri adalah komponen adopsi yang bukan klaim kebaruan: CUSUM dua arah,"
+    },
+    {
+      "start": 10.52,
+      "end": 15.29,
+      "text": "histeresis ambang ganda, konsep SRLG, quantized hashing, kontroler dua loop"
+    },
+    {
+      "start": 15.29,
+      "end": 19.36,
+      "text": "sebagai desain pendukung, dan PCC MikroTik sebagai aktuator uji."
+    },
+    {
+      "start": 19.52,
+      "end": 23.071,
+      "text": "Letak kebaruan dipasang tepat pada titik sambung di kotak tengah"
+    },
+    {
+      "start": 23.071,
+      "end": 24.68,
+      "text": "melalui tiga kontribusi inti."
+    },
+    {
+      "start": 24.84,
+      "end": 29.784,
+      "text": "K1 merumuskan model komitmen per-koneksi sebagai dasar konsekuensi keputusan."
+    },
+    {
+      "start": 29.944,
+      "end": 34.592,
+      "text": "K2, klaim terkuat tesis ini, menurunkan besar asimetri ambang secara dinamis"
+    },
+    {
+      "start": 34.592,
+      "end": 38.322,
+      "text": "dari konsekuensi komitmen per-koneksi dan headroom kapasitas,"
+    },
+    {
+      "start": 38.322,
+      "end": 40.096,
+      "text": "bukan sebagai konstanta kaku."
+    },
+    {
+      "start": 40.256,
+      "end": 44.538,
+      "text": "K3 mengikat peta aksi sadar-SRLG dengan kuantisasi hash minimal-remap agar"
+    },
+    {
+      "start": 44.538,
+      "end": 47.432,
+      "text": "beban Starlink terganggu dialihkan ke Fiber Optik."
+    },
+    {
+      "start": 47.592,
+      "end": 53.358,
+      "text": "Di sisi kanan, K4 membuktikan klaim lewat hipotesis H1, H2, uji ablasi tetap"
+    },
+    {
+      "start": 53.358,
+      "end": 57.0,
+      "text": "versus adaptif, serta pembanding Linux nftables."
+    }
+  ]
+}

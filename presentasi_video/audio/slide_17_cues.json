@@ -1,0 +1,104 @@
+{
+  "slide": 17,
+  "title": "Antisipasi Pertanyaan Kunci Penguji & Garis Pertahanan Klaim",
+  "duration": 71.416,
+  "word_count": 155,
+  "sentences": 11,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.369,
+      "text": "Slide ketujuh belas memetakan enam pertanyaan paling kritis"
+    },
+    {
+      "start": 3.369,
+      "end": 5.424,
+      "text": "penguji beserta garis pertahanannya."
+    },
+    {
+      "start": 5.584,
+      "end": 8.896,
+      "text": "Pertama, apakah ini cuma integrasi?"
+    },
+    {
+      "start": 9.056,
+      "end": 14.525,
+      "text": "Betul, ini gap integrasi; yang diklaim adalah titik sambungnya yang diturunkan"
+    },
+    {
+      "start": 14.525,
+      "end": 19.013,
+      "text": "lewat h*, diukur lewat E, U, F, dan direplikasi pada Subbab satu"
+    },
+    {
+      "start": 19.013,
+      "end": 20.696,
+      "text": "titik dua titik sepuluh."
+    },
+    {
+      "start": 20.856,
+      "end": 24.672,
+      "text": "Kedua, apakah q0 diperbarui di loop lambat?"
+    },
+    {
+      "start": 24.832,
+      "end": 29.319,
+      "text": "Tidak—q0 hanya lewat kalibrasi berlabel terpisah agar detektor tidak kebal"
+    },
+    {
+      "start": 29.319,
+      "end": 32.776,
+      "text": "gangguan kronis, sesuai Subbab dua titik lima titik enam."
+    },
+    {
+      "start": 32.936,
+      "end": 37.136,
+      "text": "Ketiga, bukankah ini cuma memindahkan kerugian dari E ke U?"
+    },
+    {
+      "start": 37.296,
+      "end": 42.361,
+      "text": "Justru itu alasan faktor β(H) mengecilkan asimetri saat headroom sempit, dan"
+    },
+    {
+      "start": 42.361,
+      "end": 44.16,
+      "text": "H1 menguji E pada U setara."
+    },
+    {
+      "start": 44.32,
+      "end": 47.584,
+      "text": "Keempat, apakah ambang mengejar noise?"
+    },
+    {
+      "start": 47.744,
+      "end": 52.676,
+      "text": "Dicegah pemisahan dua loop: deteksi enam detik memakai CUSUM bermemori, ambang"
+    },
+    {
+      "start": 52.676,
+      "end": 54.32,
+      "text": "diperbarui tiap dua menit."
+    },
+    {
+      "start": 54.48,
+      "end": 58.903,
+      "text": "Kelima, soal satu situs: kami tidak mengklaim generalisasi lintas kota,"
+    },
+    {
+      "start": 58.903,
+      "end": 63.264,
+      "text": "melainkan mekanisme dan kelayakan diperkuat pembanding Linux nftables."
+    },
+    {
+      "start": 63.424,
+      "end": 67.864,
+      "text": "Keenam, jika semua jalur buruk serentak, aturan tiga peta aksi secara sadar"
+    },
+    {
+      "start": 67.864,
+      "end": 71.416,
+      "text": "mempertahankan rasio nominal satu banding satu banding satu."
+    }
+  ]
+}

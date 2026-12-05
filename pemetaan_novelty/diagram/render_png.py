@@ -298,107 +298,124 @@ def d01():
 # 02 — peta posisi: granularitas keputusan x dasar ambang
 # ---------------------------------------------------------------------------
 def d02():
-    W, H = 13.8, 9.8
+    W, H = 14.4, 9.8
     fig, ax = canvas(W, H, 0.56)
-    title(ax, W, 9.58, "Peta Posisi — Paper Terdekat vs Wilayah Usulan",
-          "Sumbu X: granularitas keputusan · Sumbu Y: dasar ambang/margin (heuristik → konsekuensi keputusan + headroom)")
+    title(ax, W, 9.58, "Peta Posisi Penelitian — Literatur Terdekat vs Wilayah Usulan",
+          "Pemetaan 50 publikasi (2023–2026) menurut granularitas keputusan dan dasar penentuan ambang/margin")
 
-    x0, x1 = 1.85, 12.90
-    y0, y1 = 3.60, 8.15
+    x0, x1 = 1.85, 13.65
+    y0, y1 = 3.10, 8.20
 
     # bingkai + grid
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, facecolor=WHITE,
                            edgecolor=LINE, lw=1.1, zorder=1))
     xm, ym = (x0 + x1) / 2, (y0 + y1) / 2
-    ax.plot([xm, xm], [y0, y1], color=LINE, lw=1.0, ls=(0, (4, 4)), zorder=2)
-    ax.plot([x0, x1], [ym, ym], color=LINE, lw=1.0, ls=(0, (4, 4)), zorder=2)
+    # sorot lembut kuadran kanan-atas yang kosong
+    ax.add_patch(Rectangle((xm, ym), x1 - xm, y1 - ym, facecolor="#F5FBF8",
+                           edgecolor="none", zorder=1.5))
+    ax.plot([xm, xm], [y0, y1], color="#B8C7D6", lw=1.1, ls=(0, (4, 4)), zorder=2)
+    ax.plot([x0, x1], [ym, ym], color="#B8C7D6", lw=1.1, ls=(0, (4, 4)), zorder=2)
 
-    # label kuadran
-    txt(ax, x0 + 0.15, y1 - 0.10, "berbasis konsekuensi keputusan, tapi bukan rasio per-koneksi",
-        size=6.6, color=MUTED, z=3)
-    txt(ax, x1 - 0.15, y1 - 0.10, "per-koneksi + mempertimbangkan konsekuensi keputusan ← tujuan",
-        size=6.6, color=GREEN_D, ha="right", bold=True, z=3)
-    txt(ax, x0 + 0.15, y0 + 0.12, "situs / backup + heuristik",
-        size=6.6, color=MUTED, va="bottom", z=3)
-    txt(ax, x1 - 0.15, y0 + 0.12, "granular tapi tanpa konsekuensi keputusan",
-        size=6.6, color=MUTED, ha="right", va="bottom", z=3)
+    # label kuadran (4 sudut dalam)
+    txt(ax, x0 + 0.16, y1 - 0.12, "Berbasis biaya/konsekuensi, bukan rasio hash per-koneksi",
+        size=6.4, color=MUTED, z=3)
+    txt(ax, x1 - 0.16, y1 - 0.12, "Rasio hash per-koneksi + konsekuensi & headroom (KOSONG)",
+        size=6.4, color=GREEN_D, ha="right", bold=True, z=3)
+    txt(ax, x0 + 0.16, y0 + 0.12, "Pemilihan jalur/situs kasar + ambang heuristik/statis",
+        size=6.4, color=MUTED, va="bottom", z=3)
+    txt(ax, x1 - 0.16, y0 + 0.12, "Granular / sekuensial, tanpa konsekuensi koneksi & headroom",
+        size=6.4, color=MUTED, ha="right", va="bottom", z=3)
 
     # sumbu
-    arrow(ax, (x0, y0), (x1, y0), color=SLATE, lw=1.3)
-    arrow(ax, (x0, y0), (x0, y1), color=SLATE, lw=1.3)
-    txt(ax, (x0 + x1) / 2, y0 - 0.36, "GRANULARITAS KEPUTUSAN  →",
-        size=7.6, color=INK, ha="center", bold=True)
-    txt(ax, x0, y0 - 0.66, "situs / overlay / prim-backup",
+    arrow(ax, (x0, y0), (x1, y0), color=SLATE, lw=1.35)
+    arrow(ax, (x0, y0), (x0, y1), color=SLATE, lw=1.35)
+    txt(ax, (x0 + x1) / 2, y0 - 0.34, "GRANULARITAS KEPUTUSAN  →",
+        size=7.8, color=INK, ha="center", bold=True)
+    txt(ax, x0, y0 - 0.62, "situs / overlay / per-paket / primer–backup",
         size=6.6, color=MUTED)
-    txt(ax, x1, y0 - 0.66, "rasio hash per-koneksi",
+    txt(ax, x1, y0 - 0.62, "rasio hash per-koneksi (remap minimal)",
         size=6.6, color=MUTED, ha="right")
-    txt(ax, x0 - 0.45, (y0 + y1) / 2, "DASAR AMBANG / MARGIN  →",
-        size=7.6, color=INK, ha="center", bold=True, rot=90)
-    txt(ax, x0 - 0.85, y0 + 0.30, "heuristik / tetap", size=6.6, color=MUTED,
+    txt(ax, x0 - 0.44, (y0 + y1) / 2, "DASAR AMBANG / MARGIN  →",
+        size=7.8, color=INK, ha="center", bold=True, rot=90)
+    txt(ax, x0 - 0.86, y0 + 0.12, "heuristik / ARL tetap", size=6.5, color=MUTED,
         rot=90, va="bottom")
-    txt(ax, x0 - 0.85, y1 - 0.30, "konsekuensi keputusan + headroom", size=6.6, color=MUTED,
+    txt(ax, x0 - 0.86, y1 - 0.12, "konsekuensi + headroom", size=6.5, color=MUTED,
         rot=90, va="top")
 
     def P(dx, dy):
         return (x0 + dx / 4.0 * (x1 - x0), y0 + dy / 4.0 * (y1 - y0))
 
-    # wilayah usulan
-    ux0, uy0 = P(3.10, 2.95)
-    ux1, uy1 = P(3.90, 3.60)
-    ax.add_patch(Rectangle((ux0, uy0), ux1 - ux0, uy1 - uy0, facecolor=GREEN_T,
-                           edgecolor=GREEN, lw=1.4, ls=(0, (5, 3)), zorder=3))
-    txt(ax, (ux0 + ux1) / 2, uy1 - 0.16, "WILAYAH USULAN", size=7.4,
+    # wilayah usulan — mengisi kuadran kanan-atas yang kosong
+    ux0, uy0 = P(2.16, 2.34)
+    ux1, uy1 = P(3.88, 3.56)
+    ax.add_patch(FancyBboxPatch((ux0, uy0), ux1 - ux0, uy1 - uy0,
+                                boxstyle="round,pad=0,rounding_size=0.10",
+                                facecolor=GREEN_T, edgecolor=GREEN, lw=1.6,
+                                linestyle=(0, (6, 3)), zorder=3))
+    ucx = (ux0 + ux1) / 2
+    txt(ax, ucx, uy1 - 0.22, "WILAYAH USULAN (K1–K4)", size=8.2,
         color=GREEN_D, ha="center", bold=True, z=6)
-    txt(ax, (ux0 + ux1) / 2, uy1 - 0.44, "(K1–K4)", size=7.0, color=GREEN_D,
-        ha="center", z=6)
+    txt(ax, ucx, uy1 - 0.56, "Ambang adaptif dari komitmen per-koneksi + headroom",
+        size=6.4, color=INK, ha="center", bold=True, z=6)
+    txt(ax, ucx, uy1 - 0.86, "→ Diterjemahkan ke rasio hash sadar-SRLG (remap minimal)",
+        size=6.2, color=SLATE, ha="center", z=6)
+    txt(ax, ucx, uy1 - 1.14, "Studi kasus: Multi-WAN FO + 2 Starlink (PCC & nftables)",
+        size=6.1, color=GREEN_D, ha="center", z=6)
 
-    # titik paper: (kode, dx, dy, warna, posisi label)
+    # titik literatur — label self-explanatory (tanpa kode internal Pxx!)
+    # (judul singkat, sitasi penulis, dx, dy, warna, posisi label)
     pts = [
-        ("P12", 1.35, 0.75, MUTED, "up"),
-        ("P48/P49", 0.95, 1.35, INDIGO, "up"),
-        ("P45/P46", 1.55, 1.90, INDIGO, "down"),
-        ("P19/P20", 2.05, 1.55, AMBER, "up"),
-        ("P32", 1.65, 2.55, INDIGO, "up"),
-        ("P13/P14", 3.55, 1.45, TEAL, "up"),
-        ("P23/P24", 2.45, 2.95, TEAL, "up"),
-        ("P40", 0.75, 3.55, AMBER, "down"),
-        ("P04/P38", 2.85, 3.05, AMBER, "up"),
+        # Kuadran kiri-bawah (3 baris staggered — jarak lega, bebas tabrakan)
+        ("PCC Statis MikroTik", "Amalia et al. (2023)", 0.54, 0.34, MUTED, "up"),
+        ("SD-WAN / RL Overlay", "Botta (2024); Cruvellier (2025)", 1.50, 0.34, AMBER, "up"),
+        ("Rute SRLG Primer–Backup", "Bérczi-Kovács; Matsuura (2024)", 0.54, 0.96, INDIGO, "up"),
+        ("Histeresis Handover LEO", "Eydian et al. (2025) · margin tetap", 1.50, 0.96, INDIGO, "up"),
+        ("Load Balancing Konstelasi LEO", "Ju (2025); Kim (2026)", 1.04, 1.88, INDIGO, "down"),
+        # Kuadran kiri-atas (berbasis konsekuensi/biaya, bukan rasio hash per-koneksi)
+        ("Desain Ekonomi Control Chart", "Shojaee et al. (2024) · domain QC", 0.68, 3.38, AMBER, "down"),
+        ("Cost-Aware Multipath", "Pieskä; Amend & Rakocevic (2024)", 1.44, 2.54, AMBER, "up"),
+        # Kuadran kanan-bawah (granular/sekuensial, tapi ambang ARL/kapasitas server)
+        ("Deteksi Sekuensial QCD / CUSUM", "Xie (2023); Sun & Zou (2024) · ARL", 2.68, 1.44, TEAL, "up"),
+        ("Quantized / Consistent Hashing", "Levi & Keslassy (2023); Dong (2024)", 3.32, 0.64, TEAL, "up"),
     ]
-    for code, dx, dy, col, pos in pts:
+    for name, cite, dx, dy, col, pos in pts:
         px, py = P(dx, dy)
-        ax.plot([px], [py], marker="o", markersize=7.5, color=col,
-                markerfacecolor=WHITE, markeredgewidth=1.8, zorder=6)
-        ly = py + 0.24 if pos == "up" else py - 0.12
-        txt(ax, px, ly, code, size=6.8, color=col, ha="center",
-            bold=True, z=7)
+        ax.plot([px], [py], marker="o", markersize=7.8, color=col,
+                markerfacecolor=WHITE, markeredgewidth=2.0, zorder=6)
+        if pos == "up":
+            txt(ax, px, py + 0.50, name, size=6.6, color=col, ha="center", bold=True, z=7)
+            txt(ax, px, py + 0.28, cite, size=5.7, color=SLATE, ha="center", z=7)
+        else:
+            txt(ax, px, py - 0.19, name, size=6.6, color=col, ha="center", bold=True, z=7)
+            txt(ax, px, py - 0.40, cite, size=5.7, color=SLATE, ha="center", z=7)
 
-    # legenda dua kolom: kode -> beda kunci
-    txt(ax, x0, 2.58, "Paper terdekat (00_RINGKASAN_REVIEW.md §3) — beda kunci:",
+    # ringkasan 4 kelompok warna di bagian bawah (ringkas, bebas tumpang tindih)
+    txt(ax, x0, 2.12, "Ringkasan posisi kelompok literatur (mengapa belum mencapai wilayah usulan):",
         size=7.2, color=INK, bold=True)
     legend_rows = [
-        ("P12 · PCC praktis: rasio & failover statis di awal", MUTED),
-        ("P19/P20 · SD-WAN/RL: pilih overlay, bukan rasio hash", AMBER),
-        ("P13/P14 · hash: input kapasitas server, bukan jalur", TEAL),
-        ("P23/P24 · QCD: ambang dari ARL, tanpa konsekuensi keputusan", TEAL),
-        ("P32/P33 · histeresis LEO: margin tetap, bukan konsekuensi keputusan", INDIGO),
-        ("P04/P38 · cost-aware multipath: per-paket, tanpa hash", AMBER),
-        ("P40 · desain ekonomi chart: dari QC, bukan jaringan", AMBER),
-        ("P45/P46 · LB LEO: routing konstelasi, bukan klien", INDIGO),
-        ("P48/P49 · SRLG: jalur disjoint, tanpa kuantisasi", INDIGO),
+        ("PCC Praktis: rasio & failover statis di awal (buta degradasi).", MUTED),
+        ("SRLG, LEO, & Histeresis: primer–backup, konstelasi, atau margin tetap.", INDIGO),
+        ("SD-WAN, Multipath, & QC: overlay, per-paket, atau bukan jaringan.", AMBER),
+        ("QCD/CUSUM & Hashing: ambang dari ARL atau bobot kapasitas server.", TEAL),
     ]
-    half = 5
     for i, (label, col) in enumerate(legend_rows):
-        cxx = x0 + 0.10 if i < half else x0 + 5.90
-        yy = 2.24 - (i if i < half else i - half) * 0.34
-        ax.plot([cxx, cxx + 0.34], [yy, yy], color=col, lw=2.2, zorder=5)
-        txt(ax, cxx + 0.46, yy, label, size=6.5, color=SLATE, va="center")
+        col_idx = i % 2
+        row_idx = i // 2
+        cxx = x0 + 0.06 + col_idx * 6.00
+        yy = 1.72 - row_idx * 0.40
+        ax.plot([cxx, cxx + 0.30], [yy, yy], color=col, lw=2.4, zorder=5)
+        txt(ax, cxx + 0.42, yy, label, size=6.3, color=SLATE, va="center")
 
-    txt(ax, x0, 0.66,
-        "Tidak ada paper yang mengisi kuadran kanan-atas: ambang dari konsekuensi keputusan + headroom",
-        size=7.4, color=GREEN_D, bold=True)
-    txt(ax, x0, 0.42,
-        "yang diterjemahkan ke rasio hash per-koneksi sadar SRLG.",
-        size=7.4, color=GREEN_D, bold=True)
+    # kesimpulan tegas di paling bawah
+    ax.add_patch(FancyBboxPatch((x0, 0.34), x1 - x0, 0.62,
+                                boxstyle="round,pad=0,rounding_size=0.06",
+                                facecolor=GREEN_T, edgecolor=GREEN, lw=1.0, zorder=2))
+    txt(ax, (x0 + x1) / 2, 0.78,
+        "Celah Integrasi Terukur: kuadran kanan-atas masih kosong — belum ada studi yang menurunkan ambang asimetris dari",
+        size=7.1, color=GREEN_D, ha="center", bold=True, z=5)
+    txt(ax, (x0 + x1) / 2, 0.54,
+        "konsekuensi komitmen per-koneksi + headroom, lalu menerjemahkannya ke rasio hash per-koneksi sadar-SRLG.",
+        size=7.1, color=GREEN_D, ha="center", bold=True, z=5)
     save(fig, "02_peta_posisi.png")
 
 

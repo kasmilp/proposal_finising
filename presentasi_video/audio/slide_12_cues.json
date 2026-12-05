@@ -1,0 +1,89 @@
+{
+  "slide": 12,
+  "title": "Formulasi Ambang Adaptif & Metrik Frontier (E, U, F)",
+  "duration": 57.744,
+  "word_count": 139,
+  "sentences": 7,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 4.1,
+      "text": "Slide kedua belas menyajikan landasan matematis Subbab dua titik lima titik"
+    },
+    {
+      "start": 4.1,
+      "end": 6.888,
+      "text": "empat dan metrik Subbab dua titik tujuh titik satu."
+    },
+    {
+      "start": 7.048,
+      "end": 11.418,
+      "text": "Ambang optimal diturunkan dengan meminimalkan biaya harapan per siklus antara"
+    },
+    {
+      "start": 11.418,
+      "end": 13.12,
+      "text": "keputusan salah dan penundaan."
+    },
+    {
+      "start": 13.28,
+      "end": 17.909,
+      "text": "Karena ARL tumbuh eksponensial terhadap ambang sedangkan tunda tumbuh linear,"
+    },
+    {
+      "start": 17.909,
+      "end": 22.599,
+      "text": "turunan orde-pertama memberi rumus h* mendekati logaritma natural dari C_salah"
+    },
+    {
+      "start": 22.599,
+      "end": 25.304,
+      "text": "kali divergensi D dibagi nu, Δt, dan C_tunda."
+    },
+    {
+      "start": 25.464,
+      "end": 29.568,
+      "text": "Sesuai economic design of control charts, biaya di sini bersatuan"
+    },
+    {
+      "start": 29.568,
+      "end": 32.472,
+      "text": "koneksi-detik dan kapasitas-detik, bukan uang."
+    },
+    {
+      "start": 32.632,
+      "end": 36.999,
+      "text": "Sifat logaritmiknya membuat rumus stabil alami: perubahan rasio sepuluh kali"
+    },
+    {
+      "start": 36.999,
+      "end": 41.195,
+      "text": "hanya menggeser ambang sekitar 2,3 nat, sementara fungsi β(H) mengecilkan"
+    },
+    {
+      "start": 41.195,
+      "end": 42.976,
+      "text": "asimetri saat headroom menipis."
+    },
+    {
+      "start": 43.136,
+      "end": 48.045,
+      "text": "Di bagian bawah, kinerja dievaluasi lewat tiga metrik frontier: paparan beban"
+    },
+    {
+      "start": 48.045,
+      "end": 51.806,
+      "text": "ke jalur buruk E, kapasitas sehat tertahan U, dan frekuensi"
+    },
+    {
+      "start": 51.806,
+      "end": 53.336,
+      "text": "rekonfigurasi per jam F."
+    },
+    {
+      "start": 53.496,
+      "end": 57.744,
+      "text": "Sistem yang unggul harus menekan E dan F pada tingkat U yang setara."
+    }
+  ]
+}

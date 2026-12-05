@@ -1,0 +1,84 @@
+{
+  "slide": 7,
+  "title": "Konsep Kerja Sistem & Arsitektur Dua Skala Waktu",
+  "duration": 60.144,
+  "word_count": 134,
+  "sentences": 7,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 5.032,
+      "text": "Pada Bab dua titik lima, sistem memisahkan data plane router dan kontroler"
+    },
+    {
+      "start": 5.032,
+      "end": 6.528,
+      "text": "eksternal via API-SSL."
+    },
+    {
+      "start": 6.688,
+      "end": 12.493,
+      "text": "Router MikroTik RB1100AHx4 fokus meneruskan paket, menjalankan ping per WAN,"
+    },
+    {
+      "start": 12.493,
+      "end": 16.312,
+      "text": "mencatat stok koneksi, dan membagi trafik via PCC."
+    },
+    {
+      "start": 16.472,
+      "end": 20.84,
+      "text": "Seluruh otak keputusan berjalan di server kontroler dengan dua skala waktu."
+    },
+    {
+      "start": 21.0,
+      "end": 25.124,
+      "text": "Loop cepat berjalan setiap enam detik; bebannya sangat ringan karena hanya"
+    },
+    {
+      "start": 25.124,
+      "end": 29.416,
+      "text": "menjumlah dan membandingkan statistik CUSUM, menentukan status, lalu mengubah"
+    },
+    {
+      "start": 29.416,
+      "end": 31.032,
+      "text": "bucket jika terjadi transisi."
+    },
+    {
+      "start": 31.192,
+      "end": 35.685,
+      "text": "Loop lambat berjalan setiap dua menit untuk menaksir laju dan umur koneksi,"
+    },
+    {
+      "start": 35.685,
+      "end": 38.92,
+      "text": "menghitung headroom, serta memperbarui ambang adaptif."
+    },
+    {
+      "start": 39.08,
+      "end": 43.335,
+      "text": "Perlu ditegaskan: parameter normal q0 tidak diperbarui di loop lambat,"
+    },
+    {
+      "start": 43.335,
+      "end": 46.496,
+      "text": "melainkan hanya melalui kalibrasi berlabel terpisah."
+    },
+    {
+      "start": 46.656,
+      "end": 51.029,
+      "text": "Enam langkah kerja berurutan dari mengukur dua target, menimbang bukti,"
+    },
+    {
+      "start": 51.029,
+      "end": 55.463,
+      "text": "akumulasi CUSUM, uji ambang, pemetaan SRLG, hingga remap minimal, dengan"
+    },
+    {
+      "start": 55.463,
+      "end": 60.144,
+      "text": "seluruh deret waktu tersimpan di JSONL untuk audit dan replay deterministik."
+    }
+  ]
+}

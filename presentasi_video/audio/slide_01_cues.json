@@ -1,0 +1,94 @@
+{
+  "slide": 1,
+  "title": "Sampul & Gagasan Inti Tesis",
+  "duration": 58.12,
+  "word_count": 118,
+  "sentences": 8,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.264,
+      "text": "Assalamu'alaikum warahmatullahi wabarakatuh."
+    },
+    {
+      "start": 3.424,
+      "end": 7.882,
+      "text": "Yang terhormat Bapak dan Ibu penguji serta pembimbing saya, Bapak Doktor"
+    },
+    {
+      "start": 7.882,
+      "end": 9.616,
+      "text": "Insinyur Ady Wahyudi Paundu."
+    },
+    {
+      "start": 9.776,
+      "end": 13.02,
+      "text": "Saya Kasmil Papalia, mahasiswa Magister Teknik"
+    },
+    {
+      "start": 13.02,
+      "end": 15.488,
+      "text": "Informatika Universitas Hasanuddin,"
+    },
+    {
+      "start": 15.648,
+      "end": 19.8,
+      "text": "akan memaparkan proposal tesis berjudul: Pengembangan Histeresis Asimetris"
+    },
+    {
+      "start": 19.8,
+      "end": 23.39,
+      "text": "Sekuensial untuk Penyesuaian Rasio Dinamis Multi-WAN Fiber Optik"
+    },
+    {
+      "start": 23.39,
+      "end": 24.288,
+      "text": "dan Satelit LEO."
+    },
+    {
+      "start": 24.448,
+      "end": 28.341,
+      "text": "Inti gagasan penelitian ini bukan sekadar mendeteksi gangguan, melainkan"
+    },
+    {
+      "start": 28.341,
+      "end": 32.233,
+      "text": "menurunkan besar asimetri ambang evakuasi dan pemulihan dari konsekuensi"
+    },
+    {
+      "start": 32.233,
+      "end": 34.72,
+      "text": "komitmen per-koneksi serta headroom kapasitas,"
+    },
+    {
+      "start": 34.88,
+      "end": 39.082,
+      "text": "lalu menerjemahkannya ke rasio hash sadar risiko bersama dengan perubahan"
+    },
+    {
+      "start": 39.082,
+      "end": 42.248,
+      "text": "pemetaan minimal, menggunakan studi kasus PCC MikroTik."
+    },
+    {
+      "start": 42.408,
+      "end": 47.271,
+      "text": "Paparan ini mencakup masalah lapangan, tinjauan pustaka dan letak kontribusi,"
+    },
+    {
+      "start": 47.271,
+      "end": 49.608,
+      "text": "arsitektur dua loop serta skema data,"
+    },
+    {
+      "start": 49.768,
+      "end": 54.779,
+      "text": "mekanisme CUSUM dan ambang adaptif, bukti 106 jam pengamatan, rencana"
+    },
+    {
+      "start": 54.779,
+      "end": 58.12,
+      "text": "pengujian NDLC, hingga antisipasi tanya jawab."
+    }
+  ]
+}

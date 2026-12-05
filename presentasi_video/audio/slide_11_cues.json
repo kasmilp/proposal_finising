@@ -1,0 +1,84 @@
+{
+  "slide": 11,
+  "title": "Konsep Inti: Mengapa Asimetris, Kapan Adaptif, & Peta Aksi SRLG Minimal-Remap",
+  "duration": 60.288,
+  "word_count": 132,
+  "sentences": 10,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 4.92,
+      "text": "Slide kesebelas merangkum inti K1 hingga K3 lewat tiga pertanyaan kunci."
+    },
+    {
+      "start": 5.08,
+      "end": 8.488,
+      "text": "Pertama, mengapa ambang harus asimetris?"
+    },
+    {
+      "start": 8.648,
+      "end": 12.635,
+      "text": "Karena salah evakuasi hanya menahan kapasitas sesaat, sedangkan pemulihan"
+    },
+    {
+      "start": 12.635,
+      "end": 16.568,
+      "text": "prematur menambat koneksi baru di jalur rusak sepanjang umur koneksinya."
+    },
+    {
+      "start": 16.728,
+      "end": 21.288,
+      "text": "Komitmen per-koneksi menuntut syarat pemulihan lebih ketat daripada evakuasi."
+    },
+    {
+      "start": 21.448,
+      "end": 24.712,
+      "text": "Kedua, seberapa besar asimetrinya?"
+    },
+    {
+      "start": 24.872,
+      "end": 29.402,
+      "text": "Hal ini diatur otomatis oleh headroom kapasitas: saat kapasitas longgar di jam"
+    },
+    {
+      "start": 29.402,
+      "end": 33.584,
+      "text": "normal, menahan jalur murah sehingga asimetri besar agar pemulihan pasti"
+    },
+    {
+      "start": 33.744,
+      "end": 37.962,
+      "text": "saat kapasitas sempit di jam sibuk, menahan jalur mahal sehingga asimetri"
+    },
+    {
+      "start": 37.962,
+      "end": 39.984,
+      "text": "mengecil otomatis setiap dua menit."
+    },
+    {
+      "start": 40.144,
+      "end": 43.504,
+      "text": "Ketiga, bagaimana eksekusinya di router?"
+    },
+    {
+      "start": 43.664,
+      "end": 48.258,
+      "text": "Pada contoh tiga bucket PCC satu banding satu banding satu di bagian bawah,"
+    },
+    {
+      "start": 48.258,
+      "end": 52.546,
+      "text": "saat Starlink A dievakuasi, hanya satu bucket—yaitu tiga-per-satu—yang"
+    },
+    {
+      "start": 52.546,
+      "end": 56.528,
+      "text": "dipindah ke Fiber Optik, bukan ke Starlink B karena berbagi SRLG."
+    },
+    {
+      "start": 56.688,
+      "end": 60.288,
+      "text": "Bucket lain tidak berubah dan koneksi aktif tetap utuh."
+    }
+  ]
+}

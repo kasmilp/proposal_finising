@@ -1,0 +1,99 @@
+{
+  "slide": 10,
+  "title": "Mekanisme CUSUM Dua Arah, LLR Biner, & Asimetri Informasi Bawaan",
+  "duration": 65.944,
+  "word_count": 153,
+  "sentences": 8,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.866,
+      "text": "Bagaimana probe mentah berubah menjadi status jalur pada Subbab dua"
+    },
+    {
+      "start": 3.866,
+      "end": 5.136,
+      "text": "titik lima titik tiga?"
+    },
+    {
+      "start": 5.296,
+      "end": 9.352,
+      "text": "Setiap enam detik, tiap WAN mem-ping dua target publik."
+    },
+    {
+      "start": 9.512,
+      "end": 13.558,
+      "text": "Suatu target dinilai buruk bila paket hilang atau RTT melampaui median"
+    },
+    {
+      "start": 13.558,
+      "end": 17.258,
+      "text": "bergulir 900 detik ditambah 30 milidetik, membentuk pola dua bit"
+    },
+    {
+      "start": 17.258,
+      "end": 18.992,
+      "text": "dari nol-nol hingga satu-satu."
+    },
+    {
+      "start": 19.152,
+      "end": 24.125,
+      "text": "Model campuran pada pola satu-satu membuat nilai LLR sangat ringan: seluruh"
+    },
+    {
+      "start": 24.125,
+      "end": 26.976,
+      "text": "pola selain satu-satu bernilai minus 0,288,"
+    },
+    {
+      "start": 27.136,
+      "end": 32.522,
+      "text": "sedangkan pola satu-satu pada jalur LEO melonjak sekitar plus 6,11—sekitar 21"
+    },
+    {
+      "start": 32.522,
+      "end": 35.32,
+      "text": "kali lebih tajam dari satu siklus sehat."
+    },
+    {
+      "start": 35.48,
+      "end": 40.495,
+      "text": "Saat sehat, S↓ menjumlahkan LLR dengan lantai nol hingga menembus h↓; saat"
+    },
+    {
+      "start": 40.495,
+      "end": 44.426,
+      "text": "dievakuasi, S↑ mengakumulasi minus LLR hingga menembus h↑,"
+    },
+    {
+      "start": 44.426,
+      "end": 46.256,
+      "text": "lalu keduanya di-reset nol."
+    },
+    {
+      "start": 46.416,
+      "end": 50.684,
+      "text": "Jejak nyata 17 November di kiri bawah menunjukkan CUSUM asimetris menyaring"
+    },
+    {
+      "start": 50.684,
+      "end": 53.472,
+      "text": "pemulihan semu yang memicu osilasi pada k-sampel."
+    },
+    {
+      "start": 53.632,
+      "end": 58.795,
+      "text": "Menariknya, karena divergensi Kullback-Leibler tidak simetris, tunda pemulihan"
+    },
+    {
+      "start": 58.795,
+      "end": 63.958,
+      "text": "bawaan otomatis lebih lama 2,7 kali pada Starlink A, 2,8 kali pada Starlink B,"
+    },
+    {
+      "start": 63.958,
+      "end": 65.944,
+      "text": "dan 6,6 kali pada Fiber Optik."
+    }
+  ]
+}

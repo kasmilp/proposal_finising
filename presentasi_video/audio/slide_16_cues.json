@@ -1,0 +1,79 @@
+{
+  "slide": 16,
+  "title": "Hipotesis H1–H2, Validasi Bertahap Aman, & Jadwal NDLC 3 Bulan",
+  "duration": 62.176,
+  "word_count": 143,
+  "sentences": 8,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 4.543,
+      "text": "Untuk membuktikan rancangan secara aman bagi pelanggan, Bab dua merumuskan dua"
+    },
+    {
+      "start": 4.543,
+      "end": 8.328,
+      "text": "hipotesis dan tiga jenjang validasi dalam jadwal NDLC tiga bulan."
+    },
+    {
+      "start": 8.488,
+      "end": 12.881,
+      "text": "Hipotesis H1 menguji inti kebaruan: ambang adaptif menurunkan paparan E dan"
+    },
+    {
+      "start": 12.881,
+      "end": 17.392,
+      "text": "frekuensi F dibanding k-sampel dan CUSUM simetris pada tingkat U yang setara,"
+    },
+    {
+      "start": 17.552,
+      "end": 22.976,
+      "text": "dilengkapi uji ablasi rasio tetap dua kali, empat kali, dan delapan kali."
+    },
+    {
+      "start": 23.136,
+      "end": 28.383,
+      "text": "Hipotesis H2 menguji manfaat klien: sistem usulan menurunkan E dan memperbaiki"
+    },
+    {
+      "start": 28.383,
+      "end": 32.016,
+      "text": "delay, jitter, serta packet loss dibanding PCC statis."
+    },
+    {
+      "start": 32.176,
+      "end": 37.003,
+      "text": "Pengujian statistik memakai Shapiro-Wilk, uji-t berpasangan atau Wilcoxon,"
+    },
+    {
+      "start": 37.003,
+      "end": 41.896,
+      "text": "serta Mann-Whitney U pada taraf alfa 0,05 dan selang kepercayaan 95 persen."
+    },
+    {
+      "start": 42.056,
+      "end": 47.024,
+      "text": "Validasi berjalan bertahap: pertama replay offline atas rekaman identik"
+    },
+    {
+      "start": 47.184,
+      "end": 52.21,
+      "text": "kedua mode bayangan read-only plus uji injeksi tc/netem di jam sepi pada PCC"
+    },
+    {
+      "start": 52.21,
+      "end": 53.4,
+      "text": "dan Linux nftables"
+    },
+    {
+      "start": 53.56,
+      "end": 57.925,
+      "text": "dan ketiga produksi aktif dengan saklar rollback seketika serta stratifikasi"
+    },
+    {
+      "start": 57.925,
+      "end": 62.176,
+      "text": "cuaca dan headroom, tersusun rapi dalam enam tahap NDLC selama tiga bulan."
+    }
+  ]
+}

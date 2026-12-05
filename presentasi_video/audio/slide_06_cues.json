@@ -1,0 +1,84 @@
+{
+  "slide": 6,
+  "title": "Rumusan Masalah, Tujuan Khusus (T1–T4), & Batasan",
+  "duration": 60.264,
+  "word_count": 134,
+  "sentences": 7,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 3.876,
+      "text": "Rumusan masalah pada Subbab satu titik tiga menanyakan bagaimana merumuskan"
+    },
+    {
+      "start": 3.876,
+      "end": 7.597,
+      "text": "keputusan pembagian beban per-koneksi multi-WAN satu Fiber Optik dan dua"
+    },
+    {
+      "start": 7.597,
+      "end": 10.44,
+      "text": "Starlink agar adaptif terhadap degradasi dan pemulihan,"
+    },
+    {
+      "start": 10.6,
+      "end": 15.477,
+      "text": "memakai histeresis asimetris sekuensial dengan ambang adaptif berbasis kondisi"
+    },
+    {
+      "start": 15.477,
+      "end": 18.978,
+      "text": "operasional, sadar SRLG dan headroom, serta meminimalkan"
+    },
+    {
+      "start": 18.978,
+      "end": 20.416,
+      "text": "perubahan pemetaan PCC."
+    },
+    {
+      "start": 20.576,
+      "end": 25.891,
+      "text": "Empat tujuan khusus pada Subbab satu titik lima memetakan satu-ke-satu ke K1"
+    },
+    {
+      "start": 25.891,
+      "end": 30.296,
+      "text": "hingga K4: T1 merumuskan model netral-vendor dan metrik E, U, F"
+    },
+    {
+      "start": 30.456,
+      "end": 34.824,
+      "text": "T2 merancang CUSUM dua arah dan ambang adaptif berbasis headroom"
+    },
+    {
+      "start": 34.984,
+      "end": 40.312,
+      "text": "T3 merancang peta aksi SRLG minimal-remap pada RouterOS dan Linux nftables"
+    },
+    {
+      "start": 40.472,
+      "end": 44.75,
+      "text": "serta T4 mengevaluasinya secara berjenjang lewat replay, mode"
+    },
+    {
+      "start": 44.75,
+      "end": 46.784,
+      "text": "bayangan, dan produksi aktif."
+    },
+    {
+      "start": 46.944,
+      "end": 51.485,
+      "text": "Pada Subbab satu titik tujuh, empat batasan diakui jujur: satu lokasi RT/RW"
+    },
+    {
+      "start": 51.485,
+      "end": 55.965,
+      "text": "Net, pengamatan dua target ping tanpa telemetri Starlink, penurunan ambang"
+    },
+    {
+      "start": 55.965,
+      "end": 60.264,
+      "text": "orde-pertama, dan hanya mengatur koneksi baru tanpa migrasi sesi aktif."
+    }
+  ]
+}

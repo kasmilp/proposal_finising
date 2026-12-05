@@ -1,0 +1,299 @@
+[Script Info]
+Title: Presentasi Lengkap Proposal Tesis S2 - Kasmil Papalia
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Academic,Segoe UI,31,&H00FFFFFF,&H000000FF,&H24161B22,&H40161B22,0,0,0,0,100,100,0,0,3,10,0,2,80,80,14,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.90,0:00:04.16,Academic,,0,0,0,,Assalamu'alaikum warahmatullahi wabarakatuh.
+Dialogue: 0,0:00:04.32,0:00:08.74,Academic,,0,0,0,,Yang terhormat Bapak dan Ibu penguji serta pembimbing saya, Bapak Doktor
+Dialogue: 0,0:00:08.78,0:00:10.52,Academic,,0,0,0,,Insinyur Ady Wahyudi Paundu.
+Dialogue: 0,0:00:10.68,0:00:13.88,Academic,,0,0,0,,Saya Kasmil Papalia, mahasiswa Magister Teknik
+Dialogue: 0,0:00:13.92,0:00:16.39,Academic,,0,0,0,,Informatika Universitas Hasanuddin,
+Dialogue: 0,0:00:16.55,0:00:20.66,Academic,,0,0,0,,akan memaparkan proposal tesis berjudul: Pengembangan Histeresis Asimetris
+Dialogue: 0,0:00:20.70,0:00:24.25,Academic,,0,0,0,,Sekuensial untuk Penyesuaian Rasio Dinamis Multi-WAN Fiber Optik
+Dialogue: 0,0:00:24.29,0:00:25.19,Academic,,0,0,0,,dan Satelit LEO.
+Dialogue: 0,0:00:25.35,0:00:29.20,Academic,,0,0,0,,Inti gagasan penelitian ini bukan sekadar mendeteksi gangguan, melainkan
+Dialogue: 0,0:00:29.24,0:00:33.09,Academic,,0,0,0,,menurunkan besar asimetri ambang evakuasi dan pemulihan dari konsekuensi
+Dialogue: 0,0:00:33.13,0:00:35.62,Academic,,0,0,0,,komitmen per-koneksi serta headroom kapasitas,
+Dialogue: 0,0:00:35.78,0:00:39.94,Academic,,0,0,0,,lalu menerjemahkannya ke rasio hash sadar risiko bersama dengan perubahan
+Dialogue: 0,0:00:39.98,0:00:43.15,Academic,,0,0,0,,pemetaan minimal, menggunakan studi kasus PCC MikroTik.
+Dialogue: 0,0:00:43.31,0:00:48.13,Academic,,0,0,0,,Paparan ini mencakup masalah lapangan, tinjauan pustaka dan letak kontribusi,
+Dialogue: 0,0:00:48.17,0:00:50.51,Academic,,0,0,0,,arsitektur dua loop serta skema data,
+Dialogue: 0,0:00:50.67,0:00:55.64,Academic,,0,0,0,,mekanisme CUSUM dan ambang adaptif, bukti 106 jam pengamatan, rencana
+Dialogue: 0,0:00:55.68,0:00:59.02,Academic,,0,0,0,,pengujian NDLC, hingga antisipasi tanya jawab.
+Dialogue: 0,0:01:00.12,0:01:03.96,Academic,,0,0,0,,Kita mulai dari realitas lapangan pada Bab satu titik satu di jaringan
+Dialogue: 0,0:01:04.00,0:01:08.33,Academic,,0,0,0,,produksi RT/RW Net Desa Waeura yang memakai satu Fiber Optik dan dua Starlink.
+Dialogue: 0,0:01:08.49,0:01:11.32,Academic,,0,0,0,,Tiga fakta empiris teramati jelas.
+Dialogue: 0,0:01:11.48,0:01:16.79,Academic,,0,0,0,,Pertama, beban puncak 174 megabit per detik melampaui kapasitas Fiber Optik 82
+Dialogue: 0,0:01:16.83,0:01:21.01,Academic,,0,0,0,,megabit per detik, sehingga jalur satelit wajib selalu aktif.
+Dialogue: 0,0:01:21.17,0:01:26.21,Academic,,0,0,0,,Kedua, Starlink A dan B sering jatuh bersamaan dengan korelasi 0,57 hingga
+Dialogue: 0,0:01:26.25,0:01:31.06,Academic,,0,0,0,,0,78 karena berbagi cuaca dan konstelasi, atau Shared Risk Link Group.
+Dialogue: 0,0:01:31.22,0:01:36.36,Academic,,0,0,0,,Ketiga, pada 17 hingga 18 November, 57 persen siklus buruk justru
+Dialogue: 0,0:01:36.40,0:01:38.39,Academic,,0,0,0,,berasal dari Fiber Optik.
+Dialogue: 0,0:01:38.55,0:01:43.00,Academic,,0,0,0,,Masalah utamanya timbul dari sifat PCC dan NAT yang mengikat tiap koneksi baru
+Dialogue: 0,0:01:43.04,0:01:45.34,Academic,,0,0,0,,pada jalur awalnya hingga sesi berakhir.
+Dialogue: 0,0:01:45.50,0:01:49.31,Academic,,0,0,0,,Jika pemulihan terlalu cepat, koneksi baru tertambat di jalur
+Dialogue: 0,0:01:49.35,0:01:50.42,Academic,,0,0,0,,yang masih rusak.
+Dialogue: 0,0:01:50.58,0:01:55.62,Academic,,0,0,0,,Pada replay studi pendahuluan 13 November, PCC statis menanggung paparan 6,62
+Dialogue: 0,0:01:55.66,0:01:59.42,Academic,,0,0,0,,persen dan k-sampel berturut memicu 55 perubahan per jam,
+Dialogue: 0,0:01:59.58,0:02:04.86,Academic,,0,0,0,,sedangkan CUSUM asimetris empat kali menekan paparan ke 0,18 persen dengan 1,6
+Dialogue: 0,0:02:04.90,0:02:06.13,Academic,,0,0,0,,perubahan per jam.
+Dialogue: 0,0:02:06.29,0:02:10.53,Academic,,0,0,0,,Namun pada sesi 25 November yang bergangguan singkat sekitar empat detik,
+Dialogue: 0,0:02:10.57,0:02:14.62,Academic,,0,0,0,,asimetri tetap delapan kali justru menahan 21 persen kapasitas sehat.
+Dialogue: 0,0:02:14.78,0:02:19.12,Academic,,0,0,0,,Artinya, asimetri harus adaptif terhadap kondisi jaringan.
+Dialogue: 0,0:02:20.22,0:02:24.24,Academic,,0,0,0,,Pada Subbab satu titik dua dan Tabel sepuluh, kita membandingkan empat
+Dialogue: 0,0:02:24.28,0:02:26.20,Academic,,0,0,0,,kelompok pendekatan di literatur.
+Dialogue: 0,0:02:26.36,0:02:31.20,Academic,,0,0,0,,Pertama, PCC statis dan ECMP menjaga konsistensi sesi TCP dan ringan di
+Dialogue: 0,0:02:31.24,0:02:34.68,Academic,,0,0,0,,router, namun buta terhadap degradasi waktu nyata.
+Dialogue: 0,0:02:34.84,0:02:39.02,Academic,,0,0,0,,Kedua, failover k-sampel berturut dan SD-WAN praktis sudah memakai probe aktif
+Dialogue: 0,0:02:39.06,0:02:43.24,Academic,,0,0,0,,serta timer hold-down, tetapi memperlakukan setiap sampel gagal secara seragam
+Dialogue: 0,0:02:43.28,0:02:45.28,Academic,,0,0,0,,dengan ambang heuristik dan simetris.
+Dialogue: 0,0:02:45.44,0:02:49.78,Academic,,0,0,0,,Ketiga, skoring sesaat seperti SAW dan TOPSIS tanpa memori memicu osilasi,
+Dialogue: 0,0:02:49.82,0:02:53.85,Academic,,0,0,0,,sementara machine learning menuntut data berlabel besar dan kesulitan
+Dialogue: 0,0:02:53.89,0:02:56.20,Academic,,0,0,0,,memprediksi gangguan cuaca satelit LEO.
+Dialogue: 0,0:02:56.36,0:03:00.33,Academic,,0,0,0,,Keempat, deteksi perubahan sekuensial CUSUM klasik dari Lorden serta
+Dialogue: 0,0:03:00.37,0:03:03.80,Academic,,0,0,0,,histeresis handover satelit sudah matang secara matematis,
+Dialogue: 0,0:03:03.96,0:03:08.65,Academic,,0,0,0,,namun ambangnya hanya diturunkan dari batas alarm palsu ARL, belum dari
+Dialogue: 0,0:03:08.69,0:03:12.28,Academic,,0,0,0,,komitmen per-koneksi, headroom kapasitas, maupun SRLG.
+Dialogue: 0,0:03:12.44,0:03:17.00,Academic,,0,0,0,,Kesimpulannya: seluruh alat pembentuknya sudah matang secara terpisah, tetapi
+Dialogue: 0,0:03:17.04,0:03:19.07,Academic,,0,0,0,,titik sambungnya belum dirumuskan.
+Dialogue: 0,0:03:20.17,0:03:23.41,Academic,,0,0,0,,Peta posisi kuadran dua kali dua ini memperlihatkan celah
+Dialogue: 0,0:03:23.45,0:03:24.94,Academic,,0,0,0,,literatur secara langsung.
+Dialogue: 0,0:03:25.10,0:03:29.23,Academic,,0,0,0,,Sumbu mendatar menggambarkan granularitas keputusan, dari pemilihan jalur atau
+Dialogue: 0,0:03:29.27,0:03:33.22,Academic,,0,0,0,,situs di kiri menuju rasio hash per-koneksi dengan remap minimal di kanan.
+Dialogue: 0,0:03:33.38,0:03:37.45,Academic,,0,0,0,,Sumbu tegak menggambarkan dasar penentuan ambang, dari heuristik atau ARL
+Dialogue: 0,0:03:37.49,0:03:41.45,Academic,,0,0,0,,tetap di bawah menuju ambang adaptif berbasis konsekuensi keputusan dan
+Dialogue: 0,0:03:41.49,0:03:42.45,Academic,,0,0,0,,headroom di atas.
+Dialogue: 0,0:03:42.61,0:03:48.73,Academic,,0,0,0,,Seluruh penelitian terdahulu—baik PCC praktis, SD-WAN, SRLG, maupun handover
+Dialogue: 0,0:03:48.77,0:03:52.02,Academic,,0,0,0,,LEO—berkumpul di kuadran kiri dan bawah.
+Dialogue: 0,0:03:52.18,0:03:57.02,Academic,,0,0,0,,Kuadran kanan atas masih kosong, dan di sanalah penelitian ini ditempatkan.
+Dialogue: 0,0:03:57.18,0:04:01.21,Academic,,0,0,0,,Ini adalah gap integrasi yang terukur: kita tidak mengklaim menciptakan CUSUM
+Dialogue: 0,0:04:01.25,0:04:04.86,Academic,,0,0,0,,atau hashing baru, melainkan menyatukan keduanya melalui satu patokan
+Dialogue: 0,0:04:04.90,0:04:07.43,Academic,,0,0,0,,operasional yang dapat diuji secara kuantitatif.
+Dialogue: 0,0:04:08.53,0:04:12.27,Academic,,0,0,0,,Slide kelima ini memisahkan secara tegas antara komponen adopsi
+Dialogue: 0,0:04:12.31,0:04:13.93,Academic,,0,0,0,,dan letak kontribusi utama.
+Dialogue: 0,0:04:14.09,0:04:19.01,Academic,,0,0,0,,Di sisi kiri adalah komponen adopsi yang bukan klaim kebaruan: CUSUM dua arah,
+Dialogue: 0,0:04:19.05,0:04:23.78,Academic,,0,0,0,,histeresis ambang ganda, konsep SRLG, quantized hashing, kontroler dua loop
+Dialogue: 0,0:04:23.82,0:04:27.89,Academic,,0,0,0,,sebagai desain pendukung, dan PCC MikroTik sebagai aktuator uji.
+Dialogue: 0,0:04:28.05,0:04:31.56,Academic,,0,0,0,,Letak kebaruan dipasang tepat pada titik sambung di kotak tengah
+Dialogue: 0,0:04:31.60,0:04:33.21,Academic,,0,0,0,,melalui tiga kontribusi inti.
+Dialogue: 0,0:04:33.37,0:04:38.32,Academic,,0,0,0,,K1 merumuskan model komitmen per-koneksi sebagai dasar konsekuensi keputusan.
+Dialogue: 0,0:04:38.48,0:04:43.08,Academic,,0,0,0,,K2, klaim terkuat tesis ini, menurunkan besar asimetri ambang secara dinamis
+Dialogue: 0,0:04:43.12,0:04:46.81,Academic,,0,0,0,,dari konsekuensi komitmen per-koneksi dan headroom kapasitas,
+Dialogue: 0,0:04:46.85,0:04:48.63,Academic,,0,0,0,,bukan sebagai konstanta kaku.
+Dialogue: 0,0:04:48.79,0:04:53.03,Academic,,0,0,0,,K3 mengikat peta aksi sadar-SRLG dengan kuantisasi hash minimal-remap agar
+Dialogue: 0,0:04:53.07,0:04:55.96,Academic,,0,0,0,,beban Starlink terganggu dialihkan ke Fiber Optik.
+Dialogue: 0,0:04:56.12,0:05:01.85,Academic,,0,0,0,,Di sisi kanan, K4 membuktikan klaim lewat hipotesis H1, H2, uji ablasi tetap
+Dialogue: 0,0:05:01.89,0:05:05.53,Academic,,0,0,0,,versus adaptif, serta pembanding Linux nftables.
+Dialogue: 0,0:05:06.63,0:05:10.47,Academic,,0,0,0,,Rumusan masalah pada Subbab satu titik tiga menanyakan bagaimana merumuskan
+Dialogue: 0,0:05:10.51,0:05:14.19,Academic,,0,0,0,,keputusan pembagian beban per-koneksi multi-WAN satu Fiber Optik dan dua
+Dialogue: 0,0:05:14.23,0:05:17.07,Academic,,0,0,0,,Starlink agar adaptif terhadap degradasi dan pemulihan,
+Dialogue: 0,0:05:17.23,0:05:22.07,Academic,,0,0,0,,memakai histeresis asimetris sekuensial dengan ambang adaptif berbasis kondisi
+Dialogue: 0,0:05:22.11,0:05:25.57,Academic,,0,0,0,,operasional, sadar SRLG dan headroom, serta meminimalkan
+Dialogue: 0,0:05:25.61,0:05:27.05,Academic,,0,0,0,,perubahan pemetaan PCC.
+Dialogue: 0,0:05:27.21,0:05:32.48,Academic,,0,0,0,,Empat tujuan khusus pada Subbab satu titik lima memetakan satu-ke-satu ke K1
+Dialogue: 0,0:05:32.52,0:05:36.93,Academic,,0,0,0,,hingga K4: T1 merumuskan model netral-vendor dan metrik E, U, F
+Dialogue: 0,0:05:37.09,0:05:41.46,Academic,,0,0,0,,T2 merancang CUSUM dua arah dan ambang adaptif berbasis headroom
+Dialogue: 0,0:05:41.62,0:05:46.94,Academic,,0,0,0,,T3 merancang peta aksi SRLG minimal-remap pada RouterOS dan Linux nftables
+Dialogue: 0,0:05:47.10,0:05:51.34,Academic,,0,0,0,,serta T4 mengevaluasinya secara berjenjang lewat replay, mode
+Dialogue: 0,0:05:51.38,0:05:53.42,Academic,,0,0,0,,bayangan, dan produksi aktif.
+Dialogue: 0,0:05:53.58,0:05:58.08,Academic,,0,0,0,,Pada Subbab satu titik tujuh, empat batasan diakui jujur: satu lokasi RT/RW
+Dialogue: 0,0:05:58.12,0:06:02.56,Academic,,0,0,0,,Net, pengamatan dua target ping tanpa telemetri Starlink, penurunan ambang
+Dialogue: 0,0:06:02.60,0:06:06.90,Academic,,0,0,0,,orde-pertama, dan hanya mengatur koneksi baru tanpa migrasi sesi aktif.
+Dialogue: 0,0:06:08.00,0:06:12.99,Academic,,0,0,0,,Pada Bab dua titik lima, sistem memisahkan data plane router dan kontroler
+Dialogue: 0,0:06:13.03,0:06:14.52,Academic,,0,0,0,,eksternal via API-SSL.
+Dialogue: 0,0:06:14.68,0:06:20.45,Academic,,0,0,0,,Router MikroTik RB1100AHx4 fokus meneruskan paket, menjalankan ping per WAN,
+Dialogue: 0,0:06:20.49,0:06:24.31,Academic,,0,0,0,,mencatat stok koneksi, dan membagi trafik via PCC.
+Dialogue: 0,0:06:24.47,0:06:28.84,Academic,,0,0,0,,Seluruh otak keputusan berjalan di server kontroler dengan dua skala waktu.
+Dialogue: 0,0:06:29.00,0:06:33.08,Academic,,0,0,0,,Loop cepat berjalan setiap enam detik; bebannya sangat ringan karena hanya
+Dialogue: 0,0:06:33.12,0:06:37.37,Academic,,0,0,0,,menjumlah dan membandingkan statistik CUSUM, menentukan status, lalu mengubah
+Dialogue: 0,0:06:37.41,0:06:39.03,Academic,,0,0,0,,bucket jika terjadi transisi.
+Dialogue: 0,0:06:39.19,0:06:43.64,Academic,,0,0,0,,Loop lambat berjalan setiap dua menit untuk menaksir laju dan umur koneksi,
+Dialogue: 0,0:06:43.68,0:06:46.92,Academic,,0,0,0,,menghitung headroom, serta memperbarui ambang adaptif.
+Dialogue: 0,0:06:47.08,0:06:51.29,Academic,,0,0,0,,Perlu ditegaskan: parameter normal q0 tidak diperbarui di loop lambat,
+Dialogue: 0,0:06:51.33,0:06:54.49,Academic,,0,0,0,,melainkan hanya melalui kalibrasi berlabel terpisah.
+Dialogue: 0,0:06:54.65,0:06:58.98,Academic,,0,0,0,,Enam langkah kerja berurutan dari mengukur dua target, menimbang bukti,
+Dialogue: 0,0:06:59.02,0:07:03.42,Academic,,0,0,0,,akumulasi CUSUM, uji ambang, pemetaan SRLG, hingga remap minimal, dengan
+Dialogue: 0,0:07:03.46,0:07:08.14,Academic,,0,0,0,,seluruh deret waktu tersimpan di JSONL untuk audit dan replay deterministik.
+Dialogue: 0,0:07:09.24,0:07:13.56,Academic,,0,0,0,,Membedah lebih dalam diagram container C4 level dua di sisi kiri, server
+Dialogue: 0,0:07:13.60,0:07:18.14,Academic,,0,0,0,,kontroler terdiri atas 14 komponen modular dalam lima lapisan L1 hingga L5.
+Dialogue: 0,0:07:18.30,0:07:22.84,Academic,,0,0,0,,Disiplin utamanya: hanya lapisan empat, yaitu Actuator Adapter setelah lolos
+Dialogue: 0,0:07:22.88,0:07:27.04,Academic,,0,0,0,,validasi Safety Supervisor, yang memegang kredensial tulis ke router.
+Dialogue: 0,0:07:27.20,0:07:32.53,Academic,,0,0,0,,Lapisan sensing, keputusan, dan observabilitas bersifat read-only.
+Dialogue: 0,0:07:32.69,0:07:36.67,Academic,,0,0,0,,Untuk melindungi pelanggan produksi, lima invarian keamanan wajib
+Dialogue: 0,0:07:36.71,0:07:38.14,Academic,,0,0,0,,dikunci di kanan bawah.
+Dialogue: 0,0:07:38.30,0:07:42.80,Academic,,0,0,0,,Pertama, data plane mandiri penuh: bila kontroler mati, router tetap
+Dialogue: 0,0:07:42.84,0:07:45.45,Academic,,0,0,0,,meneruskan trafik dengan peta terakhir.
+Dialogue: 0,0:07:45.61,0:07:50.38,Academic,,0,0,0,,Kedua, satu penulis tunggal dan tidak ada penulisan tanpa transisi, disertai
+Dialogue: 0,0:07:50.42,0:07:52.76,Academic,,0,0,0,,verifikasi baca-balik atau read-back.
+Dialogue: 0,0:07:52.92,0:07:57.48,Academic,,0,0,0,,Ketiga, fail-safe otomatis ke rasio nominal satu banding satu banding satu
+Dialogue: 0,0:07:57.52,0:08:00.07,Academic,,0,0,0,,jika state korup atau API gagal berulang.
+Dialogue: 0,0:08:00.23,0:08:04.65,Academic,,0,0,0,,Keempat, urutan CUSUM memakai indeks siklus dengan jam monotonik agar kebal
+Dialogue: 0,0:08:04.69,0:08:06.47,Academic,,0,0,0,,terhadap loncatan jam dinding.
+Dialogue: 0,0:08:07.57,0:08:11.71,Academic,,0,0,0,,Pada Subbab dua titik lima titik dua, basis data deret waktu menjadi syarat
+Dialogue: 0,0:08:11.75,0:08:15.08,Academic,,0,0,0,,mutlak karena statistik CUSUM bergantung pada urutan siklus.
+Dialogue: 0,0:08:15.24,0:08:19.40,Academic,,0,0,0,,Gambar sembilan di sebelah kiri memetakan enam jenis rekaman utama.
+Dialogue: 0,0:08:19.56,0:08:24.57,Academic,,0,0,0,,Empat rekaman berasal dari kolektor baseline: probe yang mencatat RTT, loss,
+Dialogue: 0,0:08:24.61,0:08:26.73,Academic,,0,0,0,,dan status buruk tiap enam detik
+Dialogue: 0,0:08:26.89,0:08:30.30,Academic,,0,0,0,,connection_stock untuk estimasi loop lambat
+Dialogue: 0,0:08:30.46,0:08:33.44,Academic,,0,0,0,,mangle untuk konfigurasi PCC
+Dialogue: 0,0:08:33.60,0:08:37.56,Academic,,0,0,0,,dan interface untuk delta byte guna menghitung bobot jalur.
+Dialogue: 0,0:08:37.72,0:08:43.33,Academic,,0,0,0,,Dua rekaman sisanya ditulis lapisan keputusan: statistik_cusum yang menyimpan
+Dialogue: 0,0:08:43.37,0:08:48.99,Academic,,0,0,0,,S↓, S↑, pola biner, serta LLR; dan decision_log yang merekam setiap transisi,
+Dialogue: 0,0:08:49.03,0:08:52.33,Academic,,0,0,0,,diff bucket, latensi tulis, dan mode operasi.
+Dialogue: 0,0:08:52.49,0:08:57.93,Academic,,0,0,0,,Fondasi ini telah menghimpun 19 sesi berdurasi sekitar 106 jam
+Dialogue: 0,0:08:57.97,0:09:00.53,Academic,,0,0,0,,efektif dengan 896.721 probe.
+Dialogue: 0,0:09:00.69,0:09:05.12,Academic,,0,0,0,,Uji replay berulang menghasilkan hash SHA yang 100 persen identik antar-run,
+Dialogue: 0,0:09:05.16,0:09:08.80,Academic,,0,0,0,,menjamin perbandingan kebijakan A hingga D bebas bias masukan.
+Dialogue: 0,0:09:09.90,0:09:13.73,Academic,,0,0,0,,Bagaimana probe mentah berubah menjadi status jalur pada Subbab dua
+Dialogue: 0,0:09:13.77,0:09:15.04,Academic,,0,0,0,,titik lima titik tiga?
+Dialogue: 0,0:09:15.20,0:09:19.26,Academic,,0,0,0,,Setiap enam detik, tiap WAN mem-ping dua target publik.
+Dialogue: 0,0:09:19.42,0:09:23.42,Academic,,0,0,0,,Suatu target dinilai buruk bila paket hilang atau RTT melampaui median
+Dialogue: 0,0:09:23.46,0:09:27.12,Academic,,0,0,0,,bergulir 900 detik ditambah 30 milidetik, membentuk pola dua bit
+Dialogue: 0,0:09:27.16,0:09:28.90,Academic,,0,0,0,,dari nol-nol hingga satu-satu.
+Dialogue: 0,0:09:29.06,0:09:33.99,Academic,,0,0,0,,Model campuran pada pola satu-satu membuat nilai LLR sangat ringan: seluruh
+Dialogue: 0,0:09:34.03,0:09:36.88,Academic,,0,0,0,,pola selain satu-satu bernilai minus 0,288,
+Dialogue: 0,0:09:37.04,0:09:42.39,Academic,,0,0,0,,sedangkan pola satu-satu pada jalur LEO melonjak sekitar plus 6,11—sekitar 21
+Dialogue: 0,0:09:42.43,0:09:45.22,Academic,,0,0,0,,kali lebih tajam dari satu siklus sehat.
+Dialogue: 0,0:09:45.38,0:09:50.36,Academic,,0,0,0,,Saat sehat, S↓ menjumlahkan LLR dengan lantai nol hingga menembus h↓; saat
+Dialogue: 0,0:09:50.40,0:09:54.29,Academic,,0,0,0,,dievakuasi, S↑ mengakumulasi minus LLR hingga menembus h↑,
+Dialogue: 0,0:09:54.33,0:09:56.16,Academic,,0,0,0,,lalu keduanya di-reset nol.
+Dialogue: 0,0:09:56.32,0:10:00.55,Academic,,0,0,0,,Jejak nyata 17 November di kiri bawah menunjukkan CUSUM asimetris menyaring
+Dialogue: 0,0:10:00.59,0:10:03.38,Academic,,0,0,0,,pemulihan semu yang memicu osilasi pada k-sampel.
+Dialogue: 0,0:10:03.54,0:10:08.66,Academic,,0,0,0,,Menariknya, karena divergensi Kullback-Leibler tidak simetris, tunda pemulihan
+Dialogue: 0,0:10:08.70,0:10:13.82,Academic,,0,0,0,,bawaan otomatis lebih lama 2,7 kali pada Starlink A, 2,8 kali pada Starlink B,
+Dialogue: 0,0:10:13.86,0:10:15.85,Academic,,0,0,0,,dan 6,6 kali pada Fiber Optik.
+Dialogue: 0,0:10:16.95,0:10:21.87,Academic,,0,0,0,,Slide kesebelas merangkum inti K1 hingga K3 lewat tiga pertanyaan kunci.
+Dialogue: 0,0:10:22.03,0:10:25.44,Academic,,0,0,0,,Pertama, mengapa ambang harus asimetris?
+Dialogue: 0,0:10:25.60,0:10:29.54,Academic,,0,0,0,,Karena salah evakuasi hanya menahan kapasitas sesaat, sedangkan pemulihan
+Dialogue: 0,0:10:29.58,0:10:33.52,Academic,,0,0,0,,prematur menambat koneksi baru di jalur rusak sepanjang umur koneksinya.
+Dialogue: 0,0:10:33.68,0:10:38.24,Academic,,0,0,0,,Komitmen per-koneksi menuntut syarat pemulihan lebih ketat daripada evakuasi.
+Dialogue: 0,0:10:38.40,0:10:41.66,Academic,,0,0,0,,Kedua, seberapa besar asimetrinya?
+Dialogue: 0,0:10:41.82,0:10:46.31,Academic,,0,0,0,,Hal ini diatur otomatis oleh headroom kapasitas: saat kapasitas longgar di jam
+Dialogue: 0,0:10:46.35,0:10:50.53,Academic,,0,0,0,,normal, menahan jalur murah sehingga asimetri besar agar pemulihan pasti
+Dialogue: 0,0:10:50.69,0:10:54.87,Academic,,0,0,0,,saat kapasitas sempit di jam sibuk, menahan jalur mahal sehingga asimetri
+Dialogue: 0,0:10:54.91,0:10:56.93,Academic,,0,0,0,,mengecil otomatis setiap dua menit.
+Dialogue: 0,0:10:57.09,0:11:00.45,Academic,,0,0,0,,Ketiga, bagaimana eksekusinya di router?
+Dialogue: 0,0:11:00.61,0:11:05.17,Academic,,0,0,0,,Pada contoh tiga bucket PCC satu banding satu banding satu di bagian bawah,
+Dialogue: 0,0:11:05.21,0:11:09.45,Academic,,0,0,0,,saat Starlink A dievakuasi, hanya satu bucket—yaitu tiga-per-satu—yang
+Dialogue: 0,0:11:09.49,0:11:13.48,Academic,,0,0,0,,dipindah ke Fiber Optik, bukan ke Starlink B karena berbagi SRLG.
+Dialogue: 0,0:11:13.64,0:11:17.24,Academic,,0,0,0,,Bucket lain tidak berubah dan koneksi aktif tetap utuh.
+Dialogue: 0,0:11:18.34,0:11:22.40,Academic,,0,0,0,,Slide kedua belas menyajikan landasan matematis Subbab dua titik lima titik
+Dialogue: 0,0:11:22.44,0:11:25.22,Academic,,0,0,0,,empat dan metrik Subbab dua titik tujuh titik satu.
+Dialogue: 0,0:11:25.38,0:11:29.71,Academic,,0,0,0,,Ambang optimal diturunkan dengan meminimalkan biaya harapan per siklus antara
+Dialogue: 0,0:11:29.75,0:11:31.46,Academic,,0,0,0,,keputusan salah dan penundaan.
+Dialogue: 0,0:11:31.62,0:11:36.21,Academic,,0,0,0,,Karena ARL tumbuh eksponensial terhadap ambang sedangkan tunda tumbuh linear,
+Dialogue: 0,0:11:36.25,0:11:40.90,Academic,,0,0,0,,turunan orde-pertama memberi rumus h* mendekati logaritma natural dari C_salah
+Dialogue: 0,0:11:40.94,0:11:43.64,Academic,,0,0,0,,kali divergensi D dibagi nu, Δt, dan C_tunda.
+Dialogue: 0,0:11:43.80,0:11:47.86,Academic,,0,0,0,,Sesuai economic design of control charts, biaya di sini bersatuan
+Dialogue: 0,0:11:47.90,0:11:50.81,Academic,,0,0,0,,koneksi-detik dan kapasitas-detik, bukan uang.
+Dialogue: 0,0:11:50.97,0:11:55.30,Academic,,0,0,0,,Sifat logaritmiknya membuat rumus stabil alami: perubahan rasio sepuluh kali
+Dialogue: 0,0:11:55.34,0:11:59.49,Academic,,0,0,0,,hanya menggeser ambang sekitar 2,3 nat, sementara fungsi β(H) mengecilkan
+Dialogue: 0,0:11:59.53,0:12:01.31,Academic,,0,0,0,,asimetri saat headroom menipis.
+Dialogue: 0,0:12:01.47,0:12:06.34,Academic,,0,0,0,,Di bagian bawah, kinerja dievaluasi lewat tiga metrik frontier: paparan beban
+Dialogue: 0,0:12:06.38,0:12:10.10,Academic,,0,0,0,,ke jalur buruk E, kapasitas sehat tertahan U, dan frekuensi
+Dialogue: 0,0:12:10.14,0:12:11.67,Academic,,0,0,0,,rekonfigurasi per jam F.
+Dialogue: 0,0:12:11.83,0:12:16.08,Academic,,0,0,0,,Sistem yang unggul harus menekan E dan F pada tingkat U yang setara.
+Dialogue: 0,0:12:17.18,0:12:22.39,Academic,,0,0,0,,Sekarang kita melihat bukti lapangan dari 19 sesi pengamatan pada 13 November
+Dialogue: 0,0:12:22.43,0:12:24.00,Academic,,0,0,0,,hingga 3 Desember 2026.
+Dialogue: 0,0:12:24.16,0:12:29.12,Academic,,0,0,0,,Gambar empat menunjukkan perilaku jalur Starlink A selama 105,8 jam efektif di
+Dialogue: 0,0:12:29.16,0:12:34.12,Academic,,0,0,0,,bawah tiga aturan: k-sampel berturut dengan k sama dengan tiga, CUSUM simetris
+Dialogue: 0,0:12:34.16,0:12:37.69,Academic,,0,0,0,,ambang 12, dan CUSUM asimetris ambang 12 berbanding 48.
+Dialogue: 0,0:12:37.85,0:12:41.60,Academic,,0,0,0,,Hasilnya tampak tajam pada grafik batang di sisi kanan.
+Dialogue: 0,0:12:41.76,0:12:46.89,Academic,,0,0,0,,Aturan k-sampel berturut berubah status sebanyak 387 kali, atau 3,66 kali per
+Dialogue: 0,0:12:46.93,0:12:51.02,Academic,,0,0,0,,jam, terus bolak-balik saat gangguan satelit datang beruntun.
+Dialogue: 0,0:12:51.18,0:12:56.82,Academic,,0,0,0,,CUSUM simetris menurunkannya ke 79 kali atau turun 79,6 persen.
+Dialogue: 0,0:12:56.98,0:13:02.41,Academic,,0,0,0,,CUSUM asimetris menekannya lebih jauh menjadi hanya 60 kali dalam 105,8 jam,
+Dialogue: 0,0:13:02.45,0:13:06.16,Academic,,0,0,0,,setara 0,57 kali per jam—reduksi sebesar 84,5 persen
+Dialogue: 0,0:13:06.20,0:13:08.21,Academic,,0,0,0,,dibanding k-sampel berturut,
+Dialogue: 0,0:13:08.37,0:13:13.09,Academic,,0,0,0,,sembari menjaga alarm palsu pada kondisi bersih tetap rendah di angka 0,34
+Dialogue: 0,0:13:13.13,0:13:13.96,Academic,,0,0,0,,kali per jam.
+Dialogue: 0,0:13:15.06,0:13:21.12,Academic,,0,0,0,,Seluruh pengamatan dilakukan serentak dengan 896.721 probe lintas tiga WAN
+Dialogue: 0,0:13:21.16,0:13:25.53,Academic,,0,0,0,,pada Lampiran dua Gambar 12, Gambar 13, dan Tabel 11.
+Dialogue: 0,0:13:25.69,0:13:30.17,Academic,,0,0,0,,Di kiri atas, Fiber Optik selama 106,0 jam jauh lebih bersih dengan alarm
+Dialogue: 0,0:13:30.21,0:13:34.82,Academic,,0,0,0,,palsu tepat 0,00 per jam, namun tetap memiliki gangguan independen sehingga
+Dialogue: 0,0:13:34.86,0:13:39.32,Academic,,0,0,0,,deteksi tetap diperlukan, dengan transisi turun dari 45 menjadi 36 kali.
+Dialogue: 0,0:13:39.48,0:13:43.73,Academic,,0,0,0,,Di kanan atas, Starlink B selama 106,0 jam menampilkan pita gangguan yang
+Dialogue: 0,0:13:43.77,0:13:47.91,Academic,,0,0,0,,sejajar waktunya dengan Starlink A—bukti visual langsung atas SRLG yang
+Dialogue: 0,0:13:47.95,0:13:50.59,Academic,,0,0,0,,membenarkan evakuasi Starlink ke Fiber Optik.
+Dialogue: 0,0:13:50.75,0:13:55.74,Academic,,0,0,0,,Transisi Starlink B turun dari 320 kali pada k-sampel menjadi 60 pada CUSUM
+Dialogue: 0,0:13:55.78,0:14:00.63,Academic,,0,0,0,,simetris, dan 50 kali atau 0,47 per jam pada CUSUM asimetris dengan alarm
+Dialogue: 0,0:14:00.67,0:14:02.42,Academic,,0,0,0,,palsu bersih 0,33 per jam.
+Dialogue: 0,0:14:02.58,0:14:07.89,Academic,,0,0,0,,Perbedaan tajam rasio tunda bawaan—6,6 kali pada Fiber Optik versus 2,7 hingga
+Dialogue: 0,0:14:07.93,0:14:12.73,Academic,,0,0,0,,2,8 kali pada Starlink—menegaskan kalibrasi wajib dilakukan per jalur.
+Dialogue: 0,0:14:13.83,0:14:18.67,Academic,,0,0,0,,Slide kelima belas menyarikan tujuh temuan empiris dari 20 berkas baseline
+Dialogue: 0,0:14:18.71,0:14:20.43,Academic,,0,0,0,,berkapasitas 550 megabita.
+Dialogue: 0,0:14:20.59,0:14:24.91,Academic,,0,0,0,,Pertama, paparan 6,62 persen pada PCC statis membuktikan
+Dialogue: 0,0:14:24.95,0:14:26.66,Academic,,0,0,0,,masalah empiris nyata.
+Dialogue: 0,0:14:26.82,0:14:30.22,Academic,,0,0,0,,Kedua, kontras asimetri empat kali melawan delapan kali
+Dialogue: 0,0:14:30.26,0:14:32.70,Academic,,0,0,0,,membuktikan perlunya adaptasi headroom.
+Dialogue: 0,0:14:32.86,0:14:39.32,Academic,,0,0,0,,Ketiga, korelasi 0,57 hingga 0,78 antar-Starlink mengonfirmasi SRLG.
+Dialogue: 0,0:14:39.48,0:14:45.19,Academic,,0,0,0,,Keempat, autokorelasi ACF lag 15 detik tinggi antara 0,72 hingga 0,96 akibat
+Dialogue: 0,0:14:45.23,0:14:48.64,Academic,,0,0,0,,rekonfigurasi satelit Starlink tiap 15 detik.
+Dialogue: 0,0:14:48.80,0:14:52.93,Academic,,0,0,0,,Kelima, banyak gangguan berdurasi beberapa detik sehingga akumulasi bukti
+Dialogue: 0,0:14:52.97,0:14:54.85,Academic,,0,0,0,,lebih unggul dari hitungan tetap.
+Dialogue: 0,0:14:55.01,0:14:59.99,Academic,,0,0,0,,Keenam, kontras jitter Fiber Optik 0,3 milidetik melawan Starlink 6 milidetik
+Dialogue: 0,0:15:00.03,0:15:02.04,Academic,,0,0,0,,mewajibkan kalibrasi per jalur.
+Dialogue: 0,0:15:02.20,0:15:06.74,Academic,,0,0,0,,Ketujuh, hash SHA identik memastikan replay deterministik.
+Dialogue: 0,0:15:06.90,0:15:11.89,Academic,,0,0,0,,Di kanan atas, parameter desain awal sudah siap dengan gerbang mode bayangan
+Dialogue: 0,0:15:11.93,0:15:12.85,Academic,,0,0,0,,stabil 24 jam.
+Dialogue: 0,0:15:13.01,0:15:17.92,Academic,,0,0,0,,Di kanan bawah, empat item terbuka dicatat jujur sebelum produksi: konfirmasi
+Dialogue: 0,0:15:17.96,0:15:21.44,Academic,,0,0,0,,pemetaan fisik antarmuka, penambahan log cuaca manual,
+Dialogue: 0,0:15:21.60,0:15:26.64,Academic,,0,0,0,,aktivasi pembacaan conntrack minimal 120 detik untuk headroom hidup, serta uji
+Dialogue: 0,0:15:26.68,0:15:29.35,Academic,,0,0,0,,autokorelasi residual terhadap klaim ARL.
+Dialogue: 0,0:15:30.45,0:15:34.95,Academic,,0,0,0,,Untuk membuktikan rancangan secara aman bagi pelanggan, Bab dua merumuskan dua
+Dialogue: 0,0:15:34.99,0:15:38.78,Academic,,0,0,0,,hipotesis dan tiga jenjang validasi dalam jadwal NDLC tiga bulan.
+Dialogue: 0,0:15:38.94,0:15:43.29,Academic,,0,0,0,,Hipotesis H1 menguji inti kebaruan: ambang adaptif menurunkan paparan E dan
+Dialogue: 0,0:15:43.33,0:15:47.84,Academic,,0,0,0,,frekuensi F dibanding k-sampel dan CUSUM simetris pada tingkat U yang setara,
+Dialogue: 0,0:15:48.00,0:15:53.42,Academic,,0,0,0,,dilengkapi uji ablasi rasio tetap dua kali, empat kali, dan delapan kali.
+Dialogue: 0,0:15:53.58,0:15:58.79,Academic,,0,0,0,,Hipotesis H2 menguji manfaat klien: sistem usulan menurunkan E dan memperbaiki
+Dialogue: 0,0:15:58.83,0:16:02.46,Academic,,0,0,0,,delay, jitter, serta packet loss dibanding PCC statis.
+Dialogue: 0,0:16:02.62,0:16:07.41,Academic,,0,0,0,,Pengujian statistik memakai Shapiro-Wilk, uji-t berpasangan atau Wilcoxon,
+Dialogue: 0,0:16:07.45,0:16:12.34,Academic,,0,0,0,,serta Mann-Whitney U pada taraf alfa 0,05 dan selang kepercayaan 95 persen.
+Dialogue: 0,0:16:12.50,0:16:17.47,Academic,,0,0,0,,Validasi berjalan bertahap: pertama replay offline atas rekaman identik
+Dialogue: 0,0:16:17.63,0:16:22.62,Academic,,0,0,0,,kedua mode bayangan read-only plus uji injeksi tc/netem di jam sepi pada PCC
+Dialogue: 0,0:16:22.66,0:16:23.85,Academic,,0,0,0,,dan Linux nftables
+Dialogue: 0,0:16:24.01,0:16:28.33,Academic,,0,0,0,,dan ketiga produksi aktif dengan saklar rollback seketika serta stratifikasi
+Dialogue: 0,0:16:28.37,0:16:32.62,Academic,,0,0,0,,cuaca dan headroom, tersusun rapi dalam enam tahap NDLC selama tiga bulan.
+Dialogue: 0,0:16:33.72,0:16:37.05,Academic,,0,0,0,,Slide ketujuh belas memetakan enam pertanyaan paling kritis
+Dialogue: 0,0:16:37.09,0:16:39.15,Academic,,0,0,0,,penguji beserta garis pertahanannya.
+Dialogue: 0,0:16:39.31,0:16:42.62,Academic,,0,0,0,,Pertama, apakah ini cuma integrasi?
+Dialogue: 0,0:16:42.78,0:16:48.21,Academic,,0,0,0,,Betul, ini gap integrasi; yang diklaim adalah titik sambungnya yang diturunkan
+Dialogue: 0,0:16:48.25,0:16:52.70,Academic,,0,0,0,,lewat h*, diukur lewat E, U, F, dan direplikasi pada Subbab satu
+Dialogue: 0,0:16:52.74,0:16:54.42,Academic,,0,0,0,,titik dua titik sepuluh.
+Dialogue: 0,0:16:54.58,0:16:58.40,Academic,,0,0,0,,Kedua, apakah q0 diperbarui di loop lambat?
+Dialogue: 0,0:16:58.56,0:17:03.00,Academic,,0,0,0,,Tidak—q0 hanya lewat kalibrasi berlabel terpisah agar detektor tidak kebal
+Dialogue: 0,0:17:03.04,0:17:06.50,Academic,,0,0,0,,gangguan kronis, sesuai Subbab dua titik lima titik enam.
+Dialogue: 0,0:17:06.66,0:17:10.86,Academic,,0,0,0,,Ketiga, bukankah ini cuma memindahkan kerugian dari E ke U?
+Dialogue: 0,0:17:11.02,0:17:16.05,Academic,,0,0,0,,Justru itu alasan faktor β(H) mengecilkan asimetri saat headroom sempit, dan
+Dialogue: 0,0:17:16.09,0:17:17.88,Academic,,0,0,0,,H1 menguji E pada U setara.
+Dialogue: 0,0:17:18.04,0:17:21.31,Academic,,0,0,0,,Keempat, apakah ambang mengejar noise?
+Dialogue: 0,0:17:21.47,0:17:26.36,Academic,,0,0,0,,Dicegah pemisahan dua loop: deteksi enam detik memakai CUSUM bermemori, ambang
+Dialogue: 0,0:17:26.40,0:17:28.04,Academic,,0,0,0,,diperbarui tiap dua menit.
+Dialogue: 0,0:17:28.20,0:17:32.59,Academic,,0,0,0,,Kelima, soal satu situs: kami tidak mengklaim generalisasi lintas kota,
+Dialogue: 0,0:17:32.63,0:17:36.99,Academic,,0,0,0,,melainkan mekanisme dan kelayakan diperkuat pembanding Linux nftables.
+Dialogue: 0,0:17:37.15,0:17:41.55,Academic,,0,0,0,,Keenam, jika semua jalur buruk serentak, aturan tiga peta aksi secara sadar
+Dialogue: 0,0:17:41.59,0:17:45.14,Academic,,0,0,0,,mempertahankan rasio nominal satu banding satu banding satu.
+Dialogue: 0,0:17:46.24,0:17:49.28,Academic,,0,0,0,,Sebagai penutup, inilah satu kalimat klaim utama yang dapat
+Dialogue: 0,0:17:49.32,0:17:53.05,Academic,,0,0,0,,dipertanggungjawabkan dari proposal ini: Penelitian ini menurunkan besar
+Dialogue: 0,0:17:53.09,0:17:56.45,Academic,,0,0,0,,asimetri ambang histeresis dari konsekuensi keputusan per-koneksi
+Dialogue: 0,0:17:56.49,0:17:57.69,Academic,,0,0,0,,dan headroom kapasitas,
+Dialogue: 0,0:17:57.85,0:18:02.04,Academic,,0,0,0,,lalu menerjemahkannya ke rasio hash sadar-SRLG dengan perubahan pemetaan
+Dialogue: 0,0:18:02.08,0:18:05.60,Academic,,0,0,0,,minimal, bukan mengklaim CUSUM atau PCC sebagai temuan baru.
+Dialogue: 0,0:18:05.76,0:18:10.08,Academic,,0,0,0,,Ringkasnya: secara konsep, komitmen per-koneksi menjawab mengapa ambang
+Dialogue: 0,0:18:10.12,0:18:12.94,Academic,,0,0,0,,asimetris dan headroom menjawab seberapa besar
+Dialogue: 0,0:18:13.10,0:18:19.58,Academic,,0,0,0,,secara bukti awal, 106 jam pengamatan dengan 896.721 probe lintas tiga jalur
+Dialogue: 0,0:18:19.62,0:18:24.42,Academic,,0,0,0,,membuktikan SRLG dan reduksi transisi hingga 84,5 persen
+Dialogue: 0,0:18:24.58,0:18:29.03,Academic,,0,0,0,,dan secara kejujuran batas, studi dilakukan pada satu situs tanpa migrasi sesi
+Dialogue: 0,0:18:29.07,0:18:33.15,Academic,,0,0,0,,aktif dengan uji ablasi serta pembanding nftables pada tahap pengujian.
+Dialogue: 0,0:18:33.31,0:18:37.44,Academic,,0,0,0,,Terima kasih atas perhatian Bapak dan Ibu sekalian; saya sangat mengharapkan
+Dialogue: 0,0:18:37.48,0:18:40.44,Academic,,0,0,0,,masukan dan arahan untuk penyempurnaan penelitian ini.
+Dialogue: 0,0:18:40.60,0:18:43.91,Academic,,0,0,0,,Wassalamu'alaikum warahmatullahi wabarakatuh.

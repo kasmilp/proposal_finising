@@ -1,0 +1,84 @@
+{
+  "slide": 8,
+  "title": "Detail Arsitektur 5 Lapisan & 10 Invarian Keamanan",
+  "duration": 57.232,
+  "word_count": 125,
+  "sentences": 8,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 4.361,
+      "text": "Membedah lebih dalam diagram container C4 level dua di sisi kiri, server"
+    },
+    {
+      "start": 4.361,
+      "end": 8.904,
+      "text": "kontroler terdiri atas 14 komponen modular dalam lima lapisan L1 hingga L5."
+    },
+    {
+      "start": 9.064,
+      "end": 13.643,
+      "text": "Disiplin utamanya: hanya lapisan empat, yaitu Actuator Adapter setelah lolos"
+    },
+    {
+      "start": 13.643,
+      "end": 17.8,
+      "text": "validasi Safety Supervisor, yang memegang kredensial tulis ke router."
+    },
+    {
+      "start": 17.96,
+      "end": 23.288,
+      "text": "Lapisan sensing, keputusan, dan observabilitas bersifat read-only."
+    },
+    {
+      "start": 23.448,
+      "end": 27.472,
+      "text": "Untuk melindungi pelanggan produksi, lima invarian keamanan wajib"
+    },
+    {
+      "start": 27.472,
+      "end": 28.896,
+      "text": "dikunci di kanan bawah."
+    },
+    {
+      "start": 29.056,
+      "end": 33.601,
+      "text": "Pertama, data plane mandiri penuh: bila kontroler mati, router tetap"
+    },
+    {
+      "start": 33.601,
+      "end": 36.208,
+      "text": "meneruskan trafik dengan peta terakhir."
+    },
+    {
+      "start": 36.368,
+      "end": 41.178,
+      "text": "Kedua, satu penulis tunggal dan tidak ada penulisan tanpa transisi, disertai"
+    },
+    {
+      "start": 41.178,
+      "end": 43.52,
+      "text": "verifikasi baca-balik atau read-back."
+    },
+    {
+      "start": 43.68,
+      "end": 48.282,
+      "text": "Ketiga, fail-safe otomatis ke rasio nominal satu banding satu banding satu"
+    },
+    {
+      "start": 48.282,
+      "end": 50.832,
+      "text": "jika state korup atau API gagal berulang."
+    },
+    {
+      "start": 50.992,
+      "end": 55.449,
+      "text": "Keempat, urutan CUSUM memakai indeks siklus dengan jam monotonik agar kebal"
+    },
+    {
+      "start": 55.449,
+      "end": 57.232,
+      "text": "terhadap loncatan jam dinding."
+    }
+  ]
+}

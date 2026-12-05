@@ -1,0 +1,84 @@
+{
+  "slide": 9,
+  "title": "Skema Data, Kolektor Baseline, & Replay Deterministik",
+  "duration": 61.232,
+  "word_count": 128,
+  "sentences": 9,
+  "cues": [
+    {
+      "start": 0.0,
+      "end": 4.173,
+      "text": "Pada Subbab dua titik lima titik dua, basis data deret waktu menjadi syarat"
+    },
+    {
+      "start": 4.173,
+      "end": 7.512,
+      "text": "mutlak karena statistik CUSUM bergantung pada urutan siklus."
+    },
+    {
+      "start": 7.672,
+      "end": 11.824,
+      "text": "Gambar sembilan di sebelah kiri memetakan enam jenis rekaman utama."
+    },
+    {
+      "start": 11.984,
+      "end": 17.034,
+      "text": "Empat rekaman berasal dari kolektor baseline: probe yang mencatat RTT, loss,"
+    },
+    {
+      "start": 17.034,
+      "end": 19.16,
+      "text": "dan status buruk tiap enam detik"
+    },
+    {
+      "start": 19.32,
+      "end": 22.728,
+      "text": "connection_stock untuk estimasi loop lambat"
+    },
+    {
+      "start": 22.888,
+      "end": 25.864,
+      "text": "mangle untuk konfigurasi PCC"
+    },
+    {
+      "start": 26.024,
+      "end": 29.984,
+      "text": "dan interface untuk delta byte guna menghitung bobot jalur."
+    },
+    {
+      "start": 30.144,
+      "end": 35.799,
+      "text": "Dua rekaman sisanya ditulis lapisan keputusan: statistik_cusum yang menyimpan"
+    },
+    {
+      "start": 35.799,
+      "end": 41.455,
+      "text": "S↓, S↑, pola biner, serta LLR; dan decision_log yang merekam setiap transisi,"
+    },
+    {
+      "start": 41.455,
+      "end": 44.76,
+      "text": "diff bucket, latensi tulis, dan mode operasi."
+    },
+    {
+      "start": 44.92,
+      "end": 50.398,
+      "text": "Fondasi ini telah menghimpun 19 sesi berdurasi sekitar 106 jam"
+    },
+    {
+      "start": 50.398,
+      "end": 52.96,
+      "text": "efektif dengan 896.721 probe."
+    },
+    {
+      "start": 53.12,
+      "end": 57.587,
+      "text": "Uji replay berulang menghasilkan hash SHA yang 100 persen identik antar-run,"
+    },
+    {
+      "start": 57.587,
+      "end": 61.232,
+      "text": "menjamin perbandingan kebijakan A hingga D bebas bias masukan."
+    }
+  ]
+}
