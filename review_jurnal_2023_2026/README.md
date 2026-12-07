@@ -55,7 +55,7 @@ Folder ini berisi **review literatur terstruktur** untuk proposal:
 
 1. **Rasio statis tidak lagi memadai** ketika jalur LEO mengalami degradasi cepat dan kapasitas berubah (P05, P06, P08, P12, P18).
 2. **Ambang deteksi dapat diturunkan dari biaya**, bukan hanya dari ARL, dan desain ekonomi chart sudah menunjukkan manfaatnya (P23, P24, P38, P40).
-3. **Kuantisasi hash dan SRLG dapat dipertemukan**, tetapi belum ada yang melakukannya untuk rasio per-koneksi multi-WAN (P13, P14, P21, P48, P49).
+3. **Kuantisasi hash dan SRLG dapat dipertemukan**, namun sepanjang penelusuran pada literatur 2023–2026 yang ditelaah, belum ditemukan studi yang menerapkannya untuk rasio per-koneksi multi-WAN (P13, P14, P21, P48, P49).
 
 ## 6. Batasan folder ini
 

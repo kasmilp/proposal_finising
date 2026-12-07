@@ -41,7 +41,7 @@ SECTIONS = {
         "file": "1.2.2_FO_dan_LEO_Starlink.md",
         "function": "Menjelaskan sifat dinamis jalur FO dan LEO Starlink serta skala waktu degradasi yang menjadi dasar pemilihan interval probe dan waktu reaksi histeresis.",
         "message": "LEO Starlink sangat dinamis pada skala detik sampai menit; outage, obstruksi, dan rekonfigurasi periodik harus tercermin dalam desain sampling dan ambang.",
-        "gap": "Belum ada model yang menghubungkan pola degradasi LEO yang terukur dengan ambang keputusan pembagian beban secara eksplisit.",
+        "gap": "Sejauh penelusuran pada literatur 2023–2026 yang ditelaah, belum ditemukan model yang menghubungkan pola degradasi LEO yang terukur dengan ambang keputusan pembagian beban secara eksplisit.",
         "sentence": "Pengukuran Starlink menunjukkan variasi throughput dan latensi yang jauh lebih besar daripada jaringan terestrial, termasuk outage dan lonjakan packet loss akibat obstruksi serta rekonfigurasi periodik (Ma et al., 2023; Laniewski et al., 2025; Mohan et al., 2024).",
     },
     "1.2.3": {
@@ -98,7 +98,7 @@ SECTIONS = {
         "file": "1.2.9_Komitmen_koneksi_dan_biaya.md",
         "function": "Memodelkan komitmen per-koneksi, biaya keputusan salah, dan preseden desain ekonomi chart.",
         "message": "Desain ekonomi chart membuktikan parameter deteksi dapat dioptimalkan dari biaya; tetapi model yang ada belum memuat umur koneksi, porsi beban, dan headroom multi-WAN.",
-        "gap": "Belum ada model biaya yang memuat komitmen per-koneksi (λ, w, L, G) dan menerjemahkannya menjadi ambang asimetris.",
+        "gap": "Sejauh penelusuran pada literatur 2023–2026 yang ditelaah, belum ditemukan model biaya yang memuat komitmen per-koneksi (λ, w, L, G) dan menerjemahkannya menjadi ambang asimetris.",
         "sentence": "Desain ekonomi chart menunjukkan bahwa parameter deteksi dapat dipilih dengan meminimalkan biaya total, bukan hanya ARL (Shojaee et al., 2024; García-Bustos & Ramírez-Figueroa, 2023), tetapi model tersebut belum memuat komitmen umur koneksi dan porsi beban pada jaringan multi-WAN.",
     },
     "1.2.10": {
@@ -821,7 +821,7 @@ Folder ini berisi **review literatur terstruktur** untuk proposal:
 
 1. **Rasio statis tidak lagi memadai** ketika jalur LEO mengalami degradasi cepat dan kapasitas berubah (P05, P06, P08, P12, P18).
 2. **Ambang deteksi dapat diturunkan dari biaya**, bukan hanya dari ARL, dan desain ekonomi chart sudah menunjukkan manfaatnya (P23, P24, P38, P40).
-3. **Kuantisasi hash dan SRLG dapat dipertemukan**, tetapi belum ada yang melakukannya untuk rasio per-koneksi multi-WAN (P13, P14, P21, P48, P49).
+3. **Kuantisasi hash dan SRLG dapat dipertemukan**, namun sepanjang penelusuran pada literatur 2023–2026 yang ditelaah, belum ditemukan studi yang menerapkannya untuk rasio per-koneksi multi-WAN (P13, P14, P21, P48, P49).
 
 ## 6. Batasan folder ini
 

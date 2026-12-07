@@ -1,0 +1,123 @@
+1
+00:00:00,700 --> 00:00:06,165
+Pada kondisi normal, Fiber Optik IndiHome, Starlink A, dan Starlink B aktif
+
+2
+00:00:06,205 --> 00:00:09,508
+bersamaan melalui Router MikroTik RB1100AHx4.
+
+3
+00:00:09,628 --> 00:00:14,497
+Mekanisme PCC membagi koneksi pelanggan ke tiga jalur dengan delay, jitter,
+
+4
+00:00:14,537 --> 00:00:16,828
+packet loss, dan throughput stabil.
+
+5
+00:00:17,828 --> 00:00:22,271
+Terpisah dari jalur trafik produksi, Server Controller memantau
+
+6
+00:00:22,311 --> 00:00:23,948
+ketiga WAN via API-SSL.
+
+7
+00:00:24,068 --> 00:00:28,824
+Controller mengambil statistik, menjalankan probe kualitas, mengolah delay,
+
+8
+00:00:28,864 --> 00:00:33,596
+jitter, loss, dan throughput, lalu mencatatnya pada dashboard waktu nyata.
+
+9
+00:00:34,596 --> 00:00:38,172
+Gangguan terkontrol terjadi bertahap pada Starlink A.
+
+10
+00:00:38,292 --> 00:00:42,826
+Delay dan jitter meningkat, packet loss bertambah, serta throughput menurun,
+
+11
+00:00:42,866 --> 00:00:45,876
+sementara Fiber Optik dan Starlink B tetap stabil.
+
+12
+00:00:45,996 --> 00:00:49,716
+Jalur tidak langsung diputus agar controller mengamati trennya.
+
+13
+00:00:50,716 --> 00:00:54,748
+Server Controller menerapkan Histeresis Asimetris Sekuensial.
+
+14
+00:00:54,868 --> 00:00:58,580
+Keputusan berbasis pengamatan berurutan terhadap ambang asimetris, bukan
+
+15
+00:00:58,620 --> 00:01:02,436
+sampel tunggal, dengan menimbang kapasitas jalur sehat serta komitmen sesi
+
+16
+00:01:02,476 --> 00:01:04,612
+aktif sebelum menetapkan alokasi adaptif.
+
+17
+00:01:05,612 --> 00:01:10,364
+Controller memperbarui aturan PCC pada MikroTik melalui API-SSL.
+
+18
+00:01:10,484 --> 00:01:14,129
+Koneksi lama tetap berjalan pada jalur asalnya, sedangkan koneksi baru
+
+19
+00:01:14,169 --> 00:01:17,393
+diarahkan lebih banyak ke Fiber Optik dan Starlink B sementara
+
+20
+00:01:17,433 --> 00:01:18,644
+Starlink A tetap aktif.
+
+21
+00:01:19,644 --> 00:01:23,842
+Setelah adaptasi, Fiber Optik dan Starlink B menanggung porsi koneksi baru
+
+22
+00:01:23,882 --> 00:01:27,204
+lebih besar, sedangkan alokasi baru Starlink A diperkecil.
+
+23
+00:01:27,324 --> 00:01:31,520
+Paparan jalur terdegradasi menurun dengan perubahan konfigurasi minimal dan
+
+24
+00:01:31,560 --> 00:01:32,916
+sesi lama tetap terjaga.
+
+25
+00:01:33,916 --> 00:01:36,704
+Saat Starlink A kembali membaik, controller tidak
+
+26
+00:01:36,744 --> 00:01:38,764
+segera mengembalikan alokasi penuh.
+
+27
+00:01:38,884 --> 00:01:42,611
+Pengamatan berurutan diuji terhadap ambang pemulihan yang lebih ketat guna
+
+28
+00:01:42,651 --> 00:01:46,468
+mencegah flapping, lalu distribusi koneksi baru dipulihkan secara bertahap.
+
+29
+00:01:47,468 --> 00:01:51,324
+Quality-Aware Session-Preserving Adaptive Load Balancing: pemantauan
+
+30
+00:01:51,364 --> 00:01:54,360
+adaptif, alokasi koneksi cerdas, dan manajemen trafik
+
+31
+00:01:54,400 --> 00:01:56,348
+yang menjaga keberlangsungan sesi.

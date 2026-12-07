@@ -1,0 +1,8 @@
+{
+  "name": "simulasi-video-multiwan",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

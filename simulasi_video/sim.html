@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>3D Network Simulation — Adaptive Load Balancing with Quality-Aware Controller</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #F4F7FB;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+  }
+  #canvas-container {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    z-index: 1;
+  }
+  /* Top progress bar */
+  #progress-track {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: rgba(15, 23, 42, 0.08);
+    z-index: 30;
+  }
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #0EA5A4, #2563EB, #6366F1);
+  }
+  /* Top Header Bar */
+  #top-bar {
+    position: absolute;
+    top: 18px; left: 28px; right: 28px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+    z-index: 20;
+  }
+  .top-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .scene-pill {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #0F172A;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .scene-pill.warn { background: #D97706; }
+  .scene-pill.danger { background: #DC2626; }
+  .scene-pill.ctrl { background: #4F46E5; }
+  .scene-pill.good { background: #0D9488; }
+  #scene-title {
+    font-size: 19px;
+    font-weight: 700;
+    color: #0F172A;
+    letter-spacing: -0.01em;
+  }
+  .legend-bar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .leg-line {
+    width: 24px;
+    height: 3.5px;
+    border-radius: 2px;
+    background: #0D9488;
+  }
+  .leg-line.api {
+    height: 0;
+    border-top: 3px dashed #6366F1;
+    background: none;
+  }
+  .leg-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+  }
+  .leg-diamond {
+    width: 10px;
+    height: 10px;
+    transform: rotate(45deg);
+    border-radius: 2px;
+  }
+
+  /* 3D Projected Floating Labels */
+  #labels-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+  }
+  .node-label {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    background: rgba(255, 255, 255, 0.93);
+    border: 1.5px solid rgba(15, 23, 42, 0.14);
+    border-radius: 10px;
+    padding: 7px 12px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.09);
+    white-space: nowrap;
+  }
+  .node-label .nl-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .node-label .nl-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #10B981;
+    flex-shrink: 0;
+  }
+  .node-label .nl-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0F172A;
+    line-height: 1.15;
+  }
+  .node-label .nl-sub {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .node-label .nl-iface {
+    font-family: 'Cascadia Mono', 'Consolas', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0369A1;
+    background: #E0F2FE;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .node-label .nl-iface.api {
+    color: #4338CA;
+    background: #EEF2FF;
+  }
+  .node-label .nl-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 1px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .badge-ok { background: #D1FAE5; color: #065F46; }
+  .badge-warn { background: #FEF3C7; color: #92400E; }
+  .badge-bad { background: #FEE2E2; color: #991B1B; }
+  .badge-rec { background: #E0F2FE; color: #075985; }
+  .badge-ctrl { background: #EEF2FF; color: #3730A3; }
+
+  .node-label.compact {
+    padding: 4px 9px;
+    border-radius: 7px;
+  }
+  .node-label.compact .nl-title {
+    font-size: 12px;
+  }
+  .node-label.api-tag {
+    background: rgba(238, 242, 255, 0.95);
+    border: 1.5px solid #6366F1;
+    padding: 5px 11px;
+  }
+  .node-label.api-tag .nl-title {
+    color: #3730A3;
+    font-size: 12.5px;
+  }
+
+  /* Side HUD Panel (Right Side) */
+  #hud-right {
+    position: absolute;
+    top: 94px;
+    right: 26px;
+    width: 448px;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(15, 23, 42, 0.11);
+    border-radius: 16px;
+    box-shadow: 0 14px 40px rgba(15, 23, 42, 0.10);
+    padding: 16px 18px;
+    z-index: 22;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .hud-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #E2E8F0;
+    padding-bottom: 10px;
+  }
+  .hud-title {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.01em;
+  }
+  .hud-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .metric-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .metric-card {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 9px 11px;
+  }
+  .metric-card-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .mc-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: #334155;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .mc-state {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .chart-box {
+    width: 100%;
+    height: 62px;
+    display: block;
+  }
+  .wan-legend-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    background: #F1F5F9;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  .wl-item { display: flex; align-items: center; gap: 5px; }
+  .wl-swatch { width: 10px; height: 3.5px; border-radius: 2px; }
+
+  /* Step list inside HUD */
+  .step-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .step-item.active {
+    background: #EEF2FF;
+    border-color: #6366F1;
+    color: #1E1B4B;
+    font-weight: 700;
+  }
+  .step-item.done {
+    background: #ECFDF5;
+    border-color: #10B981;
+    color: #064E3B;
+  }
+  .step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: #E2E8F0;
+    color: #334155;
+    flex-shrink: 0;
+  }
+  .step-item.active .step-num { background: #4F46E5; color: #FFF; }
+  .step-item.done .step-num { background: #10B981; color: #FFF; }
+
+  /* Decision Indicator Badges (Scene 4) */
+  .decision-stack {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .dec-badge {
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+    color: #94A3B8;
+    text-align: center;
+  }
+  .dec-badge.lit-red {
+    background: #FEF2F2;
+    border-color: #EF4444;
+    color: #991B1B;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.22);
+  }
+  .dec-badge.lit-indigo {
+    background: #EEF2FF;
+    border-color: #6366F1;
+    color: #312E81;
+    box-shadow: 0 0 12px rgba(99, 102, 241, 0.22);
+  }
+  .dec-badge.lit-amber {
+    background: #FFFBEB;
+    border-color: #F59E0B;
+    color: #92400E;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.22);
+  }
+  .dec-badge.lit-teal {
+    background: #F0FDFA;
+    border-color: #0D9488;
+    color: #115E59;
+    box-shadow: 0 0 14px rgba(13, 148, 136, 0.28);
+  }
+
+  /* Allocation bars (qualitative, NO invented ratio numbers) */
+  .alloc-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .alloc-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .alloc-lbl { width: 118px; color: #1E293B; }
+  .alloc-track {
+    flex: 1;
+    height: 12px;
+    background: #E2E8F0;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .alloc-fill {
+    height: 100%;
+    border-radius: 6px;
+  }
+  .alloc-note {
+    width: 110px;
+    text-align: right;
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  /* Comparison Table (Scene 6) */
+  .cmp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .cmp-table th {
+    text-align: left;
+    padding: 6px 8px;
+    background: #F1F5F9;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1.5px solid #CBD5E1;
+  }
+  .cmp-table td {
+    padding: 6.5px 8px;
+    border-bottom: 1px solid #E2E8F0;
+    font-weight: 600;
+    color: #1E293B;
+  }
+  .cmp-bad { color: #B91C1C; font-weight: 700; }
+  .cmp-good { color: #0F766E; font-weight: 800; }
+
+  /* Left compact callout card (used selectively in Scene 3/4/5) */
+  #hud-left {
+    position: absolute;
+    top: 94px;
+    left: 28px;
+    width: 340px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(15, 23, 42, 0.11);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    padding: 14px 16px;
+    z-index: 21;
+    display: none;
+  }
+  .info-kv {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    padding: 4px 0;
+    border-bottom: 1px dashed #E2E8F0;
+  }
+  .info-kv:last-child { border-bottom: none; }
+  .info-k { color: #475569; font-weight: 600; }
+  .info-v { color: #0F172A; font-weight: 800; }
+
+  /* Closing Title Overlay (Scene 8) */
+  #closing-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 92px;
+    pointer-events: none;
+    z-index: 25;
+    opacity: 0;
+  }
+  .closing-card {
+    background: rgba(255, 255, 255, 0.93);
+    backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(15, 23, 42, 0.12);
+    border-radius: 18px;
+    padding: 20px 44px;
+    text-align: center;
+    max-width: 1320px;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+  }
+  .closing-kicker {
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    color: #0D9488;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .closing-main {
+    font-size: 29px;
+    font-weight: 900;
+    color: #0F172A;
+    letter-spacing: 0.015em;
+    line-height: 1.2;
+    margin-bottom: 7px;
+    white-space: nowrap;
+  }
+  .closing-sub {
+    font-size: 18.5px;
+    font-weight: 700;
+    color: #3730A3;
+    margin-bottom: 10px;
+  }
+  .closing-quote {
+    font-size: 15.5px;
+    font-weight: 500;
+    font-style: italic;
+    color: #334155;
+    border-top: 1px solid #E2E8F0;
+    padding-top: 9px;
+  }
+
+  /* Bottom Subtitle Strip */
+  #subtitle-bar {
+    position: absolute;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 1420px;
+    padding: 10px 26px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.86);
+    color: #F8FAFC;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.32;
+    text-align: center;
+    letter-spacing: 0.005em;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.20);
+    z-index: 28;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+  <div id="canvas-container"></div>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+
+  <div id="top-bar">
+    <div class="top-left">
+      <div id="scene-pill" class="scene-pill">ADEGAN 1 / 7</div>
+      <div id="scene-title">Kondisi Jaringan Normal</div>
+    </div>
+    <div class="legend-bar">
+      <div class="legend-item"><span class="leg-line"></span>Trafik Produksi</div>
+      <div class="legend-item"><span class="leg-line api"></span>Manajemen API-SSL</div>
+      <div class="legend-item"><span class="leg-diamond" style="background:#F59E0B"></span>Sesi Lama (Dipertahankan)</div>
+      <div class="legend-item"><span class="leg-dot" style="background:#0284C7"></span>Sesi Baru (Adaptif)</div>
+    </div>
+  </div>
+
+  <div id="labels-layer"></div>
+  <div id="hud-left"></div>
+  <div id="hud-right"></div>
+
+  <div id="closing-overlay">
+    <div class="closing-card">
+      <div class="closing-kicker">Magister Teknik Informatika · Simulasi Arsitektur Multi-WAN Heterogen</div>
+      <div class="closing-main">QUALITY-AWARE SESSION-PRESERVING ADAPTIVE LOAD BALANCING</div>
+      <div class="closing-sub">Sequential Asymmetric Hysteresis for Heterogeneous Multi-WAN Networks</div>
+      <div class="closing-quote">"Adaptive monitoring, intelligent connection allocation, and session-preserving traffic management."</div>
+    </div>
+  </div>
+
+  <div id="subtitle-bar"></div>
+
+  <script type="module" src="./sim.js"></script>
+</body>
+</html>

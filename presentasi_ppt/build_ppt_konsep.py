@@ -445,7 +445,7 @@ def slide_04_position_map(prs):
 
     picture_fit(s, os.path.join(IMG_NOV, "02_peta_posisi.png"),
                 MX, 1.54, 8.15, 5.22,
-                caption="Peta posisi paper terdekat terhadap wilayah usulan (kuadran kanan-atas masih kosong)")
+                caption="Peta posisi paper terdekat terhadap wilayah usulan (belum ditemukan studi di kuadran kanan-atas pada 50 publikasi yang ditelaah)")
 
     # Right commentary cards
     rect(s, 9.00, 1.54, 3.71, 1.66, fill=WHITE, line=BORDER, radius=0.05)
@@ -509,9 +509,9 @@ def slide_05_contribution_location(prs):
     badge(s, 9.88, 1.70, 2.45, 0.28, "BUKTI YANG DIUJI (K4)", fill=EMERALD, fg=WHITE, size=7.6)
     bullets(s, 9.88, 2.08, 2.68, 1.74, [
         "H1: E & F turun (U setara)",
-        "H2: E turun & QoS klien naik",
+        "H2: E turun & QoS membaik",
         "Ablasi: tetap vs adaptif",
-        "Netralitas: PCC vs nftables",
+        "Pembanding: PCC vs nftables",
         "Replay → shadow → aktif",
     ], size=8.6, color=OBSIDIAN, ls=1.20, sa=3.5)
 
@@ -539,48 +539,47 @@ def slide_05_contribution_location(prs):
 def slide_06_problem_objectives(prs):
     s = prs.slides.add_slide(prs.slide_layouts[6])
     chrome(s, "05 · Rumusan, Tujuan, & Batasan",
-           "Pertanyaan penelitian, empat tujuan khusus, dan ruang lingkup",
-           "Subbab 1.3, 1.5, dan 1.7: setiap tujuan khusus memetakan langsung ke kontribusi K1–K4.", 6)
+           "Pertanyaan penelitian, tiga tujuan khusus, dan ruang lingkup",
+           "Subbab 1.3, 1.5, dan 1.7: diselaraskan penuh dengan naskah proposal terbaru (parameter packet loss & RTT).", 6)
 
     rect(s, MX, 1.56, 12.09, 1.52, fill=OBSIDIAN, radius=0.06)
     rect(s, MX, 1.56, 0.08, 1.52, fill=CRIMSON)
-    text(s, 0.88, 1.68, 4.8, 0.22, "RUMUSAN MASALAH (SUBBAB 1.3)", size=8.4, color=GOLD_LIGHT, bold=True, spacing=120)
-    text(s, 0.88, 1.94, 11.6, 1.04,
-         "Bagaimana merumuskan keputusan pembagian beban per-koneksi pada jaringan multi-WAN "
-         "(satu jalur FO dan dua jalur Starlink) agar adaptif terhadap degradasi dan pemulihan jalur? "
-         "Keputusan tersebut harus menggunakan histeresis asimetris sekuensial dengan ambang adaptif "
-         "berbasis kondisi operasional, memperhitungkan risiko antarjalur dan kapasitas cadangan, serta "
-         "menghasilkan rasio PCC dengan perubahan pemetaan minimal tanpa mengurangi pemanfaatan jalur sehat.",
-         size=10.5, color=WHITE, ls=1.18)
+    text(s, 0.88, 1.66, 4.8, 0.22, "RUMUSAN MASALAH (SUBBAB 1.3)", size=8.4, color=GOLD_LIGHT, bold=True, spacing=120)
+    text(s, 0.88, 1.92, 11.6, 0.62,
+         "Bagaimana meningkatkan keandalan koneksi jaringan multi-WAN ketika terjadi degradasi "
+         "kualitas jalur ISP berdasarkan parameter packet loss dan RTT?",
+         size=12.2, color=WHITE, bold=True, ls=1.20)
+    text(s, 0.88, 2.60, 11.6, 0.36,
+         "Operasionalisasi (1.4–1.5): lapisan keputusan histeresis asimetris sekuensial dengan ambang adaptif "
+         "pada 1 FO + 2 Starlink (menekan paparan E & frekuensi F, menjaga U, serta memperbaiki QoS klien).",
+         size=8.8, color=BORDER, ls=1.14)
 
     objs = [
-        ("T1 → K1", "Model Netral-Vendor", STEEL, STEEL_PALE,
-         "Merumuskan model sistem memuat komitmen per-koneksi, aktuator hash terkuantisasi, dan metrik paparan (E), kapasitas tertahan (U), serta frekuensi rekonfigurasi (F)."),
-        ("T2 → K2", "Deteksi & Ambang Adaptif", CRIMSON, CRIMSON_PALE,
-         "Merancang uji CUSUM dua arah multi-target dan menurunkan ambang evakuasi serta pemulihan dari konsekuensi keputusan per-koneksi dan headroom kapasitas."),
-        ("T3 → K3", "Peta Aksi & Aktuator", EMERALD, EMERALD_PALE,
-         "Merancang peta aksi sadar-SRLG dan kuantisasi perubahan minimal, lalu mewujudkannya pada PCC RouterOS serta nftables Linux sebagai pembanding."),
-        ("T4 → K4", "Evaluasi Berjenjang", GOLD, GOLD_PALE,
-         "Mengevaluasi terhadap PCC statis, k-sampel-berturut, dan CUSUM simetris lewat replay, mode bayangan, dan produksi aktif dari sisi E, U, F, dan QoS klien."),
+        ("T1 → K1–K2", "Model & Ambang Adaptif", CRIMSON, CRIMSON_PALE,
+         "Merumuskan model pembagian beban per-koneksi dengan CUSUM dua arah (berbasis packet loss dan RTT) serta ambang evakuasi dan pemulihan adaptif berbasis headroom kapasitas."),
+        ("T2 → K3", "Peta Aksi SRLG & Aktuator", EMERALD, EMERALD_PALE,
+         "Merancang peta aksi sadar risiko bersama (SRLG) dan kuantisasi hash perubahan minimal, lalu mengimplementasikannya pada PCC RouterOS serta nftables Linux."),
+        ("T3 → K4", "Evaluasi Komparatif", GOLD, GOLD_PALE,
+         "Mengevaluasi kinerja sistem dibandingkan PCC statis, histeresis k-sampel-berturut, dan CUSUM simetris dari sisi E, U, F, dan QoS sisi klien."),
     ]
     ox = MX
-    ow = 2.86
-    og = 0.215
+    ow = 3.85
+    og = 0.27
     for tag, title, col, tint, desc in objs:
         rect(s, ox, 3.28, ow, 2.74, fill=WHITE, line=BORDER, radius=0.05)
         rect(s, ox, 3.28, ow, 0.06, fill=col)
-        badge(s, ox + 0.16, 3.46, 1.05, 0.26, tag, fill=col, size=8.0)
-        text(s, ox + 0.16, 3.82, ow - 0.32, 0.30, title, size=10.5, color=OBSIDIAN, bold=True)
-        text(s, ox + 0.16, 4.18, ow - 0.32, 1.68, desc, size=8.8, color=SLATE, ls=1.18)
+        badge(s, ox + 0.18, 3.48, 1.30, 0.26, tag, fill=col, size=8.0)
+        text(s, ox + 0.18, 3.86, ow - 0.36, 0.30, title, size=11.0, color=OBSIDIAN, bold=True)
+        text(s, ox + 0.18, 4.24, ow - 0.36, 1.62, desc, size=9.2, color=SLATE, ls=1.22)
         ox += ow + og
 
     rect(s, MX, 6.22, 12.09, 0.68, fill=MIST, line=BORDER, radius=0.05)
     rect(s, MX, 6.22, 0.07, 0.68, fill=SLATE)
     text(s, 0.84, 6.32, 1.60, 0.48, "BATASAN\n(SUBBAB 1.7)", size=8.0, color=OBSIDIAN, bold=True)
-    text(s, 2.38, 6.32, 10.15, 0.50,
-         "Diujikan pada 1 RT/RW Net (1 FO + 2 Starlink, belum diklaim umum ke enterprise) · Pengamatan via /ping M = 2 target (tanpa telemetri internal Starlink) · "
-         "Penurunan ambang orde-pertama (bukan MDP eksak) · Hanya memengaruhi koneksi baru (tanpa migrasi sesi aktif).",
-         size=8.4, color=SLATE, ls=1.16)
+    text(s, 2.38, 6.30, 10.15, 0.54,
+         "1 RT/RW Net (1 FO IndiHome + 2 Starlink, belum ke enterprise) · Observasi /ping M = 2 target (tanpa telemetri internal Starlink) · "
+         "Aproksimasi orde-pertama Lorden (bukan MDP eksak) · PCC RouterOS & nftables (tanpa migrasi sesi aktif) · Keamanan API-SSL jaringan manajemen.",
+         size=8.3, color=SLATE, ls=1.15)
 
 
 # ---------------------------------------------------------------------------
@@ -759,7 +758,7 @@ def slide_08_core_concept(prs):
         "Starlink buruk → alihkan ke FO (hindari SRLG).",
         "FO buruk → bagi merata ke Starlink sehat.",
         "Semua buruk → pertahankan rasio nominal.",
-        "Aktuator netral: PCC RouterOS & Linux nftables.",
+        "Aktuator uji: PCC RouterOS & pembanding Linux nftables.",
     ], size=8.3, color=WHITE, ls=1.18, sa=4, prefix="▪ ")
 
 
@@ -847,9 +846,9 @@ def slide_11_evaluation_ndlc(prs):
     rect(s, MX, 1.56, 0.08, 1.72, fill=CRIMSON)
     badge(s, 0.84, 1.70, 2.50, 0.25, "H1 · MENGUJI KEBARUAN (TESIS)", fill=CRIMSON, fg=WHITE, size=7.8)
     text(s, 0.84, 2.02, 5.50, 0.72,
-         "Ambang adaptif menurunkan paparan E dan frekuensi rekonfigurasi F dibanding k-sampel (B) "
-         "dan CUSUM simetris (C) pada tingkat kapasitas tertahan U yang setara.",
-         size=8.9, color=OBSIDIAN, ls=1.16)
+         "Ambang adaptif berbasis kondisi operasional menurunkan paparan koneksi pada jalur terdegradasi (E) "
+         "dan frekuensi rekonfigurasi (F) dibanding k-sampel (B) & CUSUM simetris (C) pada U yang setara.",
+         size=8.8, color=OBSIDIAN, ls=1.15)
     text(s, 0.84, 2.84, 5.50, 0.34,
          "Dilengkapi analisis sensitivitas rasio tetap (×2, ×4, ×8) untuk memisahkan efek asimetris vs adaptif.",
          size=8.1, color=CRIMSON, bold=True, ls=1.12)
@@ -858,9 +857,9 @@ def slide_11_evaluation_ndlc(prs):
     rect(s, 6.80, 1.56, 0.08, 1.72, fill=STEEL)
     badge(s, 7.02, 1.70, 2.65, 0.25, "H2 · MENGUJI MANFAAT KLIEN", fill=STEEL, fg=WHITE, size=7.8)
     text(s, 7.02, 2.02, 5.50, 0.72,
-         "Sistem usulan (D) menurunkan paparan E dan memperbaiki QoS klien (delay, jitter, packet loss) "
-         "dibanding PCC statis 1:1:1 (A) saat terjadi degradasi jalur.",
-         size=8.9, color=OBSIDIAN, ls=1.16)
+         "Sistem yang diusulkan (D) menurunkan paparan E serta memperbaiki QoS sisi klien (delay, jitter, "
+         "packet loss turun; throughput naik) dibanding PCC statis 1:1:1 (A) saat terjadi degradasi jalur.",
+         size=8.8, color=OBSIDIAN, ls=1.15)
     text(s, 7.02, 2.84, 5.50, 0.34,
          "Uji statistik: Shapiro–Wilk → uji-t/Wilcoxon (berpasangan) & Mann–Whitney U (produksi), α = 0,05 + CI 95%.",
          size=8.1, color=STEEL, bold=True, ls=1.12)
@@ -872,7 +871,7 @@ def slide_11_evaluation_ndlc(prs):
     stages = [
         ("Tahap 1 · Replay Offline", "Semua skenario (A–E) dijalankan pada rekaman identik → selisih murni dari aturan keputusan.", EMERALD),
         ("Tahap 2 · Mode Bayangan + Uji Terkendali", "Berjalan serentak read-only tanpa mengubah router; injeksi tc/netem di jam sepi pada PCC & Linux nftables.", STEEL),
-        ("Tahap 3 · Produksi Aktif Berjenjang", "Aktifkan penulisan mangle terbatas dengan saklar rollback seketika ke 1:1:1 + stratifikasi cuaca & headroom.", CRIMSON),
+        ("Tahap 3 · Produksi Aktif Berjenjang", "Pergantian A vs D pada blok waktu berimbang (jam sibuk/normal), saklar rollback seketika, + stratifikasi cuaca & headroom.", CRIMSON),
     ]
     sy = 3.92
     for stt, sdd, scc in stages:
@@ -984,9 +983,9 @@ def main():
         "Slide 1: Mulai langsung dengan 1 kalimat tesis (aturan A1/A4 di 06_SEMINAR_TANYA_JAWAB.md): bukan sekadar deteksi degradasi, tetapi menurunkan besar asimetri ambang dari konsekuensi komitmen per-koneksi dan headroom.",
         "Slide 2: Bukti nyata di RT/RW Net Desa Waeura (1 FO + 2 Starlink): puncak beban 174 Mbps > FO 82 Mbps, korelasi SRLG 0,57-0,78, FO 57% siklus buruk di 17-18 Nov, serta replay 5 sesi awal (6,62% -> 0,18%) dan dilema asimetri 8x di 25 Nov (menahan 21% kapasitas sehat).",
         "Slide 3: Mengapa pendekatan eksisting belum cukup: PCC statis buta degradasi, failover k-sampel/SD-WAN heuristik, skoring sesaat flapping & ML berat, sedangkan CUSUM/histeresis klasik belum dikaitkan dengan komitmen per-koneksi dan headroom.",
-        "Slide 4: Tunjukkan langsung kuadran kanan-atas yang masih kosong pada peta posisi (02_peta_posisi.png). Tekankan ini gap integrasi yang terukur.",
+        "Slide 4: Tunjukkan langsung kuadran kanan-atas pada peta posisi (02_peta_posisi.png) yang belum terisi pada 50 publikasi (2023–2026) yang ditelaah. Tekankan ini celah integrasi terukur berdasarkan penelusuran literatur.",
         "Slide 5 (KUNCI): Bedakan tegas apa yang ADOPSI (CUSUM, histeresis, SRLG, hashing, dua loop, PCC) dan apa LETAK KONTRIBUSI UTAMA (titik sambung: komitmen per-koneksi + headroom -> ambang adaptif -> peta aksi SRLG minimal-remap). Siap jawab jika ditanya 'ini kan cuma integrasi?': betul, titik sambungnya dapat diturunkan, diukur (E/U/F), dan direplikasi.",
-        "Slide 6: Rumusan masalah (1.3), 4 tujuan khusus T1-T4 yang memetakan 1-ke-1 ke K1-K4 (1.5), serta pengakuan batasan ruang lingkup (1.7).",
+        "Slide 6: Rumusan masalah ringkas berbasis packet loss & RTT (1.3), 3 tujuan khusus T1-T3 yang memetakan langsung ke K1-K4 (1.5), serta 7 batasan ruang lingkup (1.7).",
         "Slide 7: Jelaskan alur 6 langkah secara konseptual dan pemisahan Loop Cepat (6 s) vs Loop Lambat (2 menit) sebagai desain pendukung agar router ringan. Catatan jebakan penguji: q0 TIDAK diperbarui di loop lambat, hanya lewat kalibrasi berlabel (2.5.6).",
         "Slide 8 (KONSEP INTI TANPA DINDING RUMUS): Dua pertanyaan kunci — Komitmen per-koneksi menjawab MENGAPA ambang harus asimetris (pemulihan prematur menambat koneksi sepanjang umurnya); Headroom menjawab SEBERAPA besar asimetri saat itu (mengecil saat kapasitas sempit). Tunjukkan contoh visual 3 bucket PCC (hanya 3/1 pindah ke FO, bukan ke Starlink B). Detail rumus tertutup ada di naskah Subbab 2.5.4-2.5.5 jika penguji menanyakan.",
         "Slide 9: Bukti nyata 105,8 jam pada Starlink A (Gambar 4, 13 Nov - 3 Des 2026): k=3 berganti 387 kali, CUSUM simetris 79 kali, CUSUM asimetris hanya 60 kali (-84,5%) dengan alarm palsu bersih 0,34/jam.",

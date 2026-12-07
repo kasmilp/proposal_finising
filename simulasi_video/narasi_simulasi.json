@@ -1,0 +1,50 @@
+[
+  {
+    "scene": 1,
+    "id": "normal",
+    "title": "Adegan 1 — Kondisi Jaringan Normal",
+    "narration": "Pada kondisi normal, Fiber Optik IndiHome, Starlink A, dan Starlink B aktif bersamaan melalui Router MikroTik RB1100AHx4. Mekanisme P-C-C membagi koneksi pelanggan ke tiga jalur dengan delay, jitter, packet loss, dan throughput stabil."
+  },
+  {
+    "scene": 2,
+    "id": "monitoring",
+    "title": "Adegan 2 — Monitoring Server Controller",
+    "narration": "Terpisah dari jalur trafik produksi, Server Controller memantau ketiga W-A-N via A-P-I S-S-L. Controller mengambil statistik, menjalankan probe kualitas, mengolah delay, jitter, loss, dan throughput, lalu mencatatnya pada dashboard waktu nyata."
+  },
+  {
+    "scene": 3,
+    "id": "degradation",
+    "title": "Adegan 3 — Simulasi Gangguan WAN2 Starlink A",
+    "narration": "Gangguan terkontrol terjadi bertahap pada Starlink A. Delay dan jitter meningkat, packet loss bertambah, serta throughput menurun, sementara Fiber Optik dan Starlink B tetap stabil. Jalur tidak langsung diputus agar controller mengamati trennya."
+  },
+  {
+    "scene": 4,
+    "id": "decision",
+    "title": "Adegan 4 — Pengambilan Keputusan Histeresis Asimetris Sekuensial",
+    "narration": "Server Controller menerapkan Histeresis Asimetris Sekuensial. Keputusan berbasis pengamatan berurutan terhadap ambang asimetris, bukan sampel tunggal, dengan menimbang kapasitas jalur sehat serta komitmen sesi aktif sebelum menetapkan alokasi adaptif."
+  },
+  {
+    "scene": 5,
+    "id": "redistribution",
+    "title": "Adegan 5 — Redistribusi Koneksi melalui MikroTik",
+    "narration": "Controller memperbarui aturan P-C-C pada MikroTik melalui A-P-I S-S-L. Koneksi lama tetap berjalan pada jalur asalnya, sedangkan koneksi baru diarahkan lebih banyak ke Fiber Optik dan Starlink B sementara Starlink A tetap aktif."
+  },
+  {
+    "scene": 6,
+    "id": "post_adaptation",
+    "title": "Adegan 6 — Kondisi Jaringan Setelah Adaptasi",
+    "narration": "Setelah adaptasi, Fiber Optik dan Starlink B menanggung porsi koneksi baru lebih besar, sedangkan alokasi baru Starlink A diperkecil. Paparan jalur terdegradasi menurun dengan perubahan konfigurasi minimal dan sesi lama tetap terjaga."
+  },
+  {
+    "scene": 7,
+    "id": "recovery",
+    "title": "Adegan 7 — Pemulihan WAN2 tanpa Flapping",
+    "narration": "Saat Starlink A kembali membaik, controller tidak segera mengembalikan alokasi penuh. Pengamatan berurutan diuji terhadap ambang pemulihan yang lebih ketat guna mencegah flapping, lalu distribusi koneksi baru dipulihkan secara bertahap."
+  },
+  {
+    "scene": 8,
+    "id": "closing",
+    "title": "Adegan Penutup — Quality-Aware Session-Preserving Adaptive Load Balancing",
+    "narration": "Quality-Aware Session-Preserving Adaptive Load Balancing: pemantauan adaptif, alokasi koneksi cerdas, dan manajemen trafik yang menjaga keberlangsungan sesi."
+  }
+]

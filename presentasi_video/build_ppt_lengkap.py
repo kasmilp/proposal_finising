@@ -408,7 +408,7 @@ def slide_04_position_map(prs):
 
     picture_fit(s, os.path.join(IMG_NOV, "02_peta_posisi.png"),
                 MX, 1.48, 8.15, 5.02,
-                caption="Peta posisi paper terdekat terhadap wilayah usulan (kuadran kanan-atas masih kosong)")
+                caption="Peta posisi paper terdekat terhadap wilayah usulan (belum ditemukan studi di kuadran kanan-atas pada 50 publikasi yang ditelaah)")
 
     rect(s, 9.00, 1.48, 3.71, 1.62, fill=WHITE, line=BORDER, radius=0.05)
     rect(s, 9.00, 1.48, 3.71, 0.06, fill=STEEL)
@@ -501,14 +501,15 @@ def slide_06_problem_objectives(prs):
 
     rect(s, MX, 1.50, 12.09, 1.48, fill=OBSIDIAN, radius=0.06)
     rect(s, MX, 1.50, 0.08, 1.48, fill=CRIMSON)
-    text(s, 0.88, 1.62, 4.8, 0.22, "RUMUSAN MASALAH (SUBBAB 1.3)", size=8.4, color=GOLD_LIGHT, bold=True, spacing=120)
-    text(s, 0.88, 1.88, 11.6, 1.00,
-         "Bagaimana merumuskan keputusan pembagian beban per-koneksi pada jaringan multi-WAN "
-         "(satu jalur FO dan dua jalur Starlink) agar adaptif terhadap degradasi dan pemulihan jalur? "
-         "Keputusan tersebut harus menggunakan histeresis asimetris sekuensial dengan ambang adaptif "
-         "berbasis kondisi operasional, memperhitungkan risiko antarjalur dan kapasitas cadangan, serta "
-         "menghasilkan rasio PCC dengan perubahan pemetaan minimal tanpa mengurangi pemanfaatan jalur sehat.",
-         size=10.3, color=WHITE, ls=1.18)
+    text(s, 0.88, 1.60, 4.8, 0.22, "RUMUSAN MASALAH (SUBBAB 1.3)", size=8.4, color=GOLD_LIGHT, bold=True, spacing=120)
+    text(s, 0.88, 1.86, 11.6, 0.60,
+         "Bagaimana meningkatkan keandalan koneksi jaringan multi-WAN ketika terjadi degradasi "
+         "kualitas jalur ISP berdasarkan parameter packet loss dan throughput?",
+         size=12.0, color=WHITE, bold=True, ls=1.18)
+    text(s, 0.88, 2.52, 11.6, 0.36,
+         "Operasionalisasi (1.4–1.5): lapisan keputusan histeresis asimetris sekuensial dengan ambang adaptif "
+         "pada 1 FO + 2 Starlink (menekan paparan E & frekuensi F, menjaga U, serta meningkatkan QoS klien).",
+         size=8.7, color=BORDER, ls=1.14)
 
     objs = [
         ("T1 → K1", "Model Netral-Vendor", STEEL, STEEL_PALE,
@@ -1069,8 +1070,8 @@ def slide_16_evaluation_ndlc(prs):
     rect(s, 6.80, 1.50, 0.08, 1.66, fill=STEEL)
     badge(s, 7.02, 1.62, 2.65, 0.25, "H2 · MENGUJI MANFAAT KLIEN", fill=STEEL, fg=WHITE, size=7.8)
     text(s, 7.02, 1.94, 5.50, 0.70,
-         "Sistem usulan (D) menurunkan paparan E dan memperbaiki QoS klien (delay, jitter, packet loss) "
-         "dibanding PCC statis 1:1:1 (A) saat terjadi degradasi jalur.",
+         "Sistem usulan (D) menurunkan paparan E serta meningkatkan QoS klien (penurunan delay, jitter, "
+         "dan packet loss, serta throughput lebih tinggi) dibanding PCC statis 1:1:1 (A) saat degradasi.",
          size=8.8, color=OBSIDIAN, ls=1.16)
     text(s, 7.02, 2.72, 5.50, 0.34,
          "Uji statistik: Shapiro–Wilk → uji-t/Wilcoxon (berpasangan) & Mann–Whitney U (produksi), α = 0,05 + CI 95%.",

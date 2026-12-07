@@ -319,8 +319,8 @@ def d02():
     # label kuadran (4 sudut dalam)
     txt(ax, x0 + 0.16, y1 - 0.12, "Berbasis biaya/konsekuensi, bukan rasio hash per-koneksi",
         size=6.4, color=MUTED, z=3)
-    txt(ax, x1 - 0.16, y1 - 0.12, "Rasio hash per-koneksi + konsekuensi & headroom (KOSONG)",
-        size=6.4, color=GREEN_D, ha="right", bold=True, z=3)
+    txt(ax, x1 - 0.16, y1 - 0.12, "Belum ditemukan pada 50 publikasi (2023–2026) yang ditelaah",
+        size=6.3, color=GREEN_D, ha="right", bold=True, z=3)
     txt(ax, x0 + 0.16, y0 + 0.12, "Pemilihan jalur/situs kasar + ambang heuristik/statis",
         size=6.4, color=MUTED, va="bottom", z=3)
     txt(ax, x1 - 0.16, y0 + 0.12, "Granular / sekuensial, tanpa konsekuensi koneksi & headroom",
@@ -411,11 +411,11 @@ def d02():
                                 boxstyle="round,pad=0,rounding_size=0.06",
                                 facecolor=GREEN_T, edgecolor=GREEN, lw=1.0, zorder=2))
     txt(ax, (x0 + x1) / 2, 0.78,
-        "Celah Integrasi Terukur: kuadran kanan-atas masih kosong — belum ada studi yang menurunkan ambang asimetris dari",
-        size=7.1, color=GREEN_D, ha="center", bold=True, z=5)
+        "Celah Integrasi Terukur (50 publikasi 2023–2026): sepanjang penelusuran penulis, belum ditemukan studi yang menurunkan ambang",
+        size=6.8, color=GREEN_D, ha="center", bold=True, z=5)
     txt(ax, (x0 + x1) / 2, 0.54,
-        "konsekuensi komitmen per-koneksi + headroom, lalu menerjemahkannya ke rasio hash per-koneksi sadar-SRLG.",
-        size=7.1, color=GREEN_D, ha="center", bold=True, z=5)
+        "asimetris dari konsekuensi komitmen per-koneksi + headroom, lalu menerjemahkannya ke rasio hash per-koneksi sadar-SRLG.",
+        size=6.8, color=GREEN_D, ha="center", bold=True, z=5)
     save(fig, "02_peta_posisi.png")
 
 

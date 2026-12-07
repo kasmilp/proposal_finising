@@ -1,0 +1,252 @@
+{
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+8%",
+  "total_duration": 118.348,
+  "scenes": [
+    {
+      "scene": 1,
+      "id": "normal",
+      "title": "Adegan 1 — Kondisi Jaringan Normal",
+      "start": 0.0,
+      "end": 17.378,
+      "duration": 17.378,
+      "audio_start": 0.7,
+      "audio_dur": 16.128,
+      "word_count": 33
+    },
+    {
+      "scene": 2,
+      "id": "monitoring",
+      "title": "Adegan 2 — Monitoring Server Controller",
+      "start": 17.378,
+      "end": 34.146,
+      "duration": 16.768,
+      "audio_start": 17.828,
+      "audio_dur": 15.768,
+      "word_count": 31
+    },
+    {
+      "scene": 3,
+      "id": "degradation",
+      "title": "Adegan 3 — Simulasi Gangguan WAN2 Starlink A",
+      "start": 34.146,
+      "end": 50.266,
+      "duration": 16.12,
+      "audio_start": 34.596,
+      "audio_dur": 15.12,
+      "word_count": 33
+    },
+    {
+      "scene": 4,
+      "id": "decision",
+      "title": "Adegan 4 — Pengambilan Keputusan Histeresis Asimetris Sekuensial",
+      "start": 50.266,
+      "end": 65.162,
+      "duration": 14.896,
+      "audio_start": 50.716,
+      "audio_dur": 13.896,
+      "word_count": 29
+    },
+    {
+      "scene": 5,
+      "id": "redistribution",
+      "title": "Adegan 5 — Redistribusi Koneksi melalui MikroTik",
+      "start": 65.162,
+      "end": 79.194,
+      "duration": 14.032,
+      "audio_start": 65.612,
+      "audio_dur": 13.032,
+      "word_count": 33
+    },
+    {
+      "scene": 6,
+      "id": "post_adaptation",
+      "title": "Adegan 6 — Kondisi Jaringan Setelah Adaptasi",
+      "start": 79.194,
+      "end": 93.466,
+      "duration": 14.272,
+      "audio_start": 79.644,
+      "audio_dur": 13.272,
+      "word_count": 32
+    },
+    {
+      "scene": 7,
+      "id": "recovery",
+      "title": "Adegan 7 — Pemulihan WAN2 tanpa Flapping",
+      "start": 93.466,
+      "end": 107.018,
+      "duration": 13.552,
+      "audio_start": 93.916,
+      "audio_dur": 12.552,
+      "word_count": 30
+    },
+    {
+      "scene": 8,
+      "id": "closing",
+      "title": "Adegan Penutup — Quality-Aware Session-Preserving Adaptive Load Balancing",
+      "start": 107.018,
+      "end": 118.348,
+      "duration": 11.33,
+      "audio_start": 107.468,
+      "audio_dur": 8.88,
+      "word_count": 17
+    }
+  ],
+  "cues": [
+    {
+      "start": 0.7,
+      "end": 6.165,
+      "text": "Pada kondisi normal, Fiber Optik IndiHome, Starlink A, dan Starlink B aktif"
+    },
+    {
+      "start": 6.205,
+      "end": 9.508,
+      "text": "bersamaan melalui Router MikroTik RB1100AHx4."
+    },
+    {
+      "start": 9.628,
+      "end": 14.497,
+      "text": "Mekanisme PCC membagi koneksi pelanggan ke tiga jalur dengan delay, jitter,"
+    },
+    {
+      "start": 14.537,
+      "end": 16.828,
+      "text": "packet loss, dan throughput stabil."
+    },
+    {
+      "start": 17.828,
+      "end": 22.271,
+      "text": "Terpisah dari jalur trafik produksi, Server Controller memantau"
+    },
+    {
+      "start": 22.311,
+      "end": 23.948,
+      "text": "ketiga WAN via API-SSL."
+    },
+    {
+      "start": 24.068,
+      "end": 28.824,
+      "text": "Controller mengambil statistik, menjalankan probe kualitas, mengolah delay,"
+    },
+    {
+      "start": 28.864,
+      "end": 33.596,
+      "text": "jitter, loss, dan throughput, lalu mencatatnya pada dashboard waktu nyata."
+    },
+    {
+      "start": 34.596,
+      "end": 38.172,
+      "text": "Gangguan terkontrol terjadi bertahap pada Starlink A."
+    },
+    {
+      "start": 38.292,
+      "end": 42.826,
+      "text": "Delay dan jitter meningkat, packet loss bertambah, serta throughput menurun,"
+    },
+    {
+      "start": 42.866,
+      "end": 45.876,
+      "text": "sementara Fiber Optik dan Starlink B tetap stabil."
+    },
+    {
+      "start": 45.996,
+      "end": 49.716,
+      "text": "Jalur tidak langsung diputus agar controller mengamati trennya."
+    },
+    {
+      "start": 50.716,
+      "end": 54.748,
+      "text": "Server Controller menerapkan Histeresis Asimetris Sekuensial."
+    },
+    {
+      "start": 54.868,
+      "end": 58.58,
+      "text": "Keputusan berbasis pengamatan berurutan terhadap ambang asimetris, bukan"
+    },
+    {
+      "start": 58.62,
+      "end": 62.436,
+      "text": "sampel tunggal, dengan menimbang kapasitas jalur sehat serta komitmen sesi"
+    },
+    {
+      "start": 62.476,
+      "end": 64.612,
+      "text": "aktif sebelum menetapkan alokasi adaptif."
+    },
+    {
+      "start": 65.612,
+      "end": 70.364,
+      "text": "Controller memperbarui aturan PCC pada MikroTik melalui API-SSL."
+    },
+    {
+      "start": 70.484,
+      "end": 74.129,
+      "text": "Koneksi lama tetap berjalan pada jalur asalnya, sedangkan koneksi baru"
+    },
+    {
+      "start": 74.169,
+      "end": 77.393,
+      "text": "diarahkan lebih banyak ke Fiber Optik dan Starlink B sementara"
+    },
+    {
+      "start": 77.433,
+      "end": 78.644,
+      "text": "Starlink A tetap aktif."
+    },
+    {
+      "start": 79.644,
+      "end": 83.842,
+      "text": "Setelah adaptasi, Fiber Optik dan Starlink B menanggung porsi koneksi baru"
+    },
+    {
+      "start": 83.882,
+      "end": 87.204,
+      "text": "lebih besar, sedangkan alokasi baru Starlink A diperkecil."
+    },
+    {
+      "start": 87.324,
+      "end": 91.52,
+      "text": "Paparan jalur terdegradasi menurun dengan perubahan konfigurasi minimal dan"
+    },
+    {
+      "start": 91.56,
+      "end": 92.916,
+      "text": "sesi lama tetap terjaga."
+    },
+    {
+      "start": 93.916,
+      "end": 96.704,
+      "text": "Saat Starlink A kembali membaik, controller tidak"
+    },
+    {
+      "start": 96.744,
+      "end": 98.764,
+      "text": "segera mengembalikan alokasi penuh."
+    },
+    {
+      "start": 98.884,
+      "end": 102.611,
+      "text": "Pengamatan berurutan diuji terhadap ambang pemulihan yang lebih ketat guna"
+    },
+    {
+      "start": 102.651,
+      "end": 106.468,
+      "text": "mencegah flapping, lalu distribusi koneksi baru dipulihkan secara bertahap."
+    },
+    {
+      "start": 107.468,
+      "end": 111.324,
+      "text": "Quality-Aware Session-Preserving Adaptive Load Balancing: pemantauan"
+    },
+    {
+      "start": 111.364,
+      "end": 114.36,
+      "text": "adaptif, alokasi koneksi cerdas, dan manajemen trafik"
+    },
+    {
+      "start": 114.4,
+      "end": 116.348,
+      "text": "yang menjaga keberlangsungan sesi."
+    }
+  ]
+}
