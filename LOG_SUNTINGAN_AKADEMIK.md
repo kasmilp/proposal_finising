@@ -681,3 +681,186 @@ total probe merge. `analyze_baseline.py` tidak diubah sesuai keputusan penulis.
    (contoh: `..._20261113_050431` berisi data 2026-11-12 UTC).
 4. `rtt_ms` boleh kosong pada CSV saat packet loss — sifat data (gotcha README), bukan
    cacat merge; verifikasi CSV hanya mewajibkan `interface` dan `target`.
+
+
+---
+
+# Laporan Kelimabelas — Penyuntingan Struktur Bahasa Akademik (`academic-humanizer-id`) pada `proposal_baru.docx`
+
+Tanggal: 10 Desember 2026
+Artefak: `proposal_baru.docx` — SHA-256 hasil: `667535024787059068f7c5f8ebc99ebd7317ac75c798f3c63091a31dc762a99d` (3.369.760 byte)
+Backup sebelum suntingan: `proposal_baru.pre_humanizer_20261210.bak.docx` — SHA-256: `ab11cd29cee9da61ab46196176c92cf3414c326ce54cea20c83cb9e97fa71a2d` (3.379.339 byte)
+Cakupan: **89 suntingan intra-run pada 49 paragraf** (BAB I `P095–P158`, BAB II `P172–P286`, Lampiran 2 `P339`).
+
+## A. Pola bahasa dan struktur kalimat yang diperbaiki
+
+| Kategori | Jumlah suntingan | Contoh perbaikan (Sebelum → Sesudah) |
+|---|---:|---|
+| Pemecahan kalimat bertumpuk/panjang (>35 kata) & tanda kurung berlapis | 38 | `P100` (48 kata dalam tanda kurung berlapis) → 3 kalimat ringkas; `P132` (53 & 55 kata) → kalimat berimbang; `P134` (38 kata) → 2 kalimat berpredikat utuh; `P207`, `P222` (66 kata), `P224` (52 kata), `P227` (56 kata), `P240` (52 kata), `P286` (55 kata) dipecah tanpa mengubah urutan rumus/sitasi |
+| Perbaikan sintaksis (fragmen tanpa predikat, *comma splice*, paralelisme & enumerasi) | 8 | `P102`: `CUSUM dua arah simetris menjadi 1,53%...` → `CUSUM dua arah simetris menurunkan paparan tersebut menjadi 1,53%...`; `P175`: enumerasi `(a)...; (b)... . Karena itu...; dan (c)...` → tiga kalimat sejajar (`Tahap pertama... Tahap kedua... Tahap ketiga...`); `P127` & `P257` (*comma splice*); `P158` (paralelisme butir `Memudahkan replikasi`); `P246` (`Pertama / Kedua / Ketiga`) |
+| Penghapusan pengisi, ekor dangkal, pembuka formulaik, dan redundansi | 13 | `P096`: hapus ekor redundan `, suatu kerentanan yang relevan bagi wilayah bercurah hujan tinggi` & lengkapi predikat fragmen `Kedua, degradasi muncul berupa...`; `P099`: `sejauh penelusuran pustaka yang penulis lakukan` → `berdasarkan tinjauan pustaka`; `P108`: hapus pengulangan `dibanding jaringan terestrial` dua kali dalam satu kalimat; `P219`: hapus pengulangan `pada kolektor baseline`; `P138`: hapus `kemudian` berturut-turut; `P190`: `pada jalur probe pada jendela waktu sepi` → `...selama jendela waktu sepi`; `P263`: hapus `pada waktu yang sama` setelah `serentak` |
+| Diksi KBBI, register tesis, EYD, format italic, dan konsistensi istilah baku | 16 | `P240`: `tunda tafsiran` → `tunda taksiran`; `P099`: `berbiaya tidak sama` → `memiliki konsekuensi yang tidak setara` (selaras aturan `daftar_istilah_baku.md` di luar 2.5.4); `P241`: `menebak rasio tetap` → `penetapan rasio tetap secara heuristik`; `P268`: `benar mengecil` → `benar-benar mengecil`; `P097/108/115/118`: `dibanding` → `dibandingkan`; `P111/115/207/286`: penertiban `maupun` tunggal; `P109`: hapus spasi awal paragraf & `Sebaliknya,` → `Sementara itu,`; `P184`: keluarkan kata bahasa Indonesia `kerangka` dan `(NDLC)` dari cetak miring |
+| Kalibrasi klaim dan *hedging* samar | 5 | `P099` & `P131`: `terbukti meniadakan` (Tournaire et al., 2023) → `ditunjukkan mampu meniadakan`; `P115`: `terbukti lebih efektif` (Duliades Mirsal & Herman Bedi Agtriadi, 2026) → `dilaporkan lebih unggul`; `P268`: `menunjukkan` (tahap rencana pengujian terkendali) → `menguji`; `P339`: `menguatkan` → `sejalan dengan`; `P095`: `cukup sering` → `berulang` |
+| Penyederhanaan struktur klausa | 9 | `P095`, `P097`, `P098`, `P103`, `P123`, `P184`, `P186`, `P222`, `P281` (perampingan pasif berbelit, `yang... yang...`, dan kejelasan kontras definisi) |
+
+Catatan: kalimat `terbukti optimal` untuk teorema Lorden (1971) & Moustakides (1986) pada `P122` sengaja dipertahankan karena merujuk pembuktian matematis formal. Seluruh istilah `biaya` pada Subbab 2.5.4 dan 5 pemakaian idiomatis/teknis baku (`hemat biaya`, `rasio biaya-manfaat`, `biaya (cost) setara`, `biaya peralihan`, `biaya terjangkau`) dipertahankan sesuai `daftar_istilah_baku.md`.
+
+## B. Dampak keterbacaan
+
+- Kalimat panjang (>35 kata) pada 49 paragraf yang disunting turun dari **39 → 15 kalimat** (panjang maksimum turun dari **62 → 48 kata**).
+- Sisa 4 kalimat ≥40 kata (`P115`, `P132` ×2, `P207`) merupakan rincian numerik sejajar atau enumerasi komponen arsitektur yang tetap jernih dibaca.
+
+## C. Konfirmasi integritas (7 pemeriksaan otomatis — seluruhnya LULUS)
+
+| Pemeriksaan | Sebelum | Sesudah | Status |
+|---|---:|---:|---|
+| Paragraf top-level / total (termasuk tabel) | 346 / 850 | **346 / 850** | Identik |
+| Tabel (`<w:tbl>`) | 20 | **20** | 100% byte-identik |
+| Rumus (`<m:oMath>` / `<m:oMathPara>`) | 78 / 10 | **78 / 10** | 100% byte-identik |
+| Field (`<w:instrText>` / `<w:fldChar>`) | 81 (57 CSL) / 243 | **81 (57 CSL) / 243** | 100% byte-identik |
+| Berkas media (`word/media/*`) | 15 | **15** | 100% identik |
+| Multiset angka per paragraf tersunting | 100% | **100% (selisih ∅)** | 0 angka berubah |
+| Em-dash (`—`) & spasi ganda (`  `) di badan naskah (`P093–P345`) | — | **0 / 0** | Bersih |
+| Run cetak miring (`<w:i/>`) istilah asing | Terjaga | **Terjaga** (+ perbaikan `kerangka`/`(NDLC)` di `P184`) | Lulus |
+| Keutuhan arsip ZIP & validitas XML | — | `testzip() == None`, XML *well-formed* | Lulus |
+
+
+---
+
+# Laporan Keenambelas — Penyatuan Caption Tabel 8 dan Sinkronisasi Daftar Isi, Tabel, dan Gambar
+
+Tanggal: 10 Desember 2026
+Artefak: `proposal_baru.docx` — SHA-256 hasil: `4792a4d278721b36afc38c5c6ff584588f3fc8315ec1aa027fb09c32adc14dc3` (3.369.778 byte)
+Prasyarat: `proposal_baru.docx` pasca-Laporan Kelimabelas (`667535024787059068f7c5f8ebc99ebd7317ac75c798f3c63091a31dc762a99d`).
+
+## A. Perbaikan
+1. **Caption Tabel 8 menempel:** Menambahkan `<w:keepNext/>` pada `<w:pPr>` paragraf caption `Tabel 8. Skenario Pengujian.` (`body[281]`) sehingga judul tabel berpindah dari dasar halaman 28 ke halaman 29 bersama baris pertama tabelnya (tidak ada pergeseran halaman pada bagian sesudahnya; total halaman tetap **49**).
+2. **Sinkronisasi 15 entri nomor halaman** (hanya mengganti `<w:t>` nomor halaman di belakang `<w:tab/>` pada `<w:hyperlink>`):
+   - **Daftar Isi (9 entri):** `DAFTAR TABEL` `v → iv`; `DAFTAR GAMBAR` `vi → v`; `1.2.3 Router MikroTik dan RouterOS` `4 → 5`; `1.7 Batasan Masalah` `13 → 12`; `2.5.6 Diagram Alur Sistem Keseluruhan` `26 → 27`; `DAFTAR PUSTAKA` `32 → 33`; `LAMPIRAN` `35 → 36`; `Lampiran 1. State of the Art` `35 → 36`; `Lampiran 2. Hasil Perbandingan Histeresis pada Jalur Fiber Optic dan Starlink B` `39 → 40`.
+   - **Daftar Tabel (4 entri):** `Tabel 8` `28 → 29`; `Tabel 9` `30 → 31`; `Tabel 10` `35 → 36`; `Tabel 11` `40 → 42`.
+   - **Daftar Gambar (2 entri):** `Gambar 12` `40 → 41`; `Gambar 13` `40 → 42`.
+
+## B. Verifikasi akhir lewat Microsoft Word COM
+- **Total halaman:** **49 halaman fisik** (sampul tanpa nomor; bagian awal `i–v`; badan utama `1–43` berurutan tanpa lompatan).
+- **Daftar Isi:** **61/61 cocok** (0 selisih).
+- **Daftar Tabel:** **11/11 cocok** (0 selisih).
+- **Daftar Gambar:** **13/13 cocok** (0 selisih).
+- **Caption terpisah:** **0/11** caption tabel terpisah; **0/13** caption gambar terpisah.
+- **Integritas XML:** Satu-satunya elemen badan (`body[91..end]`) yang berubah adalah penambahan `<w:keepNext/>` pada `body[281]` (`Tabel 8`); seluruh teks badan, 78 `<m:oMath>`, 81 `<w:instrText>`, dan 20 `<w:tbl>` identik 100% per byte; `testzip() == None`.
+
+
+---
+
+# Laporan Ketujuhbelas — Pembaruan Gambar 11 Versi Cetak B5 Potret dan Sinkronisasi Daftar
+
+Tanggal: 10 Desember 2026
+Artefak: `proposal_baru.docx` — SHA-256 hasil: `2f5092cf6ff598863e7c1ac05d193b17a2f35d840e820b98f39fde64a2930597` (4.066.760 byte)
+Prasyarat: `proposal_baru.docx` pasca-Laporan Keenambelas (`4792a4d278721b36afc38c5c6ff584588f3fc8315ec1aa027fb09c32adc14dc3`).
+
+## A. Perubahan
+1. **Penggantian Gambar 11 (`word/media/image13.png`, `rId23`, `P250`):**
+   - Sumber: `pemetaan_arsitektur/diagram/flowchart_sistem_dua_loop_B5.png` (desain ilmiah hitam-putih dua loop paralel — Loop Cepat ±6 detik di kiri & Loop Lambat 2 menit di kanan, satu kotak putus-putus tebal kontribusi tanpa label melintasi kedua loop, resolusi 600 DPI).
+   - Dimensi tampil di halaman B5 potret (`13,7 × 21,2 cm` area cetak): diperbarui dari `8,16 × 12,24 cm` menjadi **`12,00 × 17,34 cm`** (`4320000 × 6243524` EMU, proporsi aspek terjaga 100%).
+   - `Gambar 11` dan keterangannya berpindah utuh bersama ke halaman **28** (total dokumen bertambah 1 halaman: **49 → 50 halaman fisik**, badan `1–44`).
+2. **Sinkronisasi 23 entri nomor halaman** (+1 halaman mulai Subbab 2.6 dan Gambar 11 hingga Lampiran 2):
+   - **Daftar Isi (15 entri):** `2.6`–`2.6.2` (`28 → 29`), `2.6.3`–`2.6.4` (`29 → 30`), `2.7`–`2.7.3` (`30 → 31`), `2.7.4`–`2.7.5` (`31 → 32`), `DAFTAR PUSTAKA` (`33 → 34`), `LAMPIRAN` & `Lampiran 1` (`36 → 37`), `Lampiran 2` (`40 → 41`).
+   - **Daftar Tabel (5 entri):** `Tabel 7` (`28 → 29`), `Tabel 8` (`29 → 30`), `Tabel 9` (`31 → 32`), `Tabel 10` (`36 → 37`), `Tabel 11` (`42 → 43`).
+   - **Daftar Gambar (3 entri):** `Gambar 11` (`27 → 28`), `Gambar 12` (`41 → 42`), `Gambar 13` (`42 → 43`).
+
+## B. Verifikasi akhir lewat Microsoft Word COM
+- **Total halaman:** **50 halaman fisik** (sampul tanpa nomor; bagian awal `i–v`; badan utama `1–44` berurutan tanpa lompatan).
+- **Daftar Isi:** **61/61 cocok** (0 selisih).
+- **Daftar Tabel:** **11/11 cocok** (0 selisih).
+- **Daftar Gambar:** **13/13 cocok** (0 selisih).
+- **Caption terpisah:** **0/11** caption tabel terpisah; **0/13** caption gambar terpisah (`Gambar 11` + caption utuh di halaman 28; `Tabel 8` + baris pertama tabel utuh di halaman 30).
+- **Integritas XML:** Satu-satunya elemen badan (`body[91..end]`) yang berubah adalah dimensi `<wp:extent>`/`<a:ext>` pada `P250` (`body[266]`); seluruh teks badan, 78 `<m:oMath>`, 81 `<w:instrText>`, dan 20 `<w:tbl>` identik 100% per byte; `testzip() == None`.
+
+
+---
+
+# Laporan Kedelapanbelas — Penyelarasan Narasi Subbab 2.5.6 dengan Gambar 11 Baru dan Sinkronisasi Daftar Isi
+
+Tanggal: 11 Desember 2026
+Artefak: `proposal_baru.docx` — SHA-256 hasil: `cf34bf26731589e3df285ea8bcb401c876166ce6ef54b0cb7eedb4a11e94790c` (4.067.188 byte)
+Prasyarat: `proposal_baru.docx` pasca-Laporan Ketujuhbelas (`2f5092cf6ff598863e7c1ac05d193b17a2f35d840e820b98f39fde64a2930597`).
+
+## A. Perubahan
+1. **Penyelarasan 6 paragraf Subbab 2.5.6 (`P249`, `P253–P257`):**
+   - `P249` (pengantar): menjelaskan dua proses paralel — loop cepat (±6 detik) dan loop lambat (2 menit) — yang dihubungkan melalui pengiriman nilai ambang aktif, serta menerangkan makna area bergaris putus-putus tebal lintas kedua loop sebagai penanda kontribusi utama penelitian.
+   - `P253–P256` (butir 1–4, Loop Cepat): menyebut inisialisasi paralel, `Δt ≈ 6 detik`, `M = 2` target pada FO, Starlink A, dan Starlink B, pola `00/01/10/11`, percabangan Ya/Tidak pada perubahan status (termasuk pertahankan status dan reset kedua statistik CUSUM sebelum peta aksi SRLG), percabangan Ya/Tidak pada pemetaan *hash* (termasuk peran PCC MikroTik sebagai aktuator yang hanya berlaku bagi koneksi baru karena tambatan NAT), serta siklus kembali ±6 detik.
+   - `P257` (butir 5, Loop Lambat paralel): menghapus frasa peninggalan flowchart lama (`lalu kembali ke langkah 1 pada siklus berikutnya`), melengkapi input beban trafik dan kapasitas jalur, menambahkan langkah pengiriman nilai ambang aktif ke proses perbandingan loop cepat sebelum kembali ke siklus loop lambat berikutnya, sambil mempertahankan `q₀` hanya dari kalibrasi berlabel.
+2. **Sinkronisasi 3 entri Daftar Isi** yang bergeser +1 halaman akibat penambahan baris pada Subbab 2.5.6:
+   - `2.6.2 Skenario Pengujian Lapangan (Kuasi-Eksperimental)`: `29 → 30`
+   - `2.6.4 Prosedur Pengambilan Data`: `30 → 31`
+   - `2.7.5 Analisis Stratifikasi Berdasarkan Kondisi Lingkungan`: `32 → 33`
+
+## B. Verifikasi akhir lewat Microsoft Word COM + XML
+- **Total halaman:** **50 halaman fisik** (sampul tanpa nomor; `i–v`; `1–44` berurutan).
+- **Daftar Isi:** **61/61 cocok** (0 selisih).
+- **Daftar Tabel:** **11/11 cocok** (0 selisih).
+- **Daftar Gambar:** **13/13 cocok** (0 selisih).
+- **Caption terpisah:** **0/11** caption tabel terpisah; **0/13** caption gambar terpisah.
+- **Integritas XML:** Seluruh **78 `<m:oMath>`** (termasuk 8 persamaan pada `P254` & `P257`), **81 `<w:instrText>`** (termasuk 57 sitasi Zotero CSL dan `(Little, 1961)`), **243 `<w:fldChar>`**, dan **20 `<w:tbl>`** identik 100% per byte; 0 *em-dash*, 0 spasi ganda, `testzip() == None`.
+
+
+---
+
+# Laporan Kesembilanbelas — Penghapusan Judul Internal pada Gambar 11 (B5) dan Pembaruan Media
+
+Tanggal: 11 Desember 2026
+Artefak: `proposal_baru.docx` — SHA-256 hasil: `b60800b58bcc8e38d284640ecaa17f48dbe72d10a70a538a3ea848b214d8bdba` (4.043.547 byte)
+Prasyarat: `proposal_baru.docx` pasca-Laporan Kedelapanbelas (`cf34bf26731589e3df285ea8bcb401c876166ce6ef54b0cb7eedb4a11e94790c`).
+
+## A. Perubahan
+- **Penghapusan judul tesis 3 baris di dalam gambar B5 (`pemetaan_arsitektur/diagram/render_flowchart_sistem_b5.py`):** Judul gambar kini sepenuhnya diwakili oleh *caption* Word (`Gambar 11. Diagram alur utama sistem (loop cepat dan loop lambat).`), konsisten dengan Gambar 1, Gambar 3, dan Gambar 5. Ruang vertikal `~1,2 cm` yang dibebaskan dipakai memperbesar kotak dan tipografi flowchart (`6,7–7,8 pt` skala cetak 1:1 B5, 600 DPI, rasio aspek tetap identik `3236 × 4677` px).
+- **Pembaruan media `word/media/image13.png`:** Diganti langsung dengan berkas hasil render baru (`700.876` byte); `word/document.xml` (termasuk ukuran tampil `12,00 × 17,34 cm`, seluruh teks, 78 rumus, 81 field/sitasi, 20 tabel, dan nomor halaman daftar) **100% byte-identik** sehingga tata letak 50 halaman, Daftar Isi (61/61), Daftar Tabel (11/11), Daftar Gambar (13/13), dan 0 caption terpisah tidak berubah sama sekali.
+- **Verifikasi:** `testzip() == None`, `word/document.xml` byte-identik, `word/media/image13.png` cocok dengan `flowchart_sistem_dua_loop_B5.png`.
+
+
+---
+
+# Laporan Keduapuluh — Penghapusan Lampiran 2 dan Sinkronisasi Daftar Isi, Tabel, dan Gambar
+
+Tanggal: 11 Desember 2026
+Artefak: `proposal_baru.docx` (prasyarat sebelum penghapusan: SHA-256 `aee7d2aab399bc2a442fece0de9e0764f73da464a6d91055a96bd397a338e168`; ukuran berkas turun dari ~4,04 MB menjadi ~2,99 MB setelah penghapusan media Lampiran 2).
+
+## A. Perubahan
+1. **Penghapusan penuh Lampiran 2 (`body[370..379]`):** Menghapus pembatas halaman pemisah pasca-Tabel 10, judul `Lampiran 2. Hasil Perbandingan Histeresis pada Jalur Fiber Optic dan Starlink B`, paragraf pengantar Lampiran 2, **Gambar 12** (`word/media/image14.png`, `rId26`), **Gambar 13** (`word/media/image15.png`, `rId27`), **Tabel 11** beserta keterangannya, sambil mempertahankan paragraf penutup dan `<w:sectPr>` lanskap Lampiran 1 agar tidak muncul halaman kosong di akhir dokumen.
+2. **Penghapusan entri pada daftar depan:**
+   - Daftar Isi (`body[61]` SDT): menghapus entri `Lampiran 2. Hasil Perbandingan Histeresis pada Jalur Fiber Optic dan Starlink B`.
+   - Daftar Tabel (`body[74]`): menghapus entri `Tabel 11. Ringkasan Perbandingan Tiga Aturan Histeresis pada Ketiga Jalur WAN (13 November s.d. 3 Desember 2026)`.
+   - Daftar Gambar (`body[89]`–`body[90]`): menghapus entri `Gambar 12` dan `Gambar 13`.
+3. **Pembersihan rujukan silang usang pada Subbab 1.2.8 (`body[145]`):** Menghapus anak kalimat `", sebagaimana disajikan pada Lampiran 2 (Gambar 12, Gambar 13, dan Tabel 11)"` dengan tetap mempertahankan seluruh angka empiris Starlink B (`320, 60, 50` dalam `106,0 jam`) dan FO (`45, 37, 36` dalam `106,0 jam`, alarm palsu `0,00 per jam`).
+4. **Sinkronisasi 54 entri nomor halaman** pada Daftar Isi (38 entri), Daftar Tabel (10 entri), dan Daftar Gambar (6 entri) mengikuti tata letak terkini dokumen.
+
+## B. Verifikasi akhir lewat Microsoft Word COM + XML
+- **Total halaman:** **43 halaman fisik** (sampul tanpa nomor; bagian awal `i–v`; badan utama `1–37`; **Tabel 10** berakhir tepat di halaman 37 / fisik 43 tanpa halaman kosong di belakang).
+- **Daftar Isi:** **60/60 cocok** (0 selisih).
+- **Daftar Tabel:** **10/10 cocok** (0 selisih).
+- **Daftar Gambar:** **11/11 cocok** (0 selisih).
+- **Caption terpisah:** **0/10** caption tabel terpisah; **0/11** caption gambar terpisah.
+- **Integritas XML:** **0 sisa rujukan** ke `Lampiran 2`, `Gambar 12`, `Gambar 13`, atau `Tabel 11`; seluruh **78 `<m:oMath>`**, **57 sitasi Zotero CSL**, dan **19 `<w:tbl>`** (10 tabel data + 9 tabel tata letak persamaan) utuh; `testzip() == None`.
+
+
+---
+
+# Laporan Keduapuluhsatu — Pemasangan Gambar 2, Gambar 3, dan Gambar 9 Versi Cetak B5 (600 DPI) + Sinkronisasi Daftar
+
+Tanggal: 11 Desember 2026
+Artefak: `proposal_baru.docx` — SHA-256 hasil: `3dfa83dda524bff87dbb833440621b7fe3c6d2c0a7cf626b704344f91ca14e78` (3.890.380 byte)
+
+## A. Perubahan
+1. **Penggantian 3 berkas gambar ke versi cetak JIS B5 hitam-putih (600 DPI)** beserta penyesuaian dimensi tampil presisi dan `<w:keepNext/>` pada paragraf gambar:
+   - **Gambar 2 (`word/media/image4.png`, `P120`):** `diagram_pemilihan_metode_B5.png`, dimensi `6,07 × 7,97 cm` → **`10,80 × 11,47 cm`** (sinkron Subbab 1.2.6 & bebas *em-dash*, hal. 7).
+   - **Gambar 3 (`word/media/image5.png`, `P127`):** `flowchart_cusum_dua_arah_B5.png`, dimensi `8,05 × 8,69 cm` → **`10,80 × 12,28 cm`** (menghapus panah miring, menyejajarkan kotak aksi kanan, simbol proses standar untuk *Siklus berikutnya*, panah balik tepat di tepi luar jajar genjang, hal. 8).
+   - **Gambar 9 (`word/media/image11.png`, `P221`):** `erd_dataflow_B5.png`, dimensi `13,49 × 6,99 cm` → **`13,50 × 9,85 cm`** (tata letak 3 kolom B5, relasi *crow's foot* ortogonal, sinkron penuh dengan Gambar 11 & Tabel 4, hal. 21).
+2. **Penyatuan caption Tabel 6:** Menambahkan `<w:keepNext/>` pada paragraf caption `Tabel 6. LLR, divergensi, dan tunda deteksi.` sehingga judul tabel menyatu utuh dengan baris pertama tabelnya pada halaman 24.
+3. **Sinkronisasi 53 entri nomor halaman** pada Daftar Isi (36 entri), Daftar Tabel (10 entri), dan Daftar Gambar (7 entri) mengikuti tata letak 45 halaman fisik.
+
+## B. Verifikasi akhir lewat Microsoft Word COM + XML
+- **Total halaman:** **45 halaman fisik** (sampul tanpa nomor; bagian awal `i–v`; badan utama `1–39`; **Tabel 10** berakhir tepat di halaman 39 / fisik 45 tanpa halaman kosong di belakang).
+- **Daftar Isi:** **60/60 cocok** (0 selisih).
+- **Daftar Tabel:** **10/10 cocok** (0 selisih).
+- **Daftar Gambar:** **11/11 cocok** (0 selisih).
+- **Caption terpisah:** **0/10** caption tabel terpisah; **0/11** caption gambar terpisah.
+- **Integritas XML:** Seluruh teks badan, **78 `<m:oMath>`**, **57 sitasi Zotero CSL**, dan **19 `<w:tbl>`** identik 100%; `testzip() == None`.

@@ -1,7 +1,11 @@
 # 05. Model Data dan Skema
 
-> CUSUM bergantung pada **urutan** pengamatan, dan setiap tulis harus dapat
-> diaudit. Karena itu penyimpanan bukan sekadar log: ia adalah bagian arsitektur.
+> Statistik CUSUM bergantung pada **urutan** pengamatan, bukan hanya nilai
+> sesaat, dan setiap perubahan pemetaan PCC harus dapat diaudit. Mengikuti
+> Tabel 3, Subbab 2.5.2, Tabel 4 `proposal_baru.docx`, serta implementasi
+> `Kolektor_Baseline/collector.py`, penyimpanan primer sistem adalah **berkas
+> JSONL append-only** bertanda jenis (*tagged record*), disertai checkpoint state
+> ringan dan indeks analitik SQLite/Parquet opsional untuk kueri statistik.
 
 ---
 
@@ -9,265 +13,239 @@
 
 | Prinsip | Konsekuensi desain |
 |---|---|
-| Urutan itu penting | setiap baris punya `cycle_k` monotonik + `t_mono` |
-| Keputusan harus dapat diulang | sampel mencatat `config_version` dan `threshold_version` |
-| Audit tanpa celah | jumlah `write=true` di `decision_log` = jumlah tulis aktual |
-| Retensi berbeda per data | sampel probe besar & pendek; keputusan kecil & panjang |
-| Satu penulis | loop cepat menulis; dashboard hanya membaca |
-
-**Mesin:** SQLite (mode WAL) untuk fase penelitian. Jika volume melebihi
-kapasitas, skema yang sama dipindahkan ke InfluxDB/TimescaleDB tanpa mengubah
-kontrak komponen; `Store` adalah satu-satunya yang perlu diubah.
+| Format konsisten dengan kolektor baseline | Setiap baris JSONL memakai amplop `{ts_utc, site, router, kind, data}` (`collector.py` baris 345–356) |
+| Urutan terjaga | Setiap siklus memiliki `siklus_k` monotonik + `t_mono`; satu proses aktif per direktori (`logs/collector.lock`) |
+| Sesi terisolasi | Setiap proses membuka berkas baru `<tag>_<router>_<YYYYMMDD_HHMMSS>_p<pid>.jsonl` (mode eksklusif `x`) |
+| Reproduksibilitas penuh | Record keputusan & CUSUM mencatat `config_version` dan `threshold_version` |
+| Audit tanpa celah | Jumlah record `decision_log` dengan `write = true` sama persis dengan jumlah panggilan tulis sukses API-SSL |
+| Pemisahan tulis dan analitik | Loop cepat hanya melakukan *append* JSONL (latensi sangat rendah); indeks analitik SQLite/pandas dibangun secara terpisah untuk kueri SQL/dashboard |
 
 ---
 
-## 2. Skema tabel
+## 2. Penyimpanan primer: Skema record JSONL
+
+Setiap baris pada berkas JSONL adalah satu objek JSON:
+
+```json
+{
+  "ts_utc": "2026-12-08T04:15:06.124100+00:00",
+  "site": "waeura-buru",
+  "router": "rb1100-prod",
+  "kind": "<jenis_record>",
+  "data": { ... }
+}
+```
+
+### 2.1 Record warisan kolektor baseline (`Kolektor_Baseline/collector.py`)
+
+| `kind` | Interval | Field utama pada `data` | Peran dalam sistem |
+|---|---|---|---|
+| `meta` | awal sesi | `version`, `host`, `port` (`8729`), `probe_targets`, `probe_interfaces`, `intervals`, `read_only`, `pid` | identitas sesi & konfigurasi koneksi |
+| `probe` | `Δt ≈ 6 s` (6×/siklus) | `siklus_k`, `link_id` (`FO`/`SL-A`/`SL-B`), `interface`, `target`, `success`, `rtt_ms`, `packet_loss`, `sent`, `received`, `bad` | observasi `/ping` per target & antarmuka WAN |
+| `connection_stock` | `120 s` | `total`, `by_mark` (kamus jumlah koneksi per `connection-mark`) | stok koneksi `K` untuk Hukum Little `L = K / λ` |
+| `mangle` | `60 s` / `120 s` | daftar aturan `/ip/firewall/mangle/print` (`.id`, `per-connection-classifier`, `new-routing-mark`, `packets`, `bytes`, `connection-state`) | laju koneksi baru `λ` & audit peta PCC aktual |
+| `interface` | `10 s` / `120 s` | daftar `/interface/print` (`name`, `rx-byte`, `tx-byte`, `running`) | perhitungan beban `B(t)` dan *headroom* `H(t)` |
+| `resource`, `route` | `10 s` / `60 s` | beban CPU/RAM router, tabel rute aktif | pemantauan kesehatan router & verifikasi gateway |
+| `error` | saat galat | `stage` / `path` / `interface`, `error`, `suppressed_errors` | audit gangguan API-SSL tanpa banjir log |
+
+### 2.2 Record tambahan lapisan keputusan (kontroler)
+
+| `kind` | Pemicu | Field utama pada `data` |
+|---|---|---|
+| `cusum_sample` | tiap siklus × 3 jalur | `siklus_k`, `t_mono`, `link_id`, `pola_y`, `llr`, `llr_mode`, `S_down`, `S_up`, `h_down`, `h_up`, `status`, `threshold_version`, `config_version`, `late` |
+| `threshold_update` | loop lambat (`120 s`) | `threshold_version`, `config_version`, `lambda_lps`, `K_total`, `L_mean_s`, `G_s`, `H_headroom`, `beta_h`, `nu_down`, `nu_up`, `per_link: {FO/SL-A/SL-B: {h_down, h_up}}`, `stale` |
+| `decision_log` | saat transisi / rollback | `siklus_k`, `t_mono`, `mode` (`shadow`/`active`), `scenario` (`A`–`E`), `write` (bool), `statuses`, `weight_target`, `bucket_map`, `remap_count`, `bucket_delta`, `trigger` (`STATUS_TRANSITION`/`SLOW_LOOP_WEIGHT`/`ROLLBACK`/`MANUAL`), `latency_ms`, `verify_ok`, `rollback`, `config_version`, `threshold_version` |
+| `incident` | saat kondisi anomali/lapangan | `link_id`, `kind` (`DEGRADASI`/`PEMULIHAN`/`HUJAN`/`OUTAGE`/`BLIND`/`DEGRADED`/`FROZEN`), `t_start`, `t_end`, `source`, `notes` |
+| `config_version` | saat start / apply config | `version`, `sha256`, `payload` (tanpa kredensial), `approved_by` |
+
+### 2.3 Checkpoint state runtime (untuk pemulihan restart cepat)
+
+Disimpan pada `state/runtime_state.json` (tulis atomik via temp-file + rename):
+menyimpan `siklus_k` terakhir, `(S_down, S_up, status, last_transition_k)` per
+jalur (`FO`, `SL-A`, `SL-B`), `bucket_map` terakhir, `threshold_version`,
+`config_version`, dan flag `frozen`.
+
+---
+
+## 3. Pemetaan langsung ke Tabel 4 `proposal_baru.docx`
+
+| # | Kolom Tabel 4 Proposal | Tipe | Lokasi pada record JSONL |
+|---|---|---|---|
+| 1 | `timestamp`, `siklus_k` | `DATETIME`, `INT` | `ts_utc`, `data.siklus_k` (pada `probe` & `cusum_sample`) |
+| 2 | `link_id` | `VARCHAR` | `data.link_id` (`FO` / `SL-A` / `SL-B`, terikat grup SRLG di config) |
+| 3 | `rtt_ms`, `success`, `bad` | `FLOAT`, `BOOL` | `probe.data.{rtt_ms, success, bad}` (`bad = 1` bila `!success` atau `rtt_ms > med_W + 30 ms`) |
+| 4 | `pola_y`, `llr` | `CHAR(2)`, `FLOAT` | `cusum_sample.data.{pola_y, llr}` |
+| 5 | `S_down`, `S_up`, `h_down`, `h_up` | `FLOAT` | `cusum_sample.data.{S_down, S_up, h_down, h_up}` |
+| 6 | `status` | `ENUM` | `cusum_sample.data.status` (`SEHAT` / `DIEVAKUASI` / `TIDAK_DIKETAHUI`) |
+| 7 | `bucket_map` | `VARCHAR` | `decision_log.data.bucket_map` (mis. `"FO,FO,SL-B"` untuk `N = 3`) |
+| 8 | `total`, `by_mark`, `laju_baru` | `INT`, `JSON`, `FLOAT` | `connection_stock.data.{total, by_mark}` (tiap 120 s) + `threshold_update.data.lambda_lps` (dari counter mangle `connection-state=new`) |
+
+---
+
+## 4. Indeks analitik opsional (SQLite WAL / Parquet)
+
+Untuk memudahkan kueri SQL pada dashboard (C13) dan analisis statistik Bab II
+(C12), berkas JSONL dapat diindeks secara inkremental ke SQLite WAL (atau dimuat
+langsung ke `pandas` / Parquet). Skema ringkas indeks analitik:
 
 ```sql
--- 1. Sampel probe (satu baris per jalur per siklus)
-CREATE TABLE probe_sample (
-    cycle_k           INTEGER NOT NULL,
-    link_id           TEXT    NOT NULL,      -- WAN1 | WAN2 | WAN3
+-- Indeks hasil siklus CUSUM (diturunkan dari JSONL cusum_sample)
+CREATE TABLE cusum_sample (
+    siklus_k          INTEGER NOT NULL,
+    link_id           TEXT    NOT NULL,      -- FO | SL-A | SL-B
     t_mono            REAL    NOT NULL,
-    t_utc             TEXT    NOT NULL,
-    rtt_ms            REAL,
-    loss              INTEGER NOT NULL,      -- 0/1
-    bad               INTEGER NOT NULL,      -- 0/1
-    y                 TEXT,                  -- '00','10','01','11'
-    llr               REAL,
-    s_down            REAL,
-    s_up              REAL,
+    ts_utc            TEXT    NOT NULL,
+    pola_y            TEXT    NOT NULL,      -- '00','10','01','11'
+    llr               REAL    NOT NULL,
+    s_down            REAL    NOT NULL,
+    s_up              REAL    NOT NULL,
+    h_down            REAL    NOT NULL,
+    h_up              REAL    NOT NULL,
     status            TEXT    NOT NULL,      -- SEHAT | DIEVAKUASI | TIDAK_DIKETAHUI
-    h_down            REAL,
-    h_up              REAL,
     threshold_version INTEGER NOT NULL,
     config_version    INTEGER NOT NULL,
     late              INTEGER NOT NULL DEFAULT 0,
-    PRIMARY KEY (cycle_k, link_id)
+    PRIMARY KEY (siklus_k, link_id)
 );
 
--- 2. State CUSUM terakhir (satu baris per jalur; dipulihkan saat restart)
-CREATE TABLE cusum_state (
-    link_id           TEXT PRIMARY KEY,
-    s_down            REAL NOT NULL,
-    s_up              REAL NOT NULL,
-    status            TEXT NOT NULL,
-    last_transition_k INTEGER,
-    updated_at        TEXT NOT NULL
+-- Indeks loop lambat (diturunkan dari JSONL connection_stock + threshold_update)
+CREATE TABLE slow_loop_stats (
+    ts_utc            TEXT    PRIMARY KEY,
+    threshold_version INTEGER NOT NULL,
+    k_total           INTEGER,               -- total stok koneksi
+    by_mark_json      TEXT,                  -- stok per connection-mark
+    lambda_lps        REAL,                  -- laju koneksi baru (mangle new)
+    l_mean_s          REAL,                  -- Hukum Little: K / lambda
+    g_s               REAL,                  -- durasi degradasi historis
+    headroom          REAL,                  -- H(t) jalur SEHAT
+    beta_h            REAL,                  -- beta_0 / (H + eps_H)
+    stale             INTEGER NOT NULL DEFAULT 0
 );
 
--- 3. Riwayat ambang (ditulis loop lambat)
-CREATE TABLE threshold_history (
-    version           INTEGER PRIMARY KEY AUTOINCREMENT,
-    computed_at       TEXT NOT NULL,
-    h_down            REAL NOT NULL,
-    h_up              REAL NOT NULL,
-    asymmetry         REAL NOT NULL,          -- h_up / h_down
-    lambda_lps        REAL,
-    l_median_s        REAL,
-    g_s               REAL,
-    headroom          REAL,
-    beta_h            REAL,
-    stale             INTEGER NOT NULL DEFAULT 0,
-    config_version    INTEGER NOT NULL
-);
-
--- 4. Riwayat peta bucket
-CREATE TABLE bucket_map_history (
-    cycle_k           INTEGER NOT NULL,
-    link_id           TEXT NOT NULL,
-    bucket            INTEGER NOT NULL,
-    PRIMARY KEY (cycle_k, bucket)
-);
-
--- 5. Log keputusan (satu baris per transisi / tulis)
+-- Indeks keputusan (diturunkan dari JSONL decision_log)
 CREATE TABLE decision_log (
     id                INTEGER PRIMARY KEY AUTOINCREMENT,
-    cycle_k           INTEGER NOT NULL,
-    t_mono            REAL NOT NULL,
-    t_utc             TEXT NOT NULL,
-    mode              TEXT NOT NULL,          -- shadow | active
-    write             INTEGER NOT NULL,       -- 0/1
-    statuses          TEXT NOT NULL,          -- JSON {"WAN1":"SEHAT",...}
+    siklus_k          INTEGER NOT NULL,
+    ts_utc            TEXT    NOT NULL,
+    mode              TEXT    NOT NULL,      -- shadow | active
+    scenario          TEXT    NOT NULL,      -- A | B | C | D | E
+    write_flag        INTEGER NOT NULL,      -- 0/1
+    trigger_kind      TEXT    NOT NULL,      -- STATUS_TRANSITION | SLOW_LOOP_WEIGHT | ROLLBACK | MANUAL
+    statuses_json     TEXT    NOT NULL,
+    bucket_map        TEXT    NOT NULL,
     remap_count       INTEGER NOT NULL,
-    bucket_delta      TEXT,                   -- JSON daftar bucket pindah
-    weight_target     TEXT,                   -- JSON bobot sebelum kuantisasi
     latency_ms        REAL,
-    http_status       INTEGER,
     verify_ok         INTEGER,
-    rollback          INTEGER NOT NULL DEFAULT 0,
-    reason            TEXT,                   -- TRANSITION | ROLLBACK | MANUAL | FALLBACK
     config_version    INTEGER NOT NULL,
     threshold_version INTEGER NOT NULL
 );
-CREATE INDEX idx_decision_cycle ON decision_log(cycle_k);
+CREATE INDEX idx_decision_siklus ON decision_log(siklus_k);
 
--- 6. Statistik koneksi (loop lambat)
-CREATE TABLE connection_stats (
-    t_utc             TEXT NOT NULL,
-    link_id           TEXT NOT NULL,
-    new_conn_rate     REAL,                   -- lambda (per detik)
-    active_count      INTEGER,
-    age_median_s      REAL,                   -- L
-    bytes_rate        REAL,
-    capacity_mbps     REAL,
-    utilization       REAL,
-    headroom          REAL,                   -- H
-    PRIMARY KEY (t_utc, link_id)
-);
-
--- 7. Agregat metrik per jam (diisi audit)
+-- Agregat metrik per jam per skenario (diisi C12 Audit)
 CREATE TABLE metrics_hourly (
-    hour_utc          TEXT PRIMARY KEY,
-    scenario          TEXT NOT NULL,          -- A | B | C | D | E
-    e_exposure        REAL,
-    u_unused          REAL,
-    f_reconfig        INTEGER,
+    hour_utc          TEXT    NOT NULL,
+    scenario          TEXT    NOT NULL,      -- A | B | C | D | E
+    e_exposure        REAL,                  -- porsi beban pada jalur terdegradasi (GT 60 s)
+    u_withheld        REAL,                  -- porsi kapasitas jalur SEHAT (GT) yang dievakuasi
+    f_status_per_h    REAL,                  -- transisi status per jam
+    f_slowloop_per_h  REAL,                  -- remap dari loop lambat per jam (fase aktif)
     evac_delay_s      REAL,
     recover_delay_s   REAL,
     false_alarms      INTEGER,
     qos_delay_ms      REAL,
-    qos_loss          REAL,
+    qos_jitter_ms     REAL,
+    qos_loss_pct      REAL,
     qos_throughput    REAL,
-    coverage          REAL                     -- porsi jam dengan data valid
-);
-
--- 8. Insiden (label kebenaran untuk tunda & alarm palsu)
-CREATE TABLE incident (
-    id                INTEGER PRIMARY KEY AUTOINCREMENT,
-    link_id           TEXT NOT NULL,
-    kind              TEXT NOT NULL,          -- DEGRADASI | PEMULIHAN | OUTAGE | HUJAN
-    t_true_start      TEXT NOT NULL,
-    t_true_end        TEXT,
-    severity          TEXT,
-    source            TEXT,                   -- manual | sensor | log ISP
-    notes             TEXT
-);
-
--- 9. Versi konfigurasi
-CREATE TABLE config_version (
-    version           INTEGER PRIMARY KEY AUTOINCREMENT,
-    applied_at        TEXT NOT NULL,
-    hash              TEXT NOT NULL,
-    payload           TEXT NOT NULL,          -- JSON konfigurasi lengkap
-    approved_by       TEXT
-);
-
--- 10. Keadaan runtime (flag mode, freeze, dll.)
-CREATE TABLE runtime_state (
-    key               TEXT PRIMARY KEY,
-    value             TEXT NOT NULL,
-    updated_at        TEXT NOT NULL
+    weather_stratum   TEXT,                  -- cerah | hujan
+    load_stratum      TEXT,                  -- normal | sibuk
+    headroom_stratum  TEXT,                  -- longgar | langka
+    coverage          REAL,                  -- fraksi jam dengan data valid
+    PRIMARY KEY (hour_utc, scenario)
 );
 ```
 
 ---
 
-## 3. Pemetaan ke Tabel 4 proposal
+## 5. Retensi dan perkiraan volume data (terhitung pada `Δt = 6 s`)
 
-`../pembelajaran_proposal/08_ARSITEKTUR_SISTEM.md` bagian 6 mendaftar kolom inti.
-Berikut pemetaannya:
+Dengan `Δt = 6 s`, dalam 1 hari (`86.400 s`) terdapat **`14.400` siklus**:
 
-| Kolom proposal | Lokasi di skema |
-|---|---|
-| `timestamp`, `siklus_k` | `probe_sample.t_utc`, `probe_sample.cycle_k` |
-| `link_id` | `probe_sample.link_id` |
-| `rtt_ms`, `loss`, `bad` | kolom bernama sama |
-| `pola_y`, `llr` | `probe_sample.y`, `probe_sample.llr` |
-| `S_down`, `S_up`, `h_down`, `h_up` | `probe_sample.s_down/s_up/h_down/h_up` |
-| `status` | `probe_sample.status` |
-| `bucket_map` | `bucket_map_history` |
-| `laju_baru`, `umur_median`, `headroom` | `connection_stats.new_conn_rate/age_median_s/headroom` |
-
----
-
-## 4. Retensi dan volume (contoh)
-
-Asumsi: `M=2`, 3 jalur, `Δt=2,3 s` → ~2,6 juta baris probe/hari jika satu baris
-per jalur per siklus. Itu perlu dikelola.
-
-| Tabel | Retensi | Perkiraan volume | Strategi |
+| Jenis record JSONL | Jumlah record / hari | Perkiraan ukuran / hari | Strategi retensi |
 |---|---|---|---|
-| `probe_sample` | 14 hari penuh, lalu agregat per menit 1 tahun | besar | partisi per hari; agregasi otomatis |
-| `cusum_state` | selamanya (kecil) | 3 baris | — |
-| `threshold_history` | 1 tahun | kecil | — |
-| `bucket_map_history` | 30 hari | sedang | hanya simpan saat berubah |
-| `decision_log` | selamanya | kecil | — |
-| `connection_stats` | 90 hari | sedang | agregat per jam setelahnya |
-| `metrics_hourly` | selamanya | kecil | — |
-| `incident` | selamanya | kecil | — |
-
-**Optimasi penting:** `bucket_map_history` hanya ditulis **saat peta berubah**
-(atau sekali per jam sebagai heartbeat), bukan setiap siklus. Ini menjaga volume
-tetap wajar dan sekaligus mencerminkan F.
+| `probe` (`3 WAN × M = 2`) | `14.400 × 6 = 86.400` | ~15–20 MB (mentah); ~1,5–2 MB (`.jsonl.gz`) | simpan mentah 30 hari, arsip terkompresi `.gz` selamanya |
+| `cusum_sample` (`3 WAN`) | `14.400 × 3 = 43.200` | ~8–10 MB (mentah); ~1 MB (`.gz`) | sama dengan `probe` |
+| `interface` (tiap `10 s` / `120 s`) | `8.640` / `720` | ~2–5 MB | rotasi harian bersama sesi JSONL |
+| `connection_stock` (tiap `120 s`) | `720` | < 0,3 MB | simpan penuh sepanjang penelitian |
+| `threshold_update` (tiap `120 s`) | `720` | < 0,3 MB | simpan penuh |
+| `decision_log` (berbasis kejadian) | ~10–200 | < 0,1 MB | simpan penuh (audit permanen) |
+| **Total estimasi harian** | **~135.000–145.000 baris** | **~25–35 MB mentah (~3–5 MB terkompresi)** | penyimpanan 32 GB mencukupi > 1 tahun data penelitian |
 
 ---
 
-## 5. Rumus metrik dari data
+## 6. Perhitungan metrik `E`, `U`, dan `F` dari data
 
-```sql
--- F: jumlah rekonfigurasi nyata per jam
-SELECT strftime('%Y-%m-%dT%H', t_utc) AS hour,
-       SUM(CASE WHEN write = 1 THEN 1 ELSE 0 END) AS f_reconfig
-FROM decision_log
-GROUP BY hour;
+### 6.1 Pelabelan *ground truth* degradasi (Subbab 2.6.4)
 
--- Remap rata-rata per transisi (indikator efisiensi kuantisasi)
-SELECT cycle_k, remap_count FROM decision_log WHERE write = 1;
+Untuk setiap jalur `i` dan siklus `k`, tetapkan label keburukan empiris
+`GT_deg(i, k) ∈ {0, 1}` berdasarkan **keburukan probe pada seluruh target
+(`y = 11`) dalam jendela 60 detik berikutnya** (`[t_k, t_k + 60 s]`), disandingkan
+dengan catatan cuaca serta insiden lapangan.
 
--- Tunda evakuasi: jarak insiden nyata ke keputusan pertama
-SELECT i.id,
-       (julianday(d.t_utc) - julianday(i.t_true_start)) * 86400.0 AS evac_delay_s
-FROM incident i
-JOIN decision_log d
-  ON d.reason = 'TRANSITION'
- AND d.statuses LIKE '%DIEVAKUASI%'
- AND d.t_utc >= i.t_true_start
-WHERE i.kind = 'DEGRADASI'
-GROUP BY i.id;
-```
+### 6.2 Rumus operasional `E`, `U`, dan `F`
 
-`E` dan `U` tidak dapat dihitung hanya dari tabel kontroler: keduanya butuh
-**tabel koneksi** (untuk E) dan **kapasitas kontrak** (untuk U). Karena itu
-`connection_stats` menyimpan `utilization` dan `headroom` per jalur, dan audit
-menggabungkannya dengan `status` pada jendela waktu yang sama.
+- **Paparan `E`** (porsi koneksi baru atau bobot siklus pada jalur yang
+  **teridentifikasi terdegradasi menurut *ground truth***):
+  ```
+  Pada replay (padanan per siklus probe):
+      E = ( Σ_k Σ_i  w_aktif(i, k) · GT_deg(i, k) ) / ( Σ_k Σ_i  w_aktif(i, k) )
+  Pada fase aktif (berbobot koneksi baru per kelompok):
+      E = ( Σ_k Σ_i  λ_i(k) · GT_deg(i, k) ) / ( Σ_k Σ_i  λ_i(k) )
+  ```
+- **Kapasitas tertahan `U`** (porsi kapasitas **jalur yang sebenarnya SEHAT**
+  menurut *ground truth*, namun **sedang dievakuasi** oleh kebijakan):
+  ```
+  U = ( Σ_k Σ_i  c_i · 1{GT_deg(i, k) == 0} · 1{status_kebijakan(i, k) == DIEVAKUASI} )
+      / ( Σ_k Σ_i  c_i · 1{GT_deg(i, k) == 0} )
+  ```
+- **Frekuensi rekonfigurasi `F`** (Subbab 2.7.4):
+  ```sql
+  -- Memisahkan F dari transisi status dan F dari pembaruan bobot loop lambat
+  SELECT strftime('%Y-%m-%dT%H', ts_utc) AS hour_utc,
+         scenario,
+         SUM(CASE WHEN trigger_kind = 'STATUS_TRANSITION' THEN 1 ELSE 0 END) AS f_status_per_h,
+         SUM(CASE WHEN trigger_kind = 'SLOW_LOOP_WEIGHT'  THEN 1 ELSE 0 END) AS f_slowloop_per_h
+  FROM decision_log
+  WHERE mode = 'active' OR scenario IN ('B','C','D','E')
+  GROUP BY hour_utc, scenario;
+  ```
 
 ---
 
-## 6. Kualitas data dan tanda "tidak valid"
+## 7. Kualitas data dan ekspor peneliti
 
-| Situasi | Penanda | Efek pada analisis |
+| Situasi | Penanda di JSONL / indeks | Aturan analisis |
 |---|---|---|
-| Siklus terlambat | `probe_sample.late = 1` | tetap dipakai, dicatat |
-| Probe invalid | baris tidak ditulis; `incident` `BLIND` | celah terlihat |
-| Ambang usang | `threshold_history.stale = 1` | segmen ditandai |
-| Kontroler mati | celah `cycle_k` | dihitung sebagai *downtime*, bukan data |
-| Config berubah | `config_version` berbeda | segmen dipisah saat analisis |
+| Siklus terlambat | `cusum_sample.late = true` | tetap dipakai, dicatat proporsinya |
+| Galat koneksi manajemen | record `error` + `incident` `BLIND` | tidak dipakai menghitung LLR; celah tidak diinterpolasi |
+| Ambang usang | `threshold_update.stale = true` | segmen ditandai saat analisis |
+| Config berubah | `config_version` berbeda | segmen wajib dipisah antar-eksperimen |
 
-**Aturan analisis:** jangan pernah mengisi celah dengan interpolasi diam-diam.
-Metrik per jam menyertakan `coverage` (porsi jam dengan data valid) agar pembaca
-tahu kualitas klaim.
-
----
-
-## 7. Ekspor untuk peneliti
-
-| Format | Isi | Kegunaan |
-|---|---|---|
-| CSV | `probe_sample` per rentang | replay, analisis Python/pandas |
-| Parquet | `decision_log` + `metrics_hourly` | analisis cepat, arsip |
-| JSON | `bucket_map_history` per transisi | audit visual |
-| SQLite | salinan penuh (VACUUM INTO) | reproduksi lengkap |
-
-Ekspor harus menyertakan `config_version` dan hash konfigurasi, sehingga hasil
-dapat direproduksi.
+Ekspor peneliti dapat langsung membaca berkas **JSONL** (kompatibel dengan
+`analyze_baseline.py` dan `analyze_periodicity.py` pada `Kolektor_Baseline/`),
+atau mengekspor hasil agregasi ke CSV/Parquet dengan menyertakan
+`config_version` dan hash SHA-256.
 
 ---
 
 ## Cek pemahaman
 
-1. Mengapa `cycle_k` dan `t_mono` dipakai, bukan hanya `t_utc`?
-2. Mengapa `bucket_map_history` tidak ditulis setiap siklus?
-3. Mengapa E dan U tidak bisa dihitung hanya dari log keputusan?
-4. Apa arti `coverage` pada `metrics_hourly`, dan mengapa penting?
-5. Mengapa setiap sampel mencatat `threshold_version`?
+1. Mengapa berkas JSONL append-only dipilih sebagai penyimpanan primer di
+   sistem ini, bukan langsung menulis semua sampel ke basis data relasional?
+2. Bagaimana cara mencegah dua proses menulis ke berkas JSONL yang sama secara
+   bersamaan?
+3. Berapa jumlah record `probe` per hari pada `Δt = 6 s` dengan 3 WAN dan
+   `M = 2` target?
+4. Mengapa perhitungan `E` dan `U` memerlukan label *ground truth* 60 detik
+   berikutnya, bukan hanya membaca kolom `status` dari kontroler?
+5. Bagaimana `L` (*rerata umur koneksi*) dihitung dari record `connection_stock`
+   dan `mangle`?

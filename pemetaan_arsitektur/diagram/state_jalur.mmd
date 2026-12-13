@@ -2,13 +2,13 @@ stateDiagram-v2
     [*] --> TIDAK_DIKETAHUI
 
     TIDAK_DIKETAHUI --> SEHAT: k siklus valid & S↓ < h↓
-    TIDAK_DIKETAHUI --> DIEVAKUASI: S↓ >= h↓
+    TIDAK_DIKETAHUI --> DIEVAKUASI: S↓ >= h↓ (reset S↓ & S↑)
 
-    SEHAT --> DIEVAKUASI: S↓ >= h↓
-    DIEVAKUASI --> SEHAT: S↑ >= h↑
+    SEHAT --> DIEVAKUASI: S↓ >= h↓ (reset S↓ & S↑)
+    DIEVAKUASI --> SEHAT: S↑ >= h↑ (reset S↓ & S↑)
 
-    SEHAT --> TIDAK_DIKETAHUI: data invalid > K siklus
-    DIEVAKUASI --> TIDAK_DIKETAHUI: data invalid > K siklus
+    SEHAT --> TIDAK_DIKETAHUI: galat manajemen > K siklus
+    DIEVAKUASI --> TIDAK_DIKETAHUI: galat manajemen > K siklus
 
     note right of TIDAK_DIKETAHUI
         Diperlakukan SEHAT untuk peta aksi
@@ -17,7 +17,7 @@ stateDiagram-v2
     end note
 
     note right of DIEVAKUASI
-        Porsi dialihkan sesuai SRLG:
-        Starlink → FO.
-        Hanya koneksi baru terpengaruh.
+        Kedua statistik S↓ & S↑ direset ke 0.
+        Porsi dialihkan sesuai SRLG: Starlink → FO.
+        Hanya koneksi baru terpengaruh (conntrack).
     end note

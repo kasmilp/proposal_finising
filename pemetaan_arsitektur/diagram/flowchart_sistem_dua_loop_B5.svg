@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="388.3464pt" height="561.2616pt" viewBox="0 0 388.3464 561.2616" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-11T04:44:38.822715</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 561.2616 
+L 388.3464 561.2616 
+L 388.3464 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 2.88 536.7816 
+L 230.4 536.7816 
+L 230.4 3.2616 
+L 2.88 3.2616 
+L 2.88 536.7816 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: none; stroke-dasharray: 2.45,1.75; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 246.24 536.7816 
+L 385.2 536.7816 
+L 385.2 3.2616 
+L 246.24 3.2616 
+L 246.24 536.7816 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: none; stroke-dasharray: 2.45,1.75; stroke-dashoffset: 0; stroke: #000000; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 123.84 48.9816 
+Q 123.84 55.4616 123.84 61.067173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 56.867173 
+L 123.84 61.067173 
+L 121.54 56.867173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 123.84 95.7816 
+Q 123.84 102.2616 123.84 107.867173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 103.667173 
+L 123.84 107.867173 
+L 121.54 103.667173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 123.84 131.0616 
+Q 123.84 137.9016 123.84 143.867173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 139.667173 
+L 123.84 143.867173 
+L 121.54 139.667173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 123.84 175.7016 
+Q 123.84 182.1816 123.84 187.787173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 183.587173 
+L 123.84 187.787173 
+L 121.54 183.587173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 123.84 218.1816 
+Q 123.84 227.9016 123.84 236.747173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 232.547173 
+L 123.84 236.747173 
+L 121.54 232.547173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 123.84 271.4616 
+Q 123.84 279.2016 123.84 286.067173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 281.867173 
+L 123.84 286.067173 
+L 121.54 281.867173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 123.84 330.1416 
+Q 123.84 339.3216 123.84 347.627173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 343.427173 
+L 123.84 347.627173 
+L 121.54 343.427173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 123.84 379.4616 
+Q 123.84 385.2216 123.84 390.107173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 385.907173 
+L 123.84 390.107173 
+L 121.54 385.907173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 123.84 420.5016 
+Q 123.84 425.7216 123.84 430.067173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 425.867173 
+L 123.84 430.067173 
+L 121.54 425.867173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 123.84 466.9416 
+Q 123.84 470.9016 123.84 473.987173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 469.787173 
+L 123.84 473.987173 
+L 121.54 469.787173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 123.84 499.3416 
+Q 123.84 502.9416 123.84 505.667173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 126.14 501.467173 
+L 123.84 505.667173 
+L 121.54 501.467173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 201.6 37.1016 
+L 306.72 37.1016 
+" clip-path="url(#pd7e83e3f55)" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 306.72 37.1016 
+Q 306.72 57.9816 306.72 77.987173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 309.02 73.787173 
+L 306.72 77.987173 
+L 304.42 73.787173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-style: italic; font-size: 6.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="279.36" y="32.173475" transform="rotate(-0 279.36 32.173475)">Berjalan paralel</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start" x="130.32" y="344.887245" transform="rotate(-0 130.32 344.887245)">Ya</text>
+   </g>
+   <g id="line2d_2">
+    <path d="M 62.64 308.5416 
+L 17.28 308.5416 
+" clip-path="url(#pd7e83e3f55)" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: square"/>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 6.9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="54" y="303.4895" transform="rotate(-0 54 303.4895)">Tidak</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start" x="130.32" y="473.021366" transform="rotate(-0 130.32 473.021366)">Ya</text>
+   </g>
+   <g id="line2d_3">
+    <path d="M 180 448.9416 
+L 218.88 448.9416 
+L 218.88 517.3416 
+" clip-path="url(#pd7e83e3f55)" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 218.88 517.3416 
+Q 205.56 517.3416 193.114427 517.3416 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 197.314427 519.6416 
+L 193.114427 517.3416 
+L 197.314427 515.0416 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 6.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="197.28" y="444.630545" transform="rotate(-0 197.28 444.630545)">Tidak</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 6px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(222.367266 451.594725) rotate(-270)">Pertahankan pemetaan</text>
+   </g>
+   <g id="line2d_4">
+    <path d="M 123.84 528.1416 
+L 123.84 532.4616 
+L 17.28 532.4616 
+L 17.28 78.8616 
+" clip-path="url(#pd7e83e3f55)" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 17.28 78.8616 
+Q 29.88 78.8616 41.605573 78.8616 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 37.405573 76.5616 
+L 41.605573 78.8616 
+L 37.405573 81.1616 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="text_7">
+    <text style="font-style: italic; font-size: 6.6px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(11.067943 230.05335) rotate(-90)">Siklus berikutnya (±6 detik)</text>
+   </g>
+   <g id="patch_18">
+    <path d="M 306.72 124.9416 
+Q 306.72 141.8616 306.72 157.907173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 309.02 153.707173 
+L 306.72 157.907173 
+L 304.42 153.707173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 306.72 194.7816 
+Q 306.72 216.2016 306.72 236.747173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 309.02 232.547173 
+L 306.72 236.747173 
+L 304.42 232.547173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 306.72 271.4616 
+Q 306.72 278.8416 306.72 285.347173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 309.02 281.147173 
+L 306.72 285.347173 
+L 304.42 281.147173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 306.72 330.8616 
+Q 306.72 346.3416 306.72 360.947173 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 309.02 356.747173 
+L 306.72 360.947173 
+L 304.42 356.747173 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 254.88 382.7016 
+L 238.32 382.7016 
+L 238.32 254.5416 
+" clip-path="url(#pd7e83e3f55)" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 238.32 254.5416 
+Q 223.2 254.5416 208.954427 254.5416 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 213.154427 256.8416 
+L 208.954427 254.5416 
+L 213.154427 252.2416 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 306.72 403.5816 
+L 306.72 425.9016 
+L 370.08 425.9016 
+L 370.08 101.9016 
+" clip-path="url(#pd7e83e3f55)" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 370.08 101.9016 
+Q 364.68 101.9016 360.154427 101.9016 
+" style="fill: none; stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+    <path d="M 364.354427 104.2016 
+L 360.154427 101.9016 
+L 364.354427 99.6016 
+z
+" style="stroke: #000000; stroke-width: 0.84; stroke-linecap: round"/>
+   </g>
+   <g id="text_8">
+    <text style="font-style: italic; font-size: 6.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(376.317935 224.171522) rotate(-270)">Siklus berikutnya (2 menit)</text>
+   </g>
+   <g id="text_9">
+    <text style="font-style: italic; font-size: 6.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(56.7147 547.754725)">*Keterangan: PCC MikroTik berperan sebagai aktuator implementasi. Perubahan pemetaan PCC</text>
+    <text style="font-style: italic; font-size: 6.4px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(48.7352 555.049975)">hanya berlaku untuk koneksi baru, sedangkan koneksi lama tetap pada gateway awal (tambatan NAT).</text>
+   </g>
+   <g id="patch_24">
+    <path d="M 57.96 48.9816 
+L 189.72 48.9816 
+Q 201.6 48.9816 201.6 37.1016 
+L 201.6 37.1016 
+Q 201.6 25.2216 189.72 25.2216 
+L 57.96 25.2216 
+Q 46.08 25.2216 46.08 37.1016 
+L 46.08 37.1016 
+Q 46.08 48.9816 57.96 48.9816 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 49.68 61.9416 
+L 210.96 61.9416 
+L 198 95.7816 
+L 36.72 95.7816 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 39.6 131.0616 
+L 208.08 131.0616 
+L 208.08 108.7416 
+L 39.6 108.7416 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 39.6 175.7016 
+L 208.08 175.7016 
+L 208.08 144.7416 
+L 39.6 144.7416 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 39.6 218.1816 
+L 208.08 218.1816 
+L 208.08 188.6616 
+L 39.6 188.6616 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 39.6 271.4616 
+L 208.08 271.4616 
+L 208.08 237.6216 
+L 39.6 237.6216 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 123.84 286.9416 
+L 185.04 308.5416 
+L 123.84 330.1416 
+L 62.64 308.5416 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 39.6 379.4616 
+L 208.08 379.4616 
+L 208.08 348.5016 
+L 39.6 348.5016 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 39.6 420.5016 
+L 208.08 420.5016 
+L 208.08 390.9816 
+L 39.6 390.9816 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 123.84 430.9416 
+L 180 448.9416 
+L 123.84 466.9416 
+L 67.68 448.9416 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 45.36 499.3416 
+L 202.32 499.3416 
+L 202.32 474.8616 
+L 45.36 474.8616 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 61.2 506.5416 
+L 196.56 506.5416 
+L 186.48 528.1416 
+L 51.12 528.1416 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 260.64 78.8616 
+L 364.32 78.8616 
+L 352.8 124.9416 
+L 249.12 124.9416 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 252.72 194.7816 
+L 360.72 194.7816 
+L 360.72 158.7816 
+L 252.72 158.7816 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 252.72 271.4616 
+L 360.72 271.4616 
+L 360.72 237.6216 
+L 252.72 237.6216 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 252.72 330.8616 
+L 360.72 330.8616 
+L 360.72 286.2216 
+L 252.72 286.2216 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 260.64 361.8216 
+L 364.32 361.8216 
+L 352.8 403.5816 
+L 249.12 403.5816 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.88; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start" x="10.08" y="14.700213" transform="rotate(-0 10.08 14.700213)">Loop Cepat (±6 detik)</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 7.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: start" x="252" y="14.700213" transform="rotate(-0 252 14.700213)">Loop Lambat (2 menit)</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 7.5px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="123.84" y="39.784022" transform="rotate(-0 123.84 39.784022)">Mulai dan Inisialisasi Sistem</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(63.989453 76.862635)">Pengambilan Data Packet Loss &amp; RTT</text>
+    <text style="font-size: 7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(70.995469 84.485252)">(2 Target Ping: FO, Starlink A &amp; B)</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 7.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="123.84" y="121.76685" transform="rotate(-0 123.84 121.76685)">Penyimpanan Sampel JSONL</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(57.9525 158.156942)">Klasifikasi Pola Pengamatan (00/01/10/11)</text>
+    <text style="font-size: 7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(90.761719 165.866102)">dan Perhitungan LLR</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 7.1px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(62.284109 202.031345)">Pembaruan Statistik CUSUM Dua Arah</text>
+    <text style="font-size: 7.1px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(104.637273 209.231605)">Setiap WAN</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 6.9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(63.438586 252.506437)">Perbandingan Akumulasi Bukti CUSUM</text>
+    <text style="font-size: 6.9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(55.758023 260.147513)">dengan Ambang Evakuasi &amp; Pemulihan Aktif</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(103.2345 307.265217)">Status Jalur</text>
+    <text style="font-weight: 700; font-size: 7.2px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(107.039813 314.95417)">Berubah?</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 7.1px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(66.228492 362.575814)">Reset CUSUM &amp; Jalankan Peta Aksi</text>
+    <text style="font-size: 7.1px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(71.169094 369.750003)">Berbasis Risiko Bersama (SRLG)</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 7.1px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(62.86875 403.645783)">Kuantisasi Bobot ke N Kelompok Hash</text>
+    <text style="font-size: 7.1px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(90.892117 411.510003)">(Perubahan Minimal)</text>
+   </g>
+   <g id="text_21">
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(97.774297 447.661297)">Pemetaan Hash</text>
+    <text style="font-weight: 700; font-size: 7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(107.506484 455.176043)">Berubah?</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 6.8px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="123.84" y="489.535256" transform="rotate(-0 123.84 489.535256)">Perbarui Pemetaan PCC melalui API-SSL*</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif; text-anchor: middle" x="123.84" y="519.110194" transform="rotate(-0 123.84 519.110194)">Pencatatan Log Keputusan</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 6.7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(268.542563 96.300557)">Pengambilan Data Beban</text>
+    <text style="font-size: 6.7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(272.401867 103.674483)">Trafik, Kapasitas, Stok,</text>
+    <text style="font-size: 6.7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(276.366906 110.929065)">&amp; Laju Koneksi Baru</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 6.9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(271.062094 171.567922)">Estimasi Umur Koneksi</text>
+    <text style="font-size: 6.9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(283.900945 179.210616)">dan Parameter</text>
+    <text style="font-size: 6.9px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(288.11857 186.250637)">Operasional</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(270.533281 252.434286)">Perhitungan Headroom</text>
+    <text style="font-size: 7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(291.350078 260.227118)">Kapasitas</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 6.7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(277.29182 302.814801)">Penentuan Ambang</text>
+    <text style="font-size: 6.7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(273.20325 310.924811)">Evakuasi &amp; Pemulihan</text>
+    <text style="font-size: 6.7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(270.788109 317.696914)">Adaptif (Fungsi Objektif)</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 6.7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(269.107875 377.100557)">Pengiriman Nilai Ambang</text>
+    <text style="font-size: 6.7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(278.787805 384.474483)">Aktif ke Keputusan</text>
+    <text style="font-size: 6.7px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(289.39893 391.768323)">Loop Cepat</text>
+   </g>
+   <g id="patch_41">
+    <path d="M 33.12 338.0616 
+L 365.76 338.0616 
+L 365.76 229.3416 
+L 33.12 229.3416 
+L 33.12 338.0616 
+z
+" clip-path="url(#pd7e83e3f55)" style="fill: none; stroke-dasharray: 10.725,6.24; stroke-dashoffset: 0; stroke: #000000; stroke-width: 1.95; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 6px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(43.468594 325.214452)">Pertahankan</text>
+    <text style="font-size: 6px; font-family: 'Arial', 'DejaVu Sans', 'Liberation Sans', sans-serif" transform="translate(52.476563 331.247498)">status</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd7e83e3f55">
+   <rect x="0" y="0" width="388.3464" height="561.2616"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,29 +1,26 @@
 flowchart TB
-    subgraph EXT["Jalur eksternal"]
-        FO["IndiHome — FO<br/>WAN1 · G_FO"]
-        SLA["Starlink A — LEO<br/>WAN2 · G_LEO"]
-        SLB["Starlink B — LEO<br/>WAN3 · G_LEO"]
+    subgraph EXT["Jalur eksternal (WAN)"]
+        FO["IndiHome — FO<br/>WAN1 · ether3-ISP-C · G_FO"]
+        SLA["Starlink A — LEO<br/>WAN2 · ether1-ISP-A · G_LEO"]
+        SLB["Starlink B — LEO<br/>WAN3 · ether2-ISP-B · G_LEO"]
     end
 
     subgraph PROD["Zona produksi"]
-        R1["Router MikroTik produksi<br/>PCC + routing-mark<br/>data plane"]
-        SW["Switch client"]
+        R1["Router MikroTik RB1100AHx4<br/>PCC + mangle routing-mark<br/>data plane & eksekutor /ping"]
+        SW["Switch Client (24 port)"]
         CU["Pelanggan RT/RW Net"]
-        K1["Server Kontroler<br/>probe · CUSUM · ambang ·<br/>peta aksi · kuantisasi · audit"]
-        OPS["Operator<br/>dashboard / pause / rollback"]
+        K1["Server Kontroler (Ubuntu 22.04)<br/>/ping API-SSL · CUSUM · ambang adaptif ·<br/>peta aksi SRLG · kuantisasi · store JSONL"]
+        OPS["Operator<br/>dashboard LAN / pause / rollback"]
     end
 
-    subgraph TEST["Zona uji"]
-        CT["Klien uji + alat QoS"]
+    subgraph TEST["Zona uji (Switch Uji)"]
+        CT["Klien uji QoS<br/>ping · iperf3 · speedtest"]
     end
 
-    FO --> R1
-    SLA --> R1
-    SLB --> R1
+    FO <-->|"/ping M=2 & data"| R1
+    SLA <-->|"/ping M=2 & data"| R1
+    SLB <-->|"/ping M=2 & data"| R1
     R1 --> SW --> CU
-    R1 <-->|"REST API (baca/tulis)"| K1
-    K1 -->|"probe per WAN"| FO
-    K1 -->|"probe per WAN"| SLA
-    K1 -->|"probe per WAN"| SLB
-    OPS <-->|"HTTP LAN"| K1
-    SW -.->|"jalur uji"| CT
+    R1 <-->|"RouterOS API-SSL :8729<br/>(librouteros)"| K1
+    OPS <-->|"HTTP LAN :8080"| K1
+    SW -.->|"Switch uji"| CT

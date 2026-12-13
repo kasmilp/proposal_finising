@@ -1,7 +1,9 @@
 # 07. Deployment, Operasional, dan Keamanan
 
 > Arsitektur yang baik harus bisa dipasang, dioperasikan, dan **dibatalkan dengan
-> aman**. File ini menetapkan jalur rollout dan runbook singkat.
+> aman** tanpa menyentuh jalur data pelanggan. File ini menetapkan topologi
+> deployment berbasis RouterOS API-SSL, tahapan rollout NDLC, keamanan akun
+> `ctrl-ro`/`ctrl-rw`, serta runbook singkat.
 
 ---
 
@@ -12,46 +14,53 @@
 ```
 ┌────────────────────────────── LAN MANAJEMEN (VLAN 99) ──────────────────────────────┐
 │                                                                                     │
-│  ┌──────────────────┐    HTTPS 443     ┌───────────────────────────┐                │
-│  │ Router produksi  │◀────────────────▶│ Server kontroler          │                │
-│  │ 10.99.0.2        │   REST (baca/    │ 10.99.0.10                │                │
-│  │                  │    tulis)        │                           │                │
-│  └────────┬─────────┘                  │  systemd:                  │                │
-│           │                            │   • ctrl-fast.service      │                │
-│           │ probe VLAN 97              │   • ctrl-slow.timer        │                │
-│           │                            │   • ctrl-api.service       │                │
-│           └────────────────────────────│   • ctrl-audit.timer       │                │
-│                                        └────────────┬──────────────┘                │
-│                                                     │ HTTP 8080 (LAN)               │
-│                                        ┌────────────▼──────────────┐                │
-│                                        │ Operator (browser)        │                │
-│                                        └───────────────────────────┘                │
+│  ┌──────────────────────┐   API-SSL :8729    ┌───────────────────────────────────┐  │
+│  │ Router produksi (R1) │◀──────────────────▶│ Server kontroler (K1)             │  │
+│  │ RB1100AHx4           │  librouteros:      │ Ubuntu 22.04 · Python 3.11.9      │  │
+│  │ <ip-router-mgmt>     │  • /ping per WAN   │ <ip-kontroler-mgmt>               │  │
+│  │                      │  • /print (ro)     │                                   │  │
+│  │ WAN1: ether3-ISP-C   │  • /mangle/set(rw) │  systemd:                         │  │
+│  │ WAN2: ether1-ISP-A   │                    │   • ctrl-fast.service (Δt≈6 s)    │  │
+│  │ WAN3: ether2-ISP-B   │                    │   • ctrl-slow.timer   (120 s)     │  │
+│  └──────────┬───────────┘                    │   • ctrl-api.service  (:8080 LAN) │  │
+│             │                                │   • ctrl-audit.timer  (5 menit)   │  │
+│             │ LAN pelanggan                  │   • ctrl-archive.timer (harian)   │  │
+│             ▼                                └────────────────┬──────────────────┘  │
+│  ┌──────────────────────┐                                     │ HTTP :8080 (LAN)    │
+│  │ Switch Client (SW1)  │                                     ▼                     │
+│  │ ──▶ Pelanggan        │                    ┌───────────────────────────────────┐  │
+│  │ ──▶ Switch Uji (SW2) │                    │ Operator (browser LAN / VPN)      │  │
+│  │     ──▶ Klien QoS    │                    └───────────────────────────────────┘  │
+│  └──────────────────────┘                                                           │
 └─────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
 **Prinsip deploy:**
 
-- Kontroler berada di **LAN manajemen**, bukan di jalur data pelanggan.
-- Port REST router dibatasi: hanya subnet manajemen.
-- Probe memakai VLAN/antarmuka terpisah agar dapat dirutekan per jalur.
+- Kontroler berada di **LAN manajemen** (satu port manajemen), **bukan** di
+  jalur data pelanggan dan tanpa NIC/VLAN probe tambahan.
+- Layanan `api-ssl` (port `8729`) pada router dibatasi hanya menerima koneksi
+  dari subnet manajemen (atau VPN manajemen terotentikasi).
+- Layanan REST API / `www-ssl` tidak dipakai untuk kontroler (sesuai temuan
+  pra-penelitian pada Subbab 2.3.1 & Tabel 3).
 
 ---
 
-## 2. Unit layanan (systemd)
+## 2. Unit layanan (`systemd`)
 
-| Unit | Tipe | Isi | Restart |
+| Unit | Tipe | Isi | Jadwal / Restart |
 |---|---|---|---|
-| `ctrl-fast.service` | long-running | loop cepat (C1–C9) | `always`, delay 3 s |
-| `ctrl-api.service` | long-running | API + dashboard (C13) | `always` |
-| `ctrl-slow.timer` + `ctrl-slow.service` | timer | loop lambat (C11, C5) | tiap 60 s |
-| `ctrl-audit.timer` + `ctrl-audit.service` | timer | audit & agregat (C12) | tiap 5 menit |
-| `ctrl-backup.timer` | timer | `VACUUM INTO` harian | harian |
+| `ctrl-fast.service` | long-running | loop cepat (C1–C9, `/ping` via API-SSL, `Δt ≈ 6 s`, lock `collector.lock`) | `always`, `RestartSec=3` |
+| `ctrl-api.service` | long-running | Ops API + dashboard LAN (C13) | `always` |
+| `ctrl-slow.timer` + `.service` | timer | loop lambat (C11, C5: `connection_stock`, Hukum Little `L = K/λ`, `H(t)`, `h↓/h↑`) | tiap **120 s (2 menit)** |
+| `ctrl-audit.timer` + `.service` | timer | indeks analitik + agregat `E/U/F` (C12) | tiap 5 menit |
+| `ctrl-archive.timer` + `.service` | timer | kompresi `.jsonl.gz` sesi selesai + salin cadangan checkpoint & indeks | harian |
 
 Contoh `ctrl-fast.service`:
 
 ```ini
 [Unit]
-Description=Controller fast loop
+Description=Multi-WAN Adaptive PCC Controller (Fast Loop)
 After=network-online.target
 Wants=network-online.target
 
@@ -60,99 +69,102 @@ Type=simple
 User=ctrl
 WorkingDirectory=/opt/ctrl
 EnvironmentFile=/etc/ctrl/ctrl.env
-ExecStart=/opt/ctrl/venv/bin/python -m ctrl.fast
+ExecStart=/opt/ctrl/venv/bin/python -m ctrl.fast --config /opt/ctrl/config/site.yaml
 Restart=always
 RestartSec=3
 MemoryMax=512M
 NoNewPrivileges=true
 ProtectSystem=strict
-ReadWritePaths=/opt/ctrl/data
+ReadWritePaths=/opt/ctrl/data /opt/ctrl/logs /opt/ctrl/state
 
 [Install]
 WantedBy=multi-user.target
 ```
 
-**Catatan keamanan systemd:** `NoNewPrivileges`, `ProtectSystem=strict`, dan
-`ReadWritePaths` dibatasi ke folder data.
+**Catatan keamanan `systemd`:** `NoNewPrivileges`, `ProtectSystem=strict`, dan
+`ReadWritePaths` dibatasi ketat pada direktori `data`, `logs`, dan `state`.
 
 ---
 
-## 3. Tahapan rollout (NDLC)
+## 3. Tahapan rollout (selaras NDLC Subbab 2.3.1–2.3.5)
 
 ```
-Analysis ──▶ Design ──▶ Replay ──▶ Shadow ──▶ Aktif bertahap
-                            (offline)  (produksi)  (produksi)
+Analysis ──▶ Design ──▶ Replay Offline ──▶ Mode Bayangan ──▶ Fase Aktif Bertahap
+ (baseline   (model     (19 sesi / ~106 j   (ctrl-ro,         (ctrl-rw, blok
+  JSONL)      & ADR)     + uji terkendali)   write = 0)        seimbang A vs D)
 ```
 
-| Tahap | Aktivitas | Kriteria lulus |
-|---|---|---|
-| **Replay** | Jalankan rekaman 10 jam pada kebijakan D; bandingkan dengan hasil asli | keputusan identik; E/U/F masuk akal |
-| **Shadow** | D menghitung & mencatat, **tidak menulis**; pembanding B/C/E dihitung dari stream probe sama | `write=0` 100%; prediksi transisi tercatat; pembanding berpasangan terhitung |
-| **Aktif terbatas** | Tulis hanya saat `headroom` cukup, batas `write_rate` rendah | tidak ada lonjakan QoS/loss |
-| **Aktif penuh** | Semua invarian berlaku | stabil ≥ 72 jam |
+| Tahap | Aktivitas | Akun RouterOS | Kriteria lulus |
+|---|---|---|---|
+| **Replay offline** | Kalibrasi `q_0` & jalankan skenario A–E pada rekaman baseline **19 sesi (~106 jam efektif)** + uji terkendali (`tc/netem`, `nftables`) | tidak terhubung (`null`) | keputusan 100% deterministik; `E/U/F` & kurva `E–U` terverifikasi; verifikasi kedua aktuator lulus |
+| **Mode bayangan (*shadow*)** | D berjalan real-time dari stream `/ping` produksi tanpa menulis; pembanding B/C/E dihitung serentak | `ctrl-ro` (`read-only`) | `write = 0` 100% selama ≥ 24 jam; keputusan sesuai replay; koneksi API-SSL stabil |
+| **Aktif terbatas** | Aktifkan `ctrl-rw` pada jendela sepi; uji verifikasi baca-balik & tombol rollback | `ctrl-rw` (terbatas mangle PCC) | baca-balik 100% cocok; tidak ada lonjakan loss/putus koneksi aktif |
+| **Aktif produksi (blok seimbang)** | Jalankan skenario **A** (PCC statis 1:1:1) dan **D** (usulan) bergantian dalam **blok waktu seimbang** (Subbab 2.6.2) | `ctrl-rw` | seluruh invarian terjaga; data berimbang jam sibuk/normal & cuaca terkumpul untuk uji `H1`/`H2` |
 
-Setiap tahap punya **gerbang** yang harus disetujui operator; tidak ada lompatan
+Setiap tahap memiliki **gerbang persetujuan** operator; tidak ada lompatan
 tahap.
 
 ---
 
 ## 4. Strategi rollback
 
-| Pemicu | Rollback ke | Cara |
+| Pemicu | Rollback ke | Mekanisme |
 |---|---|---|
-| Operator menekan Rollback | peta nominal | `POST /control/rollback` → actuator menulis |
-| Galat API berulang | last-known-good | otomatis oleh C9 |
-| Verifikasi tulis gagal | last-known-good | otomatis oleh C9 |
-| QoS klien memburuk (alarm) | peta sebelumnya | manual oleh operator |
-| Kontroler crash | **peta terakhir di router** | tidak ada aksi; data plane tetap |
-| Store rusak | peta nominal | operator memutuskan |
+| Operator menekan tombol Rollback | peta nominal (`1:1:1`) | `POST /control/rollback` → C8 → C9 (`/ip/firewall/mangle/set`) |
+| Galat API-SSL berulang (3×) | *last-known-good* | otomatis oleh C9 + status `DEGRADED` |
+| Verifikasi baca-balik tidak cocok | peta sebelumnya (*last-known-good*) | otomatis oleh C9 + alarm `VERIFY_MISMATCH` |
+| Keluhan QoS pelanggan / alarm anomali | peta nominal (`1:1:1`) | manual oleh operator (saklar pembatalan seketika) |
+| Kontroler mati / crash | **peta terakhir di router** | *fail-static* (tidak ada perintah tulis; data plane tetap jalan) |
+| Disk penuh (`STORE_FULL`) | tahan pada peta terakhir | status `FROZEN` (0 tulis sampai ruang disk tersedia) |
 
-**Aturan emas:** rollback **tidak pernah** memutus koneksi aktif; ia hanya
-mengubah pemetaan bucket untuk koneksi baru. Karena itu rollback aman dilakukan
-kapan saja.
+**Aturan emas:** rollback **tidak pernah** memutus koneksi pelanggan yang sedang
+aktif; perubahan `new-routing-mark` hanya berlaku bagi koneksi baru berkat
+tambatan NAT/conntrack.
 
 ---
 
 ## 5. Keamanan
 
-### 5.1 Akun dan hak
+### 5.1 Akun dan prinsip hak minimum
 
-| Akun | Digunakan oleh | Hak |
-|---|---|---|
-| `ctrl-ro` (router) | baca statistik | `read`, `api`, `rest-api` |
-| `ctrl-rw` (router) | actuator | `read`, `write`, `api`, `rest-api`, dibatasi alamat sumber |
-| `ctrl` (OS) | service | tanpa sudo; hanya folder `/opt/ctrl` |
-| operator | dashboard | token baca + aksi pause/rollback |
+| Akun | Digunakan oleh | Kebijakan (*policy*) RouterOS / OS | Pembatasan |
+|---|---|---|---|
+| `ctrl-ro` (RouterOS) | C2 (`/ping`), C11 (`/print`), mode bayangan | `api`, `read`, `test` | tanpa `write`; dibatasi alamat sumber IP kontroler (`address`) |
+| `ctrl-rw` (RouterOS) | C9 (fase aktif saja) | `api`, `read`, `write`, `test` (grup khusus terbatas pada mangle PCC) | dibatasi alamat sumber IP kontroler; hanya diaktifkan setelah lulus gerbang *shadow* |
+| `ctrl` (Ubuntu OS) | semua layanan `systemd` | pengguna non-root tanpa `sudo` | akses tulis hanya ke `/opt/ctrl/{data,logs,state}` |
+| Operator | C13 dashboard | token autentikasi sesi | hanya dari LAN manajemen / VPN |
 
-Kredensial disimpan di `/etc/ctrl/ctrl.env` (izin `600`, pemilik `ctrl`), **tidak**
-di repo. `06_KONTRAK_API_DAN_INTERFACE.md` hanya mereferensikan nama variabel.
+Kredensial disimpan pada `/etc/ctrl/ctrl.env` (izin `600`, pemilik `ctrl:ctrl`),
+**tidak pernah** masuk repositori Git.
 
-### 5.2 Jaringan
+### 5.2 Pengamanan jaringan
 
-- REST router hanya menerima koneksi dari `10.99.0.0/24`.
-- Dashboard hanya di LAN; bila perlu akses jarak jauh, gunakan VPN (bukan port
-  forward).
-- Probe VLAN terpisah dari LAN pelanggan.
-- Firewall router: tolak `rest-api` dari WAN.
+- Layanan RouterOS `api-ssl` (port `8729`) hanya diizinkan dari subnet manajemen
+  melalui aturan firewall `input` dan kolom `address` pada `/ip/service`.
+- Layanan `api` (non-TLS port 8728), `telnet`, dan `ftp` dinonaktifkan.
+- Dashboard (`:8080`) hanya terikat pada antarmuka LAN manajemen; akses jarak
+  jauh wajib melewati VPN terenkripsi, bukan *port forwarding* terbuka.
+- Apabila RouterOS menggunakan sertifikat self-signed (atau ADH sebagaimana
+  `collector.py` pada tahap baseline), sangat dianjurkan memasang sertifikat TLS
+  lokal pada router dan memverifikasi CA di fase aktif produksi.
 
-### 5.3 Integritas keputusan
+### 5.3 Integritas rekaman dan keputusan
 
-- Setiap tulis menyertakan `config_version` dan `threshold_version`; log tidak
-  dapat diubah tanpa jejak (append-only di level aplikasi).
-- Perubahan konfigurasi di produksi memerlukan `confirm_token` dan dicatat
-  `approved_by`.
-- Endpoint API tidak menerima perintah mentah ke router; semua lewat validasi
-  C8.
+- Berkas JSONL bersifat *append-only* per sesi dengan `InstanceLock`
+  (`collector.lock`) dan mode eksklusif `x`.
+- Setiap record `decision_log` memuat `config_version` dan `threshold_version`.
+- Perubahan `site.yaml` saat `mode = active` memerlukan `confirm_token` dan
+  mencatat `approved_by`.
 
 ### 5.4 Ancaman dan mitigasi
 
 | Ancaman | Dampak | Mitigasi |
 |---|---|---|
-| Kredensial bocor | penyerang mengubah rute | hak minimum, sumber IP dibatasi, rotasi berkala |
-| Replay request API | perubahan tak sah | token per sesi + audit |
-| Kontroler disusupi | keputusan palsu | isolasi VLAN, tanpa akses internet keluar |
-| Data store dimanipulasi | analisis salah | backup harian + hash konfigurasi |
-| Serangan ke dashboard | pengambilalihan | LAN-only, autentikasi, rate limit |
+| Kebocoran kredensial `ctrl-rw` | pihak tak sah mengubah aturan mangle | pemisahan `ctrl-ro`/`ctrl-rw`, batasan IP sumber, izin `600`, rotasi berkala |
+| Eksekusi ganda kolektor/kontroler | baris JSONL rusak & perintah tulis bertabrakan | `InstanceLock` (`logs/collector.lock`) |
+| Kontroler disusupi | keputusan palsu ke router | isolasi LAN manajemen, `ProtectSystem=strict`, non-root |
+| Korupsi / kehilangan data penelitian | klaim hipotesis tidak dapat diaudit | arsip harian `.jsonl.gz` ke penyimpanan terpisah + hash SHA-256 |
+| Serangan ke dashboard | pengambilalihan pause/rollback | LAN/VPN-only, autentikasi token, rate limit |
 
 ---
 
@@ -160,34 +172,41 @@ di repo. `06_KONTRAK_API_DAN_INTERFACE.md` hanya mereferensikan nama variabel.
 
 ### 6.1 Pemeriksaan harian (5 menit)
 
-1. `GET /status` → semua jalur punya status valid; mode sesuai harapan.
-2. Cek `write_count` 24 jam terakhir: wajar (tidak ada badai tulis).
-3. Cek `incident` baru dan `coverage` metrik kemarin.
-4. Cek disk store < 70%.
-5. Cek sertifikat/token belum kedaluwarsa.
+1. Periksa `GET /status`: pastikan ketiga jalur (`FO`, `SL-A`, `SL-B`) berstatus
+   valid, mode sesuai jadwal blok (`A`/`D` atau `shadow`), dan koneksi API-SSL
+   sehat.
+2. Cek `write_count` dan `f_status_per_h` 24 jam terakhir (pastikan tidak ada
+   badai tulis).
+3. Tinjau record `incident` baru, `suppressed_errors`, dan `coverage` kemarin.
+4. Pastikan penggunaan disk `< 70%` dan CPU router RB1100AHx4 normal.
 
-### 6.2 Jika jalur flapping (F tinggi)
+### 6.2 Jika frekuensi perubahan status (`F`) melonjak
 
-1. Lihat `decision_log` 1 jam: apakah `remap_count` kecil tapi sering?
-2. Periksa `threshold_history`: apakah `h↑/h↓` terlalu rendah?
-3. Periksa data probe: apakah target probe sendiri tidak stabil?
-4. Tindakan: naikkan `hold_time`, atau naikkan `h_min` sementara; catat sebagai
-   insiden agar tidak mengubah data eksperimen tanpa jejak.
+1. Periksa `decision_log` 1 jam terakhir: apakah pemicunya `STATUS_TRANSITION`
+   atau `SLOW_LOOP_WEIGHT`?
+2. Periksa `threshold_update`: apakah `H(t)` sedang sangat sempit sehingga
+   `h↓/h↑` menyempit, atau `stale = true`?
+3. Periksa record `probe`: apakah kedua target (`1.1.1.1` & `8.8.8.8`) buruk
+   serentak (`y = 11`) atau ada gangguan sisi router/manajemen?
+4. Jika kondisi produksi terganggu, tekan **Pause** atau **Rollback ke nominal**
+   dan catat kejadian pada `incident` agar segmen eksperimen tetap bersih.
 
 ### 6.3 Jika kontroler mati
 
-1. Data plane tetap jalan (peta terakhir).
-2. Nyalakan ulang `ctrl-fast`; periksa pemulihan `cusum_state`.
-3. Jika state hilang → status `TIDAK_DIKETAHUI`; jangan aktifkan `active` sampai
-   `k` siklus valid.
-4. Catat durasi *downtime* di `incident`.
+1. Data plane pelanggan tetap berjalan pada peta terakhir (*fail-static*).
+2. Jalankan ulang `ctrl-fast.service`; pastikan `collector.lock` basi dibersihkan
+   otomatis dan `runtime_state.json` dipulihkan.
+3. Jika checkpoint tidak tersedia → sistem mulai dari `TIDAK_DIKETAHUI` pada
+   mode `shadow` sampai `k` siklus valid.
+4. Catat durasi *downtime* sebagai `incident`.
 
 ### 6.4 Jika router di-reboot
 
-1. Router memuat konfigurasi startup (harus memuat peta nominal).
-2. Setelah router hidup, C9 membaca peta aktual dan merekonsiliasi dengan
-   `bucket_map` terakhir di store.
-3. Jika berbeda, tulis peta terakhir (mode aktif) atau catat perbedaan (shadow).
+1. Router memuat konfigurasi startup (wajib menyimpan rasio nominal `1:1:1`).
+2. Setelah API-SSL kembali terhubung, C9 membaca `/ip/firewall/mangle/print`
+   dan merekonsiliasi dengan `bucket_map` terakhir di kontroler.
+3. Pada mode aktif, sinkronkan bila status jalur masih menuntut evakuasi; pada
+   mode bayangan, cukup catat rekonsiliasi.
 
 ---
 
@@ -195,31 +214,34 @@ di repo. `06_KONTRAK_API_DAN_INTERFACE.md` hanya mereferensikan nama variabel.
 
 | Objek | Frekuensi | Metode | Uji pulih |
 |---|---|---|---|
-| Store SQLite | harian | `VACUUM INTO` + rotasi 14 hari | bulanan |
-| Konfigurasi | setiap perubahan | git (tanpa kredensial) + `config_version` | setiap apply |
-| Konfigurasi router | sebelum/sesudah perubahan besar | ekspor `/export` | sebelum go-live |
-| Log keputusan | otomatis (append) | ikut store | — |
+| Berkas JSONL sesi | harian (otomatis) | kompresi `.jsonl.gz` + salin ke media/host cadangan + checksum SHA-256 | mingguan (uji replay) |
+| Checkpoint & indeks analitik | harian | salin atomik `runtime_state.json` + rebuild indeks dari JSONL | bulanan |
+| Konfigurasi `site.yaml` | setiap perubahan | Git (tanpa kredensial) + record `config_version` | setiap apply |
+| Konfigurasi RouterOS | sebelum/sesudah fase rollout | `/export file=backup-pcc` | sebelum go-live |
 
-**Uji pulih wajib:** minimal sekali sebelum go-live, pulihkan store ke mesin
-bersih dan jalankan replay; hasil harus identik dengan aslinya.
+**Uji pulih wajib:** sebelum go-live, muat ulang berkas arsip `.jsonl.gz` pada
+mesin bersih dan jalankan replay; hasil keputusan harus 100% identik.
 
 ---
 
 ## 8. Kepatuhan dan etika operasi
 
-- Tidak ada injeksi gangguan pada jalur produksi tanpa jendela pemeliharaan.
-- Pelanggan tidak boleh mengalami pemutusan koneksi akibat perubahan kebijakan;
-  ini dijaga invarian komitmen per-koneksi dan diverifikasi di uji gateway.
-- Data pelanggan yang diekspor dibatasi pada metadata koneksi (bukan isi), dan
-  hanya untuk analisis penelitian.
+- Tidak ada injeksi gangguan (`tc/netem` atau cabut uplink) pada jalur trafik
+  pelanggan aktif; seluruh uji terkendali dijalankan pada segmen uji / jendela
+  sepi.
+- Pelanggan tidak boleh mengalami pemutusan koneksi aktif akibat perubahan
+  kebijakan (dijaga oleh komitmen per-koneksi NAT/conntrack).
+- Data penelitian dibatasi pada metadata koneksi agregat (`total`, `by_mark`,
+  counter mangle, metrik QoS uji) — bukan isi paket (*payload*) pelanggan.
 
 ---
 
 ## Cek pemahaman
 
-1. Mengapa kontroler diletakkan di LAN manajemen, bukan di jalur data?
-2. Apa yang terjadi pada data plane bila kontroler crash?
-3. Mengapa rollback aman dilakukan kapan saja?
-4. Mengapa akun tulis router dibatasi alamat sumbernya?
-5. Apa langkah pertama setelah router reboot?
-6. Mengapa perubahan ambang saat eksperimen harus dicatat sebagai insiden?
+1. Mengapa akun `ctrl-ro` membutuhkan kebijakan `test` di samping `api` dan
+   `read` pada RouterOS?
+2. Mengapa arsitektur deployment tidak memerlukan VLAN probe terpisah?
+3. Apa perbedaan peran `ctrl-ro` dan `ctrl-rw` pada tahapan rollout NDLC?
+4. Mengapa jadwal `ctrl-slow.timer` ditetapkan 120 detik dan bukan 10 detik?
+5. Bagaimana cara memverifikasi integritas backup berkas JSONL sebelum fase
+   aktif dimulai?

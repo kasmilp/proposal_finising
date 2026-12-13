@@ -9,30 +9,30 @@ sequenceDiagram
     participant Q as Quantizer (C7)
     participant F as Safety (C8)
     participant X as Actuator (C9)
-    participant D as Store (C10)
+    participant D as Store JSONL (C10)
 
-    S->>P: cycle_k, t_mono
-    P->>P: probe M target × 3 jalur (paralel)
-    P->>O: rtt_ms, loss per jalur
-    O->>O: pola y → LLR
+    S->>P: siklus_k, t_mono (Δt ≈ 6 s)
+    P->>P: API-SSL /ping count=1 (3 WAN × M=2 berurutan)
+    P->>O: rtt_ms, success, bad (W=900 s, +30 ms)
+    O->>O: pola y_k → LLR ℓ(y_k)
     O->>C: llr
-    C->>C: S↓ atau S↑ (sesuai status)
-    C->>T: ambil h↓/h↑ versi aktif
-    C->>D: simpan probe_sample + cusum_state
+    C->>C: perbarui S↓ & S↑ (Pers. 4)
+    C->>T: ambil h↓ / h↑ versi aktif
+    C->>D: simpan probe + cusum_sample (JSONL)
 
     alt tidak ada transisi
         C-->>S: selesai — 0 tulis ke router
-    else transisi status
+    else transisi status (reset S↓=0 & S↑=0)
         C->>M: status[] baru
-        M->>Q: w_target[]
-        Q->>Q: target bucket + minimal remap
+        M->>Q: w_target[] (sadar SRLG)
+        Q->>Q: kuantisasi N bucket + minimal remap
         Q->>F: bucket_map, remap_count, bucket_delta
         F->>F: cek S1..S7 (invarian, batas, mode)
-        alt ditolak
-            F-->>S: tolak + alarm
-        else izin
-            F->>X: bucket_map baru
-            X->>X: diff → tulis batch → baca-balik
+        alt ditolak / mode shadow
+            F-->>S: no-op / tolak + catat JSONL
+        else izin (mode aktif)
+            F->>X: bucket_delta
+            X->>X: API-SSL /mangle/set (new-routing-mark) + baca-balik
             alt verifikasi gagal
                 X->>X: rollback last-known-good
             end

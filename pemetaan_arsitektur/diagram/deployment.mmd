@@ -1,35 +1,32 @@
 flowchart TB
     subgraph MGMT["LAN Manajemen — VLAN 99 · 10.99.0.0/24"]
-        RT["Router produksi<br/>10.99.0.2<br/>REST 443"]
-        SRV["Server kontroler<br/>10.99.0.10<br/>ctrl-fast · ctrl-api · timers"]
-        OPC["Operator<br/>browser → :8080"]
+        RT["Router MikroTik RB1100AHx4<br/>10.99.0.2 · API-SSL :8729<br/>RouterOS 7.22.2"]
+        SRV["Server Kontroler (Ubuntu 22.04)<br/>10.99.0.10 · librouteros<br/>ctrl-fast (6s) · ctrl-slow (120s)<br/>ctrl-api (:8080) · JSONL store"]
+        OPC["Operator<br/>browser LAN/VPN → :8080"]
     end
 
-    subgraph PROBE["VLAN Probe — 10.97.0.0/24"]
-        ETH1["Kontroler eth1<br/>10.97.0.10"]
-        RTP["Router probe gateway<br/>10.97.0.1"]
+    subgraph WAN["Jalur WAN (eksekusi /ping M=2 dari router)"]
+        W1["WAN1 FO (IndiHome)<br/>ether3-ISP-C · G_FO"]
+        W2["WAN2 Starlink A (LEO)<br/>ether1-ISP-A · G_LEO"]
+        W3["WAN3 Starlink B (LEO)<br/>ether2-ISP-B · G_LEO"]
     end
 
-    subgraph WAN["Jalur WAN"]
-        W1["WAN1 FO"]
-        W2["WAN2 Starlink A"]
-        W3["WAN3 Starlink B"]
+    subgraph LANC["LAN Pelanggan"]
+        SW["Switch Client (24 port)"]
+        CP["Pelanggan RT/RW Net"]
     end
 
-    subgraph TEST["Klien uji — via switch client"]
-        CT["Klien uji + alat QoS"]
+    subgraph TEST["Zona Uji (terpisah dari trafik produksi)"]
+        SWU["Switch Uji (5–8 port)"]
+        CT["Klien Uji QoS (PC1)<br/>ping · iperf3 · speedtest"]
+        LAB["Uji terkendali pada K1<br/>tc/netem · Linux nftables"]
     end
 
-    subgraph LANC["LAN Pelanggan — 10.10.0.0/24"]
-        SW["Switch client"]
-        CP["Pelanggan"]
-    end
-
-    SRV --- RT
-    OPC --- SRV
-    SRV --- ETH1 --- RTP --- RT
-    RT --- W1
-    RT --- W2
-    RT --- W3
-    RT --- SW --- CP
-    SW --- CT
+    SRV <-->|"API-SSL :8729<br/>(ctrl-ro / ctrl-rw)"| RT
+    OPC <-->|"HTTP :8080"| SRV
+    RT <--> W1
+    RT <--> W2
+    RT <--> W3
+    RT --> SW --> CP
+    SW -.-> SWU -.-> CT
+    SRV -.-> LAB
