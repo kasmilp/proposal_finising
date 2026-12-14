@@ -1,5 +1,15 @@
 __pycache__/
 nul
+~$*
 
-# Dataset gabungan (di-generate ulang oleh merge_dataset.py; ~1 GB)
+# Virtual environment & dependensi lokal
+.venv/
+node_modules/
+
+# Dataset mentah & gabungan (terlalu besar untuk GitHub; file .jsonl.gz tetap disimpan)
 Kolektor_Baseline/merged/
+Kolektor_Baseline/data/*.jsonl
+
+# Hasil render video & audio besar
+*.mp4
+*.wav
