@@ -982,8 +982,13 @@ def build_all():
     print(f"TOTAL MAIN PRESENTATION: {main_words} words ≈ {est_min:.2f} minutes (target <= 5.00 min)")
     print(f"TOTAL SLIDES IN DECK: {len(prs.slides)} (6 Main + 1 Backup Menu + 20 Backup)")
 
-    prs.save(OUT_PPTX)
-    print("Saved PPTX:", OUT_PPTX)
+    try:
+        prs.save(OUT_PPTX)
+        print("Saved PPTX:", OUT_PPTX)
+    except PermissionError:
+        alt = OUT_PPTX.replace(".pptx", "_Visual.pptx")
+        prs.save(alt)
+        print("LOCKED_FALLBACK Saved PPTX:", alt)
 
 
 if __name__ == "__main__":

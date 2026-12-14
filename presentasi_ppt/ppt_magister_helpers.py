@@ -355,7 +355,7 @@ def build_main_and_menu(prs, nav_refs):
     ))
 
     # ------------------------------------------------------------------
-    # SLIDE 1 — LATAR BELAKANG (Slide 2) — 5 Alur + Diagram 4 Tingkat
+    # SLIDE 1 — LATAR BELAKANG (Slide 2) — Full-Canvas Visual Storytelling
     # ------------------------------------------------------------------
     s1 = prs.slides.add_slide(blank)
     b1 = add_main_chrome(
@@ -365,100 +365,19 @@ def build_main_and_menu(prs, nav_refs):
     )
     nav_refs.append((b1, "menu"))
 
-    # LEFT COLUMN (x=0.55..6.35, w=5.80): 5 Structured Points exactly per user text
-    left_points = [
-        ("1. Dinamika kualitas jaringan",
-         "Integrasi Fiber Optic dan satelit LEO menghadirkan karakteristik kualitas jalur yang berbeda, terutama fluktuasi RTT dan packet loss pada jaringan satelit.",
-         C_NAVY, C_BG_SOFT, 1.04),
-        ("2. Keterbatasan load balancing statis",
-         "Rasio pembagian beban tetap tidak mampu merespons degradasi kualitas jalur secara adaptif.",
-         C_GRAY, C_BG_SOFT, 0.88),
-        ("3. Tantangan load balancing dinamis",
-         "Perpindahan koneksi aktif antar-ISP berpotensi mengubah alamat IP publik akibat perubahan jalur NAT sehingga mengganggu sesi koneksi klien.",
-         C_RED, C_RED_BG, 1.12),
-        ("4. Celah penelitian",
-         "Diperlukan mekanisme pengambilan keputusan untuk menyesuaikan pembagian beban berdasarkan kualitas jalur dan kondisi operasional tanpa memindahkan sesi aktif.",
-         C_NAVY, C_NAVY_SOFT, 1.18),
-        ("5. Solusi yang diusulkan",
-         "Pengembangan histeresis asimetris sekuensial dengan ambang adaptif untuk meningkatkan keandalan pembagian beban jaringan multi-WAN.",
-         C_TEAL, C_TEAL_BG, 1.04),
-    ]
-    cur_y = 1.18
-    for title_p, desc_p, col_p, bg_p, h_p in left_points:
-        rect(s1, 0.55, cur_y, 5.80, h_p, fc=bg_p, ec=col_p if col_p in (C_RED, C_TEAL) else C_BORDER, lw=1.1 if col_p == C_TEAL else 0.9, rounded=True, radius=0.08)
-        rect(s1, 0.55, cur_y + 0.05, 0.08, h_p - 0.10, fc=col_p)
-        textbox(s1, 0.72, cur_y + 0.05, 5.52, 0.26, title_p, fs=12.5, bold=True, color=col_p)
-        textbox(s1, 0.72, cur_y + 0.31, 5.52, h_p - 0.35, desc_p, fs=11.3, color=C_INK, line_spacing=1.14)
-        cur_y += h_p + 0.11
-
-    # RIGHT COLUMN (x=6.58..12.78, w=6.20): 4-Tier Visual Flow Diagram (per uploaded concept)
-    dx, dw = 6.58, 6.20
-    # Outer minimalist subtle container frame
-    rect(s1, dx, 1.18, dw, 5.72, fc=C_BG_SOFT, ec=C_BORDER, lw=1.0, rounded=True, radius=0.04)
-
-    # Tier 1: Jaringan Multi-WAN Heterogen
-    ix, iw = dx + 0.18, dw - 0.36
-    rect(s1, ix, 1.34, iw, 1.24, fc=C_WHITE, ec=C_BORDER, lw=1.0, rounded=True, radius=0.08)
-    textbox(s1, ix, 1.40, iw, 0.28, "Jaringan Multi-WAN Heterogen", fs=13.0, bold=True, color=C_NAVY, align=PP_ALIGN.CENTER)
-    # Two sub-items inside Tier 1 separated by subtle vertical divider
-    rect(s1, ix + iw / 2 - 0.008, 1.76, 0.016, 0.70, fc=C_BORDER)
-    textbox(s1, ix + 0.12, 1.74, iw / 2 - 0.24, 0.30, "Fiber Optic", fs=12.5, bold=True, color=C_NAVY, align=PP_ALIGN.CENTER)
-    textbox(s1, ix + 0.12, 2.04, iw / 2 - 0.24, 0.44, "Degradasi saat kongesti", fs=10.8, color=C_GRAY, align=PP_ALIGN.CENTER)
-    textbox(s1, ix + iw / 2 + 0.12, 1.74, iw / 2 - 0.24, 0.30, "Satelit LEO", fs=12.5, bold=True, color=C_NAVY, align=PP_ALIGN.CENTER)
-    textbox(s1, ix + iw / 2 + 0.12, 2.04, iw / 2 - 0.24, 0.44, "Fluktuasi kualitas jalur\n(RTT & packet loss)", fs=10.5, color=C_GRAY, align=PP_ALIGN.CENTER, line_spacing=1.12)
-
-    # Arrow 1 -> 2
-    arrow_shape(s1, dx + dw / 2 - 0.10, 2.63, 0.20, 0.20, "down", C_GRAY)
-
-    # Tier 2: Load Balancing Statis vs Load Balancing Dinamis (2 side-by-side boxes)
-    hw = (iw - 0.16) / 2.0
-    # Left box: Statis
-    rect(s1, ix, 2.88, hw, 1.24, fc=C_WHITE, ec=C_BORDER, lw=1.0, rounded=True, radius=0.08)
-    textbox(s1, ix + 0.08, 2.94, hw - 0.16, 0.28, "Load Balancing Statis", fs=12.2, bold=True, color=C_NAVY, align=PP_ALIGN.CENTER)
-    rect(s1, ix + 0.22, 3.26, hw - 0.44, 0.014, fc=C_BORDER)
-    textbox(s1, ix + 0.10, 3.34, hw - 0.20, 0.30, "✓  Menjaga konsistensi sesi", fs=10.5, bold=True, color=C_TEAL, align=PP_ALIGN.CENTER)
-    textbox(s1, ix + 0.10, 3.66, hw - 0.20, 0.38, "✗  Tidak adaptif terhadap degradasi", fs=10.3, bold=True, color=C_RED, align=PP_ALIGN.CENTER)
-
-    # Right box: Dinamis
-    rx = ix + hw + 0.16
-    rect(s1, rx, 2.88, hw, 1.24, fc=C_WHITE, ec=C_BORDER, lw=1.0, rounded=True, radius=0.08)
-    textbox(s1, rx + 0.08, 2.94, hw - 0.16, 0.28, "Load Balancing Dinamis", fs=12.2, bold=True, color=C_NAVY, align=PP_ALIGN.CENTER)
-    rect(s1, rx + 0.22, 3.26, hw - 0.44, 0.014, fc=C_BORDER)
-    textbox(s1, rx + 0.10, 3.34, hw - 0.20, 0.30, "✓  Adaptif terhadap kualitas jalur", fs=10.5, bold=True, color=C_TEAL, align=PP_ALIGN.CENTER)
-    textbox(s1, rx + 0.10, 3.64, hw - 0.20, 0.44, "✗  Risiko gangguan sesi jika koneksi\naktif dipindahkan (NAT)", fs=9.9, bold=True, color=C_RED, align=PP_ALIGN.CENTER, line_spacing=1.12)
-
-    # Arrow 2 -> 3
-    arrow_shape(s1, dx + dw / 2 - 0.10, 4.17, 0.20, 0.20, "down", C_GRAY)
-
-    # Tier 3: Research Gap
-    rect(s1, ix, 4.42, iw, 0.90, fc=C_NAVY_SOFT, ec=C_NAVY, lw=1.1, rounded=True, radius=0.08)
-    textbox(s1, ix + 0.12, 4.47, iw - 0.24, 0.26, "Research Gap", fs=12.0, bold=True, color=C_NAVY, align=PP_ALIGN.CENTER)
-    textbox(s1, ix + 0.16, 4.74, iw - 0.32, 0.52,
-            "Bagaimana menghasilkan pembagian beban yang adaptif sekaligus menjaga konsistensi sesi koneksi?",
-            fs=11.0, color=C_INK, align=PP_ALIGN.CENTER, line_spacing=1.16)
-
-    # Arrow 3 -> 4
-    arrow_shape(s1, dx + dw / 2 - 0.10, 5.37, 0.20, 0.20, "down", C_TEAL)
-
-    # Tier 4: Metode yang Diusulkan (Teal highlighted box)
-    rect(s1, ix, 5.62, iw, 1.12, fc=C_TEAL_BG, ec=C_TEAL, lw=1.6, rounded=True, radius=0.08)
-    textbox(s1, ix + 0.10, 5.68, iw - 0.20, 0.24, "Metode yang Diusulkan", fs=10.5, bold=True, color=C_TEAL, align=PP_ALIGN.CENTER)
-    textbox(s1, ix + 0.10, 5.93, iw - 0.20, 0.34, "Histeresis Asimetris Sekuensial dengan Ambang Adaptif",
-            fs=13.0, bold=True, color=C_NAVY, align=PP_ALIGN.CENTER)
-    rect(s1, ix + 0.35, 6.32, iw - 0.70, 0.014, fc=C_TEAL)
-    textbox(s1, ix + 0.10, 6.38, iw - 0.20, 0.28, "Keandalan koneksi   •   Stabilitas keputusan   •   Pemanfaatan kapasitas",
-            fs=10.4, bold=True, color=C_TEAL, align=PP_ALIGN.CENTER)
+    # Embed crisp 300 DPI full-canvas 4-tier visual storytelling diagram
+    add_picture_fit(s1, os.path.join(ASSETS, "visual_slide2_latar_belakang.png"), 0.55, 1.14, 12.23, 5.82)
 
     set_notes(s1, (
         "Latar belakang penelitian ini berangkat dari dinamika kualitas jaringan multi-WAN heterogen yang "
-        "menggabungkan Fiber Optic dan satelit LEO. Fiber Optic dapat mengalami degradasi saat kongesti, "
-        "sedangkan satelit LEO mengalami fluktuasi RTT dan packet loss. Seperti terlihat pada diagram di sisi "
-        "kanan, load balancing statis menjaga konsistensi sesi tetapi tidak adaptif terhadap degradasi. "
-        "Sebaliknya, load balancing dinamis yang memindahkan koneksi aktif berisiko mengubah alamat IP publik "
-        "akibat jalur NAT sehingga mengganggu sesi klien. Celah penelitiannya adalah bagaimana menghasilkan "
-        "pembagian beban yang adaptif berdasarkan kualitas jalur dan kondisi operasional tanpa memindahkan "
-        "sesi aktif. Sebagai solusi, kami mengusulkan histeresis asimetris sekuensial dengan ambang adaptif "
-        "untuk menjaga keandalan koneksi, stabilitas keputusan, dan pemanfaatan kapasitas."
+        "menggabungkan Fiber Optic dan satelit LEO. Fiber Optic stabil namun dapat terdegradasi saat kongesti, "
+        "sedangkan satelit LEO mengalami fluktuasi RTT dan packet loss. Load balancing statis menjaga konsistensi "
+        "sesi tetapi tidak adaptif sehingga koneksi baru tetap masuk ke jalur terdegradasi. Sebaliknya, load "
+        "balancing dinamis yang memindahkan koneksi aktif antar-ISP mengubah alamat IP publik NAT sehingga "
+        "memutus sesi klien. Celah penelitiannya adalah bagaimana menyesuaikan rasio pembagian beban secara "
+        "adaptif berdasarkan kualitas jalur dan kondisi operasional tanpa memindahkan sesi berjalan. Sebagai "
+        "solusi, kami mengusulkan histeresis asimetris sekuensial dengan ambang adaptif agar sesi lama tetap "
+        "aman dan sesi baru dialokasikan secara adaptif."
     ))
 
     # ------------------------------------------------------------------
