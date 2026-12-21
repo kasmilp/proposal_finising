@@ -15,6 +15,7 @@
 | `03_AMBANG_ADAPTIF_HEADROOM.md` | **R6, R7 (INTI NOVELTY)** | Hukum Little `L = K/λ`, headroom `H(t)`, bobot `β(H)`, turunan orde-pertama `h*`, serta `h↓*(i)` & `h↑*(i)` |
 | `04_PETA_AKSI_SRLG_DAN_MINIMAL_REMAP.md` | **R8** | 3 aturan peta aksi sadar-SRLG, kuantisasi `n_i = Q_N(w_i)`, optimasi `m(t)` minimal-remap (`N=3` & `N=6`) |
 | `05_METRIK_EVALUASI_E_U_F.md` | **R9** | Rumus `E` (paparan), `U` (kapasitas tertahan), `F` (frekuensi rekonfigurasi/jam), episode, tunda, & frontier `E–U` |
+| `06_BEDAH_SIMULASI_SLIDE12_STARLINK_A.md` | **R1–R8 (utuh)** | Bedah numerik lengkap simulasi Slide 12 (0 s → 24 s → 342 s): Loop Cepat, Loop Lambat, SRLG, koreksi `h↑`, & skrip Q&A |
 | `data_mentah_sampel.csv` | Data riil | 30 siklus (60 baris ping nyata `1.1.1.1` & `8.8.8.8`) dari `ether1-ISP-A` tanggal 13 Nov 2026 |
 | `simulasi_hitung_rumus.py` | Verifikasi | Skrip Python mandiri untuk menghitung ulang seluruh angka R1–R9 secara deterministik |
 

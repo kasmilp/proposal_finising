@@ -21,13 +21,13 @@ tercatat eksplisit** — lihat item terbuka di `03_KARAKTERISASI_JALUR.md` §4.
 
 ## 2. Kolektor: read-only, tanpa risiko ke produksi
 
-| Sifat | Detail terukur |
-|---|---|
-| Endpoint yang dipanggil | `/print` (semua jenis) dan `/ping` (test) — **tidak ada** `add/set/remove/disable/enable` |
-| Akun | grup `read` saja (tanpa `write`/`policy`), `address` dibatasi ke IP kolektor |
-| Library | `librouteros 4.2.2` di `.venv` folder (Python 3.11.9) |
-| Transport | API-SSL port 6187; cipher ADH ditangani `ALL:@SECLEVEL=0` |
-| Keluaran | JSONL satu berkas per sesi `<tag>_<router>_<waktu>_p<pid>.jsonl` (mode eksklusif) + file log `logs/collector_*.log`; hanya satu instance per folder (`logs/collector.lock`) |
+| Sifat                   | Detail terukur                                                                                                                                                                    |
+| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Endpoint yang dipanggil | `/print` (semua jenis) dan `/ping` (test) — **tidak ada** `add/set/remove/disable/enable`                                                                            |
+| Akun                    | grup `read` saja (tanpa `write`/`policy`), `address` dibatasi ke IP kolektor                                                                                              |
+| Library                 | `librouteros 4.2.2` di `.venv` folder (Python 3.11.9)                                                                                                                         |
+| Transport               | API-SSL port 6187; cipher ADH ditangani `ALL:@SECLEVEL=0`                                                                                                                       |
+| Keluaran                | JSONL satu berkas per sesi `<tag>_<router>_<waktu>_p<pid>.jsonl` (mode eksklusif) + file log `logs/collector_*.log`; hanya satu instance per folder (`logs/collector.lock`) |
 
 Uji jalur yang dilakukan (dari riwayat sesi): `collector.py --once --no-probe`
 berhasil terhubung `id-23.hostddns.us:6187` dan menulis snapshot
@@ -35,13 +35,13 @@ berhasil terhubung `id-23.hostddns.us:6187` dan menulis snapshot
 
 ## 3. Interval dan bentuk record
 
-| Data | Interval | Peran dalam pra-penelitian |
-|---|---:|---|
-| **probe** | **2 s** | satu-satunya bahan keputusan CUSUM (RTT + loss per target) |
-| interface (counter rx/tx) | 10 s | bobot pangsa byte untuk E/U |
-| route / mangle / netwatch | 60 s | verifikasi bahwa PCC masih statis (konteks) |
-| NAT | 300 s | konteks tambatan koneksi |
-| service / group | 3600 s | inventaris layanan |
+| Data                      |      Interval | Peran dalam pra-penelitian                                 |
+| ------------------------- | ------------: | ---------------------------------------------------------- |
+| **probe**           | **2 s** | satu-satunya bahan keputusan CUSUM (RTT + loss per target) |
+| interface (counter rx/tx) |          10 s | bobot pangsa byte untuk E/U                                |
+| route / mangle / netwatch |          60 s | verifikasi bahwa PCC masih statis (konteks)                |
+| NAT                       |         300 s | konteks tambatan koneksi                                   |
+| service / group           |        3600 s | inventaris layanan                                         |
 
 Satu baris = satu JSON:
 
